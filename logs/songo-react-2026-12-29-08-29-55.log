@@ -1,0 +1,61 @@
+[INFO] 
+[INFO] -------------------------< songo:songo-react >--------------------------
+[INFO] Building songo-react 1.0.0                                         [4/5]
+[INFO]   from songo-react\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ songo-react ---
+[INFO] Deleting D:\Data\workspace\Songo\songo-react\target
+[INFO] 
+[INFO] --- frontend:1.15.1:install-node-and-npm (node) @ songo-react ---
+[INFO] Node v22.24.0 is already installed.
+[INFO] 
+[INFO] --- frontend:1.15.1:npm (install) @ songo-react ---
+[INFO] Running 'npm install' in D:\Data\workspace\Songo\songo-react
+[INFO] 
+[INFO] up to date, audited 21 packages in 708ms
+[INFO] 
+[INFO] 8 packages are looking for funding
+[INFO]   run `npm fund` for details
+[INFO] 
+[INFO] found 0 vulnerabilities
+[INFO] 
+[INFO] --- frontend:1.15.1:npm (build) @ songo-react ---
+[INFO] Running 'npm run build' in D:\Data\workspace\Songo\songo-react
+[INFO] 
+[INFO] > songo-react@1.0.0 build
+[INFO] > vite build
+[INFO] 
+[INFO] vite v8.4.6 building client environment for production...
+[INFO] transforming...
+[INFO] ? 15 modules transformed.
+[INFO] rendering chunks...
+[INFO] computing gzip size...
+[INFO] target/classes/static/react/index.html                   0.66 kB │ gzip:  0.42 kB
+[INFO] target/classes/static/react/assets/index-Bh6by5X6.css    0.62 kB │ gzip:  0.38 kB
+[INFO] target/classes/static/react/assets/index-BGp2aHwt.js   220.08 kB │ gzip: 69.21 kB
+[INFO] 
+[INFO] ? built in 122ms
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ songo-react ---
+[INFO] skip non existing resourceDirectory D:\Data\workspace\Songo\songo-react\src\main\resources
+[INFO] skip non existing resourceDirectory D:\Data\workspace\Songo\songo-react\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ songo-react ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ songo-react ---
+[INFO] skip non existing resourceDirectory D:\Data\workspace\Songo\songo-react\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ songo-react ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ songo-react ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ songo-react ---
+[INFO] Building jar: D:\Data\workspace\Songo\songo-react\target\songo-react-1.0.0.jar
+[INFO] 
+[INFO] --- install:3.2.0:install (default-install) @ songo-react ---
+[INFO] Installing D:\Data\workspace\Songo\songo-react\pom.xml to C:\Users\Admin\.m2\repository\songo\songo-react\1.0.0\songo-react-1.0.0.pom
+[INFO] Installing D:\Data\workspace\Songo\songo-react\target\songo-react-1.0.0.jar to C:\Users\Admin\.m2\repository\songo\songo-react\1.0.0\songo-react-1.0.0.jar
