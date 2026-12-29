@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+Configuration Maven.
+Fichier : songo-jeu/pom.xml
+Organisation : Servicegiciel Inc
+Projet : Songo
+Chemin : D:\Data\workspace\Songo
+E-mail : sylvose.allogo@yahoo.com
+Date : 2026-12-29
+Auteur : Sylvose Allogo
+Version : 1.0.0
+-->
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
+>
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>songo</groupId>
+        <artifactId>songo-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>songo-jeu</artifactId>
+    <description>Jeu de Songo (14 cases, 70 graines)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>songo</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <classifier>exec</classifier>
+                </configuration>
+            </plugin>
+            <!-- Tests système et usabilité (*_IT), après création du jar. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <songo.jar>target/songo-exec.jar</songo.jar>
+                    </systemPropertyVariables>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>integration-test</goal>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>mutation</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-maven</artifactId>
+                        <version>1.25.6</version>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.pitest</groupId>
+                                <artifactId>pitest-junit5-plugin</artifactId>
+                                <version>1.2.3</version>
+                            </dependency>
+                        </dependencies>
+                        <configuration>
+                            <targetClasses>
+                                <param>songo.modele.*</param>
+                                <param>songo.regles.*</param>
+                                <param>songo.joueur.*</param>
+                                <param>songo.jeu.*</param>
+                            </targetClasses>
+                            <targetTests>
+                                <param>songo.modele.*Tests</param>
+                                <param>songo.regles.*Tests</param>
+                                <param>songo.tests.*Tests</param>
+                                <param>songo.OptionsTests</param>
+                                <param>songo.vue.*Tests</param>
+                            </targetTests>
+                            <mutationThreshold>80</mutationThreshold>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <phase>test</phase>
+                                <goals>
+                                    <goal>mutationCoverage</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

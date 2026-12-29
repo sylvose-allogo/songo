@@ -1,0 +1,7 @@
+%% FIG-003 Déploiement local
+%% Projet Songo 1.0.0 | Document 1.0 | Source : application.properties et ReadMe.md
+flowchart LR
+  B[Navigateur local] -->|HTTP 8080| W[JVM du serveur songo-web]
+  W --> A[Ressources Angular et React]
+  W --> S[ServiceParties en mémoire]
+  S --> M[Moteur songo-jeu]

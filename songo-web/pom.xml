@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+Configuration Maven.
+Fichier : songo-web/pom.xml
+Organisation : Servicegiciel Inc
+Projet : Songo
+Chemin : D:\Data\workspace\Songo
+E-mail : sylvose.allogo@yahoo.com
+Date : 2026-12-29
+Auteur : Sylvose Allogo
+Version : 1.0.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>songo</groupId>
+        <artifactId>songo-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>songo-web</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>songo</groupId>
+            <artifactId>songo-jeu</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>songo</groupId>
+            <artifactId>songo-angular</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>songo</groupId>
+            <artifactId>songo-react</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <finalName>songo-web</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

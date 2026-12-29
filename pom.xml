@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+Configuration Maven.
+Fichier : pom.xml
+Organisation : Servicegiciel Inc
+Projet : Songo
+Chemin : D:\Data\workspace\Songo
+E-mail : sylvose.allogo@yahoo.com
+Date : 2026-12-29
+Auteur : Sylvose Allogo
+Version : 1.0.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath />
+    </parent>
+
+    <artifactId>songo-parent</artifactId>
+
+    <groupId>songo</groupId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <java.version>25</java.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <modules>
+        <module>songo-jeu</module>
+        <module>songo-angular</module>
+        <module>songo-react</module>
+        <module>songo-web</module>
+    </modules>
+</project>

@@ -1,0 +1,28 @@
+{
+    "version": 1,
+    "cli": { "analytics": false },
+    "projects": {
+        "songo": {
+            "projectType": "application",
+            "root": "",
+            "sourceRoot": "src",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:application",
+                    "options": {
+                        "browser": "src/main.ts",
+                        "index": "src/index.html",
+                        "tsConfig": "tsconfig.json",
+                        "styles": ["src/styles.css"],
+                        "baseHref": "/angular/",
+                        "outputPath": { "base": "target/classes/static/angular", "browser": "" }
+                    }
+                },
+                "serve": {
+                    "builder": "@angular/build:dev-server",
+                    "options": { "buildTarget": "songo:build", "proxyConfig": "proxy.conf.json" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rapport de tests</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rapport de tests</h1>
+<p class="subtitle">Songo — SONGO-DOC-TST-0003</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#objectifs" id="toc-objectifs">2. Objectifs</a></li>
+<li><a href="#périmètre" id="toc-périmètre">3. Périmètre</a></li>
+<li><a href="#références" id="toc-références">4. Références</a></li>
+<li><a href="#définitions" id="toc-définitions">5. Définitions</a></li>
+<li><a href="#synthèse" id="toc-synthèse">6. Synthèse</a></li>
+<li><a href="#détail" id="toc-détail">7. Détail</a></li>
+<li><a href="#anomalies" id="toc-anomalies">8. Anomalies</a></li>
+<li><a href="#portée-de-la-preuve" id="toc-portée-de-la-preuve">9.
+Portée de la preuve</a></li>
+<li><a href="#contraintes-et-hypothèses" id="toc-contraintes-et-hypothèses">10. Contraintes et
+hypothèses</a></li>
+<li><a href="#conclusions" id="toc-conclusions">11. Conclusions</a></li>
+<li><a href="#annexes" id="toc-annexes">Annexes</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-TST-0003</td>
+</tr>
+<tr class="odd">
+<td>Catégorie</td>
+<td>TST</td>
+</tr>
+<tr class="even">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="odd">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="even">
+<td>Auteur</td>
+<td>Sylvose Allogo (rédaction assistée par IA, à réviser)</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+<tr class="even">
+<td>Révision source</td>
+<td>UNKNOWN</td>
+</tr>
+<tr class="odd">
+<td>Confidentialité</td>
+<td>INTERNAL (proposée)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approbations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rôle</th>
+<th>Nom</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réviseur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Approbateur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abréviations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interface de programmation</td>
+</tr>
+<tr class="even">
+<td>ADR</td>
+<td>Décision d’architecture</td>
+</tr>
+<tr class="odd">
+<td>JDK</td>
+<td>Java Development Kit</td>
+</tr>
+<tr class="even">
+<td>REQ</td>
+<td>Exigence</td>
+</tr>
+<tr class="odd">
+<td>UC</td>
+<td>Cas d’utilisation</td>
+</tr>
+<tr class="even">
+<td>DES</td>
+<td>Élément de conception</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Liste des figures</strong></p>
+<p>Aucun.</p>
+<p><strong>Liste des tableaux</strong></p>
+<ul>
+<li>Tableau TAB-0017 : Exécution</li>
+<li>Tableau TAB-0018 : Résultats par classe</li>
+</ul>
+<h1 id="introduction">1. Introduction</h1>
+<p>Ce document fait partie de la documentation du projet Songo. Il est
+classé dans la catégorie TST.</p>
+<h1 id="objectifs">2. Objectifs</h1>
+<p>Rapporter les résultats observés.</p>
+<h1 id="périmètre">3. Périmètre</h1>
+<p>Journaux du dossier logs/, build du 2026-12-29 à 07:33 (Windows). Les
+tests n’ont pas été relancés pendant la génération.</p>
+<h1 id="références">4. Références</h1>
+<p>Règles de génération de la documentation d’un projet en génie
+logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
+sources du projet 1.0.0.</p>
+<h1 id="définitions">5. Définitions</h1>
+<p>Case : un des 14 trous du plateau. Semis : distribution des graines.
+Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
+<h1 id="synthèse">6. Synthèse</h1>
+<p><strong>Tableau TAB-0017 : Exécution</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Attribut</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identifiant</td>
+<td>RUN-2026-12-29-07-33-02</td>
+</tr>
+<tr class="even">
+<td>Version</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Exécutés</td>
+<td>73</td>
+</tr>
+<tr class="even">
+<td>Échecs et erreurs</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Verdict</td>
+<td>BUILD SUCCESS (code de retour Maven non consigné)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="détail">7. Détail</h1>
+<p><strong>Tableau TAB-0018 : Résultats par classe</strong></p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Classe</th>
+<th>Exécutés</th>
+<th>Échecs</th>
+<th>Erreurs</th>
+<th>Ignorés</th>
+<th>Durée (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ApplicationTests</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1.410</td>
+</tr>
+<tr class="even">
+<td>JournalTests</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.020</td>
+</tr>
+<tr class="odd">
+<td>ModeleTests</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.013</td>
+</tr>
+<tr class="even">
+<td>OptionsTests</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.016</td>
+</tr>
+<tr class="odd">
+<td>ReglesTests</td>
+<td>29</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.030</td>
+</tr>
+<tr class="even">
+<td>IntegrationTests</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.018</td>
+</tr>
+<tr class="odd">
+<td>RegressionTests</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.442</td>
+</tr>
+<tr class="even">
+<td>ExtensionsTests</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.165</td>
+</tr>
+<tr class="odd">
+<td>SystemeIT</td>
+<td>10</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>12.20</td>
+</tr>
+<tr class="even">
+<td>ServicePartiesTests</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0.157</td>
+</tr>
+</tbody>
+</table>
+<h1 id="anomalies">8. Anomalies</h1>
+<p>Aucun échec. Des avertissements signalent le chargement dynamique de
+l’agent Byte Buddy par les bibliothèques de test ; une future version du
+JDK l’interdira par défaut.</p>
+<h1 id="portée-de-la-preuve">9. Portée de la preuve</h1>
+<p>Les résultats ci-dessus proviennent des journaux fournis avec
+l’archive. Les tests n’ont été relancés pendant la génération : ces
+résultats sont historiques et ne remplacent pas une exécution sur
+l’environnement cible.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Champ de la prochaine exécution</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identifiant d’exécution</td>
+<td>À renseigner</td>
+</tr>
+<tr class="even">
+<td>Commande et type</td>
+<td>À renseigner</td>
+</tr>
+<tr class="odd">
+<td>Exécutés, réussis, échoués</td>
+<td>Non mesuré</td>
+</tr>
+<tr class="even">
+<td>Code de retour</td>
+<td>Non disponible</td>
+</tr>
+<tr class="odd">
+<td>Rapport et anomalies</td>
+<td>À renseigner</td>
+</tr>
+</tbody>
+</table>
+<h1 id="contraintes-et-hypothèses">10. Contraintes et hypothèses</h1>
+<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
+vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<h1 id="conclusions">11. Conclusions</h1>
+<p>73 exécutions, 0 échec ou erreur. La mutation et l’usabilité avec des
+joueurs ne sont pas mesurées.</p>
+<h1 id="annexes">Annexes</h1>
+<p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
+section « Définitions ».</p>
+</body>
+</html>

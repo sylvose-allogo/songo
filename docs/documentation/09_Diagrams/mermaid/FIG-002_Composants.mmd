@@ -1,0 +1,8 @@
+%% FIG-002 Composants Maven
+%% Projet Songo 1.0.0 | Document 1.0 | Source : pom.xml et songo-web/pom.xml
+flowchart TD
+  W[songo-web] --> J[songo-jeu]
+  W --> A[songo-angular]
+  W --> R[songo-react]
+  A -. appels HTTP .-> W
+  R -. appels HTTP .-> W

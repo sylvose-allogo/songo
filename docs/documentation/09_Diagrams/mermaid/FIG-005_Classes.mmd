@@ -1,0 +1,20 @@
+%% FIG-005 Classes principales
+%% Projet Songo 1.0.0 | Document 1.0 | Source : Regles.java, Position.java et Partie.java
+classDiagram
+  class Regles {
+    <<interface>>
+    +coupsLegaux(Position)
+    +jouerCoup(Position, int)
+    +estFinie(Position)
+  }
+  class ReglesAbstraites
+  class ReglesSongo
+  class ReglesSimplifiees
+  class Position
+  class Partie
+  Regles <|.. ReglesAbstraites
+  ReglesAbstraites <|-- ReglesSongo
+  ReglesAbstraites <|-- ReglesSimplifiees
+  Regles --> Position
+  Partie --> Regles
+  Partie --> Position

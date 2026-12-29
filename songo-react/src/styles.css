@@ -1,0 +1,66 @@
+/**
+ * Style du plateau (React).
+ *
+ * <p>Fichier : songo-react/src/styles.css<br>
+ * Organisation : Servicegiciel Inc<br>
+ * Projet : Songo<br>
+ * Chemin : D:\Data\workspace\Songo<br>
+ * E-mail : sylvose.allogo@yahoo.com<br>
+ * Date : 2026-12-29<br>
+ *
+ * @author Sylvose Allogo
+ * @version 1.0.0
+ */
+body {
+    margin: 0;
+    background: #17352b;
+    color: #f3ead7;
+    font:
+        1rem/1.5 Georgia,
+        serif;
+}
+main {
+    max-width: 46rem;
+    margin: auto;
+    padding: 1rem;
+}
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem;
+}
+fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+}
+button {
+    font: inherit;
+    cursor: pointer;
+}
+button:focus-visible {
+    outline: 3px solid #fff;
+}
+.plateau {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    background: #7a4a24;
+    padding: 0.75rem;
+    border-radius: 2rem;
+}
+.case {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    background: #3d2312;
+    color: #f3ead7;
+    font-size: clamp(1rem, 4vw, 1.8rem);
+}
+.case:not(:disabled) {
+    border-color: #f2c14e;
+}
+.case:disabled {
+    cursor: default;
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Décisions d’architecture</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Décisions d’architecture</h1>
+<p class="subtitle">Songo — SONGO-DOC-ARC-0002</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#objectifs" id="toc-objectifs">2. Objectifs</a></li>
+<li><a href="#périmètre" id="toc-périmètre">3. Périmètre</a></li>
+<li><a href="#références" id="toc-références">4. Références</a></li>
+<li><a href="#définitions" id="toc-définitions">5. Définitions</a></li>
+<li><a href="#registre-des-décisions" id="toc-registre-des-décisions">6.
+Registre des décisions</a></li>
+<li><a href="#contraintes-et-hypothèses" id="toc-contraintes-et-hypothèses">7. Contraintes et hypothèses</a></li>
+<li><a href="#conclusions" id="toc-conclusions">8. Conclusions</a></li>
+<li><a href="#annexes" id="toc-annexes">Annexes</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-ARC-0002</td>
+</tr>
+<tr class="odd">
+<td>Catégorie</td>
+<td>ARC</td>
+</tr>
+<tr class="even">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="odd">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="even">
+<td>Auteur</td>
+<td>Sylvose Allogo (rédaction assistée par IA, à réviser)</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+<tr class="even">
+<td>Révision source</td>
+<td>UNKNOWN</td>
+</tr>
+<tr class="odd">
+<td>Confidentialité</td>
+<td>INTERNAL (proposée)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approbations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rôle</th>
+<th>Nom</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réviseur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Approbateur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abréviations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interface de programmation</td>
+</tr>
+<tr class="even">
+<td>ADR</td>
+<td>Décision d’architecture</td>
+</tr>
+<tr class="odd">
+<td>JDK</td>
+<td>Java Development Kit</td>
+</tr>
+<tr class="even">
+<td>REQ</td>
+<td>Exigence</td>
+</tr>
+<tr class="odd">
+<td>UC</td>
+<td>Cas d’utilisation</td>
+</tr>
+<tr class="even">
+<td>DES</td>
+<td>Élément de conception</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Liste des figures</strong></p>
+<p>Aucun.</p>
+<p><strong>Liste des tableaux</strong></p>
+<ul>
+<li>Tableau TAB-0010 : ADR</li>
+</ul>
+<h1 id="introduction">1. Introduction</h1>
+<p>Ce document fait partie de la documentation du projet Songo. Il est
+classé dans la catégorie ARC.</p>
+<h1 id="objectifs">2. Objectifs</h1>
+<p>Consigner les décisions et leurs raisons.</p>
+<h1 id="périmètre">3. Périmètre</h1>
+<p>Décisions observables dans le code.</p>
+<h1 id="références">4. Références</h1>
+<p>Règles de génération de la documentation d’un projet en génie
+logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
+sources du projet 1.0.0.</p>
+<h1 id="définitions">5. Définitions</h1>
+<p>Case : un des 14 trous du plateau. Semis : distribution des graines.
+Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
+<h1 id="registre-des-décisions">6. Registre des décisions</h1>
+<p><strong>Tableau TAB-0010 : ADR</strong></p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 28%" />
+<col style="width: 35%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Décision</th>
+<th>Raison</th>
+<th>Conséquence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ADR-001</td>
+<td>Position immuable</td>
+<td>Explorer des coups sans altérer la partie</td>
+<td>Copies de tableaux</td>
+</tr>
+<tr class="even">
+<td>ADR-002</td>
+<td>Patron de méthode (ReglesAbstraites)</td>
+<td>Les variantes ne changent que le semis et la cession</td>
+<td>Héritage</td>
+</tr>
+<tr class="odd">
+<td>ADR-003</td>
+<td>Chaîne de FiltreCoups</td>
+<td>Ajouter une restriction sans modifier le moteur</td>
+<td>L’ordre des filtres compte</td>
+</tr>
+<tr class="even">
+<td>ADR-004</td>
+<td>Spring hors du domaine</td>
+<td>Domaine testable et réutilisable</td>
+<td>Assemblage manuel dans SongoRunner</td>
+</tr>
+<tr class="odd">
+<td>ADR-005</td>
+<td>Negamax avec alpha-bêta</td>
+<td>Jeu à information parfaite</td>
+<td>Coût croissant avec la profondeur</td>
+</tr>
+<tr class="even">
+<td>ADR-006</td>
+<td>Parties web en mémoire</td>
+<td>Simplicité</td>
+<td>Perdues à l’arrêt ; 500 au plus</td>
+</tr>
+<tr class="odd">
+<td>ADR-007</td>
+<td>Moteur partagé (songo-jeu)</td>
+<td>Mêmes règles en local et sur le web</td>
+<td>Vérifier chaque mode après un changement du moteur</td>
+</tr>
+<tr class="even">
+<td>ADR-008</td>
+<td>Deux clients web (Angular et React)</td>
+<td>Clients alternatifs de la même API</td>
+<td>Évaluer les corrections sur les deux clients</td>
+</tr>
+</tbody>
+</table>
+<h1 id="contraintes-et-hypothèses">7. Contraintes et hypothèses</h1>
+<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
+vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<h1 id="conclusions">8. Conclusions</h1>
+<p>Les raisons sont déduites du code et du ReadMe.md ; à confirmer par
+le responsable.</p>
+<h1 id="annexes">Annexes</h1>
+<p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
+section « Définitions ».</p>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Catalogue des classes Java</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Catalogue des classes Java</h1>
+<p class="subtitle">Songo — SONGO-DOC-TEC-0003</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">Introduction</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-TEC-0003</td>
+</tr>
+<tr class="odd">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="even">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<h1 id="introduction">Introduction</h1>
+<p>Cet inventaire est extrait des fichiers Java de l’archive. Les
+signatures affichées sont les déclarations simples reconnues sur une
+ligne. Pour les déclarations multilignes et les détails des paramètres,
+consulter le fichier source indiqué. # Classes et interfaces ## Journal
+Source — <code>songo-jeu/src/main/java/songo/Journal.java</code>. - L21
+<code>public final class Journal</code> - L29
+<code>public static String propriete(String module)</code> - L35
+<code>static Path racine(Path depart)</code> - L44
+<code>static String fichier(String module, LocalDateTime instant)</code>
+## Options Source —
+<code>songo-jeu/src/main/java/songo/Options.java</code>. - L63
+<code>record Options(</code> - L77
+<code>static Options parDefaut()</code> - L82
+<code>boolean avecOrdinateur()</code> - L92
+<code>boolean estOrdinateur(int joueur)</code> - L107
+<code>static Options lire(String[] arguments)</code> - L153
+<code>private static int valeur(String argument, String[] parties, int minimum, int maximum)</code>
+- L164
+<code>private static boolean choix(String argument, String[] parties, String defaut, String autre)</code>
+## Songo Source — <code>songo-jeu/src/main/java/songo/Songo.java</code>.
+- L38 <code>public class Songo</code> - L40
+<code>public static void main(String[] arguments)</code> ##
+SongoConfiguration Source —
+<code>songo-jeu/src/main/java/songo/SongoConfiguration.java</code>. -
+L24 <code>class SongoConfiguration</code> - L27
+<code>Vue affichage()</code> - L32 <code>Scanner entree()</code> ##
+SongoRunner Source —
+<code>songo-jeu/src/main/java/songo/SongoRunner.java</code>. - L53
+<code>class SongoRunner implements ApplicationRunner, ExitCodeGenerator</code>
+- L76 <code>SongoRunner(Vue affichage, Scanner entree)</code> - L82
+<code>public void run(ApplicationArguments arguments)</code> - L105
+<code>public int getExitCode()</code> - L109
+<code>private void jouer(Options choix)</code> ## Tests Source —
+<code>songo-jeu/src/main/java/songo/Tests.java</code>. - L22
+<code>final class Tests</code> - L26
+<code>private static void verifier(boolean condition, String nom)</code>
+- L34 <code>private static Position poser(int[]... paires)</code> - L42
+<code>private static int[] paire(int numeroCase, int graines)</code> -
+L46 <code>static void lancer()</code> ## Partie Source —
+<code>songo-jeu/src/main/java/songo/jeu/Partie.java</code>. - L21
+<code>public final class Partie</code> - L27
+<code>public Partie(Regles moteur, Joueur[] joueurs, Vue affichage)</code>
+- L33 <code>public void derouler(Position position)</code> ## Joueur
+Source — <code>songo-jeu/src/main/java/songo/joueur/Joueur.java</code>.
+- L18 <code>public interface Joueur</code> - L19
+<code>int ABANDON = -1</code> - L22
+<code>int choisir(Position position)</code> ## JoueurGlouton Source —
+<code>songo-jeu/src/main/java/songo/joueur/JoueurGlouton.java</code>. -
+L22 <code>public final class JoueurGlouton implements Joueur</code> -
+L27 <code>public JoueurGlouton(Regles moteur, Vue affichage)</code> -
+L33 <code>public int choisir(Position position)</code> ##
+JoueurGraphique Source —
+<code>songo-jeu/src/main/java/songo/joueur/JoueurGraphique.java</code>.
+- L20 <code>public final class JoueurGraphique implements Joueur</code>
+- L25
+<code>public JoueurGraphique(Regles moteur, SaisieParClic saisie)</code>
+- L31 <code>public int choisir(Position position)</code> ## JoueurHumain
+Source —
+<code>songo-jeu/src/main/java/songo/joueur/JoueurHumain.java</code>. -
+L24 <code>public final class JoueurHumain implements Joueur</code> - L30
+<code>public JoueurHumain(Regles moteur, Scanner entree, Vue affichage)</code>
+- L37 <code>public int choisir(Position position)</code> ##
+JoueurOrdinateur Source —
+<code>songo-jeu/src/main/java/songo/joueur/JoueurOrdinateur.java</code>.
+- L22 <code>public final class JoueurOrdinateur implements Joueur</code>
+- L24 <code>private static final int INFINI = 10_000</code> - L25
+<code>private static final int VALEUR_VICTOIRE = 1_000</code> - L31
+<code>public JoueurOrdinateur(Regles moteur, int profondeur, Vue affichage)</code>
+- L38 <code>public int choisir(Position position)</code> - L58
+<code>private int evaluer(Position position, int reste, int alpha, int beta)</code>
+## Position Source —
+<code>songo-jeu/src/main/java/songo/modele/Position.java</code>. - L19
+<code>public final class Position</code> - L21
+<code>public static final int COTE = 7</code> - L22
+<code>public static final int TOTAL_CASES = 2 * COTE</code> - L23
+<code>public static final int GRAINES_DEPART = 5</code> - L30
+<code>public Position(int[] cases, int[] scores, int joueur, int coupsSansCapture)</code>
+- L37 <code>public static Position initiale(int joueur)</code> - L43
+<code>public int graines(int numeroCase)</code> - L47
+<code>public int[] cases()</code> - L51
+<code>public int[] scores()</code> - L55
+<code>public int score(int qui)</code> - L59
+<code>public int joueur()</code> - L63
+<code>public int coupsSansCapture()</code> - L67
+<code>public int grainesDe(int qui)</code> ## FabriqueRegles Source —
+<code>songo-jeu/src/main/java/songo/regles/FabriqueRegles.java</code>. -
+L18 <code>public final class FabriqueRegles</code> - L22
+<code>public static Regles creer(boolean simple, boolean septiemeStricte, int victoire, int limite)</code>
+## FiltreCoups Source —
+<code>songo-jeu/src/main/java/songo/regles/FiltreCoups.java</code>. -
+L20 <code>public interface FiltreCoups</code> - L21
+<code>List&lt;Integer&gt; filtrer(Position position, List&lt;Integer&gt; coups)</code>
+## FiltreSeptiemeCase Source —
+<code>songo-jeu/src/main/java/songo/regles/FiltreSeptiemeCase.java</code>.
+- L21 <code>final class FiltreSeptiemeCase implements FiltreCoups</code>
+- L23
+<code>static boolean estFaible(Position position, int numeroCase)</code>
+- L28
+<code>public List&lt;Integer&gt; filtrer(Position position, List&lt;Integer&gt; coups)</code>
+## FiltreSeptiemeStricte Source —
+<code>songo-jeu/src/main/java/songo/regles/FiltreSeptiemeStricte.java</code>.
+- L21
+<code>public final class FiltreSeptiemeStricte implements FiltreCoups</code>
+- L23 <code>private static final int MINIMUM = 8</code> - L28
+<code>public FiltreSeptiemeStricte(Regles reference)</code> - L33
+<code>public List&lt;Integer&gt; filtrer(Position position, List&lt;Integer&gt; coups)</code>
+## FiltreSolidarite Source —
+<code>songo-jeu/src/main/java/songo/regles/FiltreSolidarite.java</code>.
+- L22 <code>final class FiltreSolidarite implements FiltreCoups</code> -
+L25
+<code>public List&lt;Integer&gt; filtrer(Position position, List&lt;Integer&gt; coups)</code>
+- L41
+<code>private static int grainesTransmises(Position position, int numeroCase)</code>
+## RegleCapture Source —
+<code>songo-jeu/src/main/java/songo/regles/RegleCapture.java</code>. -
+L18 <code>final class RegleCapture</code> - L20
+<code>int capturer(int[] cases, int derniere, int adversaire, boolean grenier)</code>
+## Regles Source —
+<code>songo-jeu/src/main/java/songo/regles/Regles.java</code>. - L19
+<code>public interface Regles</code> - L20
+<code>List&lt;Integer&gt; coupsLegaux(Position position)</code> - L22
+<code>Position jouerCoup(Position position, int numeroCase)</code> - L24
+<code>boolean estFinie(Position position)</code> - L26
+<code>int[] scoresFinaux(Position position)</code> - L29
+<code>int vainqueur(Position position)</code> ## ReglesAbstraites Source
+—
+<code>songo-jeu/src/main/java/songo/regles/ReglesAbstraites.java</code>.
+- L24
+<code>public abstract class ReglesAbstraites implements Regles</code> -
+L27 <code>record Semis(int derniere, boolean grenier) {}</code> - L29
+<code>private static final int MINIMUM_TABLIER = 10</code> - L50
+<code>abstract Semis semer(int[] cases, int origine, int graines)</code>
+- L53
+<code>boolean cedeLesGraines(Position position, int origine)</code> -
+L58
+<code>public final List&lt;Integer&gt; coupsLegaux(Position position)</code>
+- L71
+<code>public final Position jouerCoup(Position position, int origine)</code>
+- L93 <code>public boolean estFinie(Position position)</code> - L104
+<code>public int[] scoresFinaux(Position position)</code> - L114
+<code>public int vainqueur(Position position)</code> ##
+ReglesSimplifiees Source —
+<code>songo-jeu/src/main/java/songo/regles/ReglesSimplifiees.java</code>.
+- L20
+<code>public final class ReglesSimplifiees extends ReglesAbstraites</code>
+- L22
+<code>public ReglesSimplifiees(int scoreVictoire, int limiteSansCapture, List&lt;FiltreCoups&gt; ajouts)</code>
+- L27 <code>Semis semer(int[] cases, int origine, int graines)</code> ##
+ReglesSongo Source —
+<code>songo-jeu/src/main/java/songo/regles/ReglesSongo.java</code>. -
+L22 <code>public final class ReglesSongo extends ReglesAbstraites</code>
+- L24
+<code>public ReglesSongo(int scoreVictoire, int limiteSansCapture)</code>
+- L28
+<code>public ReglesSongo(int scoreVictoire, int limiteSansCapture, List&lt;FiltreCoups&gt; ajouts)</code>
+- L38
+<code>boolean cedeLesGraines(Position position, int origine)</code> -
+L44 <code>Semis semer(int[] cases, int origine, int graines)</code> ##
+PanneauSongo Source —
+<code>songo-jeu/src/main/java/songo/vue/PanneauSongo.java</code>. - L33
+<code>public final class PanneauSongo extends JPanel implements SaisieParClic</code>
+- L35 <code>private static final long serialVersionUID = 1L</code> - L36
+<code>private static final int FERMETURE = -1</code> - L39
+<code>private final JButton[] boutons = new JButton[TOTAL_CASES]</code>
+- L44 <code>public PanneauSongo()</code> - L66
+<code>JButton bouton(int numeroCase)</code> - L70
+<code>void montrer(Position position)</code> - L85
+<code>void ecrire(String texte)</code> - L90 <code>void fermer()</code>
+- L96 <code>public int attendreClic(List&lt;Integer&gt; permises)</code>
+- L109 <code>private void desactiver()</code> ## SaisieParClic Source —
+<code>songo-jeu/src/main/java/songo/vue/SaisieParClic.java</code>. - L18
+<code>public interface SaisieParClic</code> - L20
+<code>int attendreClic(List&lt;Integer&gt; permises)</code> ## Vue
+Source — <code>songo-jeu/src/main/java/songo/vue/Vue.java</code>. - L18
+<code>public interface Vue</code> - L19
+<code>void afficher(Position position)</code> - L21
+<code>void demander(String texte)</code> - L23
+<code>void message(String texte)</code> ## VueConsole Source —
+<code>songo-jeu/src/main/java/songo/vue/VueConsole.java</code>. - L21
+<code>public final class VueConsole implements Vue</code> - L25
+<code>public VueConsole(PrintStream sortie)</code> - L30
+<code>public void afficher(Position position)</code> - L45
+<code>public void demander(String texte)</code> - L51
+<code>public void message(String texte)</code> ## VueGraphique Source —
+<code>songo-jeu/src/main/java/songo/vue/VueGraphique.java</code>. - L23
+<code>public final class VueGraphique implements Vue</code> - L25
+<code>private static final int PAUSE_MILLISECONDES = 600</code> - L30
+<code>public VueGraphique()</code> - L50
+<code>public SaisieParClic saisie()</code> - L55
+<code>public void afficher(Position position)</code> - L66
+<code>public void demander(String texte)</code> - L71
+<code>public void message(String texte)</code> - L75
+<code>public void attendreFermeture()</code> ## ServiceParties Source —
+<code>songo-web/src/main/java/songoweb/ServiceParties.java</code>. - L34
+<code>public class ServiceParties</code> - L37
+<code>private static final int MAXIMUM_PARTIES = 500</code> - L46
+<code>public record Demande(</code> - L53
+<code>public record Etat(</code> - L64
+<code>private static final class Session</code> - L80
+<code>public Etat creer(Demande demande)</code> - L96
+<code>public Etat jouer(String id, int numeroCase)</code> - L110
+<code>public Etat jouerOrdinateur(String id)</code> - L123
+<code>private Session session(String id)</code> - L131
+<code>private Etat etat(String id, Session session)</code> ## SongoWeb
+Source — <code>songo-web/src/main/java/songoweb/SongoWeb.java</code>. -
+L32 <code>public class SongoWeb implements WebMvcConfigurer</code> - L34
+<code>public static void main(String[] arguments)</code> - L41
+<code>public void addViewControllers(ViewControllerRegistry registre)</code>
+- L52 <code>static class Controleur</code> # Conclusion Cet inventaire
+ne remplace pas Javadoc et ne décrit pas toutes les déclarations
+multilignes.</p>
+</body>
+</html>

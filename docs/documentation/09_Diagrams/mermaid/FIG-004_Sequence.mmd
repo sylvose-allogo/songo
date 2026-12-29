@@ -1,0 +1,20 @@
+%% FIG-004 Séquence d’un coup web
+%% Projet Songo 1.0.0 | Document 1.0 | Source : SongoWeb.java et ServiceParties.java
+sequenceDiagram
+  participant B as Interface web
+  participant C as Contrôleur
+  participant S as ServiceParties
+  participant R as Regles
+  B->>C: POST coup
+  C->>S: jouer(id, case)
+  S->>R: coupsLegaux(position)
+  S->>R: jouerCoup(position, case)
+  R-->>S: nouvelle position
+  S-->>C: Etat
+  C-->>B: réponse JSON
+  opt Tour ordinateur
+    B->>C: POST ordinateur
+    C->>S: jouerOrdinateur(id)
+    S-->>C: Etat actualisé
+    C-->>B: réponse JSON
+  end

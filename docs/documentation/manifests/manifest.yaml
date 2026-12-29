@@ -1,0 +1,228 @@
+project: Songo
+project_version: 1.0.0
+documentation_version: 1.0.0
+status: DRAFT
+errors: 0
+outputs:
+  - path: 01_Project/CHANGELOG.md
+    sha256: acd5610b6d2e359105a6cf006338b01f16b45d48092fe32c8176e9d855fe5248
+  - path: 01_Project/Documentation_Rules.md
+    sha256: 7034af01492150adef793cd6f3c5d5e291a454a9bd630ae821a7a143a329a52e
+  - path: 01_Project/Project_Management.md
+    sha256: 10594a2b41d2f1ef33d5e1f1148d5c347269a9bdcb929dab31a1289ea5c4d7de
+  - path: 01_Project/Project_Overview.md
+    sha256: 8818a70114c190ce71b2d94e365cddd50787f42ccc9b663b6d7197ffa522cd62
+  - path: 02_Requirements/Business_Rules.md
+    sha256: 952dacf4985c301912697523ba0152316a2c81ac297fadbc14da2a3e27fc4653
+  - path: 02_Requirements/Functional_Requirements.md
+    sha256: d5c8894c7b2a9e9dab54d3d35cd5e0ae67330e3190935e83ea40efd1e2b76973
+  - path: 02_Requirements/Non_Functional_Requirements.md
+    sha256: e1851622695105a2b62f9faf03ff81fb4381201c3bead4cffaa2eeba65360e3c
+  - path: 03_Architecture/Architecture_Decisions.md
+    sha256: ce1742f7006680ff5e0f06b194717625af08a16a11f002fbae11aaf56b19bfd7
+  - path: 03_Architecture/Software_Architecture.md
+    sha256: 82c1e1776658664b1ca58b1e41912af148bf82964016b24744bae271eb7856be
+  - path: 04_Design/Class_Design.md
+    sha256: a698d7d5a16b10149f0c493dcffd6e764b3d199f2faec083d00b6ba21dbf3d6e
+  - path: 04_Design/Detailed_Design.md
+    sha256: 61eb7a8dd476f4330c6f7b8b5ceb6b016e68ab2197b333460c4989245eb22a35
+  - path: 05_Technical/Dependencies.md
+    sha256: c488716ea5d86ee548657f649b1ff8812e4a97e603e57e048d078feeaed662b5
+  - path: 05_Technical/Java_Catalog.md
+    sha256: 72add12cf7ceee1ea2bf00e085e1d626b6ab413a18b37b38200ed83bf0e18dec
+  - path: 05_Technical/Technical_Specification.md
+    sha256: 120724a1e89d25c2c23c7b8fe66aa2336e157f67a6b857c4a4a0a7fb37be81fe
+  - path: 06_Testing/Test_Cases.md
+    sha256: e8244699b8fb003681952c1bce06f38d067ed8ddc6ad8765712e3d20cb19c621
+  - path: 06_Testing/Test_Plan.md
+    sha256: 0c0ac58914f2401b2ca16b30010d9b31bb4c2b902d40678b8fdb512a83426a16
+  - path: 06_Testing/Test_Reports.md
+    sha256: 8f25e7f98c68735369b3a68070124f197cef7bdbcc5e31eb01d6529607bc7617
+  - path: 07_Traceability/Traceability_Matrix.md
+    sha256: 6551c2a8adc6ae4f306f5056151d355f17ee8a42d229f0565521c19096d8101d
+  - path: 08_User/Installation_Guide.md
+    sha256: eeb526f8c55f4b86dcb5ff40e508810620798bf348a3fb55138e055cf04937e3
+  - path: 08_User/User_Manual.md
+    sha256: 1b1f3fe2218c79e772c08f9c8cab0ceb6426eb9d3f4da538f0e9b590cc43ad8f
+  - path: 09_Diagrams/Diagram_Catalog.md
+    sha256: 14d7017c62749f3d7b6366d934ae72f39840061b8bb8088155d6b4c271624579
+  - path: 09_Diagrams/FIG-0001_contexte.dot
+    sha256: ecea8758d757117bb0d0a024687a73f821776ab1edda591568a74deeba996fbf
+  - path: 09_Diagrams/FIG-0001_contexte.png
+    sha256: 22714bea881c0843f69fd4a121c894e809d80ec8b7da4adb552852ddd040c2ca
+  - path: 09_Diagrams/FIG-0002_composants.dot
+    sha256: 288c5692bc8e4a6ed33bb8738a0028ae88b8e532c3bb951feb24ac5715ab441b
+  - path: 09_Diagrams/FIG-0002_composants.png
+    sha256: b0693fdfa072d5f6312d251e8c3191f84120a7e429b78d32f85c21621acb7c38
+  - path: 09_Diagrams/FIG-0003_paquets.dot
+    sha256: 86c37a1b8b79a92f562632bdb4c92be0643e70f23b3b0a5b2a86658fa720e214
+  - path: 09_Diagrams/FIG-0003_paquets.png
+    sha256: 96889b71dd223d4c90f1d80a0f1d1a2cea44b587455ec995742a6702eb6d485d
+  - path: 09_Diagrams/FIG-0004_classes_regles.dot
+    sha256: 991468e6189f132e1f60cc5b10c2edcd139b6b0d8adfae445302bca55664f815
+  - path: 09_Diagrams/FIG-0004_classes_regles.png
+    sha256: 142fb566387ad6767d052773a5681ab408749a18324cd788dee8360432ebccf3
+  - path: 09_Diagrams/FIG-0005_classes_joueurs.dot
+    sha256: 8de554993bb9857ef231dca0d2df905f2c459abd589dd0568496dc0ffd06ac64
+  - path: 09_Diagrams/FIG-0005_classes_joueurs.png
+    sha256: 36648a56f9d2b37e9c5417a802e695c323b0aeee24a944757176dd14ab7f893b
+  - path: 09_Diagrams/FIG-0006_deroulement.dot
+    sha256: 86ec11b1de4c336bdadcde92b1e73fd5ad38d2feb0ddfaa225978424f3901b1a
+  - path: 09_Diagrams/FIG-0006_deroulement.png
+    sha256: 029b9f4759d38b1e927cc3cca972e1a23759c6b613f2811d8c1fa4735156e7fc
+  - path: 09_Diagrams/FIG-0007_deploiement.dot
+    sha256: aca7f278bc6123903d408bcbb729df773e6f01b9a48f397162530cc9e4671e66
+  - path: 09_Diagrams/FIG-0007_deploiement.png
+    sha256: 3be232df60dde3dcd0a4e4494f19fcf705145f5d54646085fd8d0ac6afee7fa8
+  - path: 09_Diagrams/FIG-0008_cas_utilisation.dot
+    sha256: 9dba319535fb4d23d70ae66912eb310341b5c3b465498b1db5d24e366d4c1288
+  - path: 09_Diagrams/FIG-0008_cas_utilisation.png
+    sha256: 695733ea63444fa3065fb1ea99dc1d110d5a66833e4d15cab8d4b4c3586e4272
+  - path: 09_Diagrams/FIG-0009_sequence_web.mmd
+    sha256: 223356d4f8f69b926a4ffe56b046350fb15d9102cd743da8c6b7899285037ea1
+  - path: 09_Diagrams/FIG-0009_sequence_web.png
+    sha256: e4ccab47f2d6ef1e8983c48214ab87385901cc47287f33fcf66f5914b8153fd6
+  - path: 09_Diagrams/mermaid/FIG-001_Contexte.mmd
+    sha256: a7e38607460e0e64d1deb01f4f79b91be6426ee2400a2a15cb63a36c8681d7d9
+  - path: 09_Diagrams/mermaid/FIG-002_Composants.mmd
+    sha256: 81ab05a05a1a539f6c3dce8f7d2e4a0b113e96617c6456a6109ec211570d6fd2
+  - path: 09_Diagrams/mermaid/FIG-003_Deploiement.mmd
+    sha256: 8bf1e98f26e10f97b392151a649f3e400c36c8a2aec3462631aecc2e180b8fd9
+  - path: 09_Diagrams/mermaid/FIG-004_Sequence.mmd
+    sha256: 679b5819b8892cf5b15318b34d9b73bfbaa5e21eb4f7d51c01a799128c73ea2c
+  - path: 09_Diagrams/mermaid/FIG-005_Classes.mmd
+    sha256: affb7700c6630452c1355c0a3e56c6e2cd89cfa5dad44cb3f465f0ea9d04799e
+  - path: 10_Generated/DOCX/Architecture_Decisions.docx
+    sha256: 70598f1755eaa56b8d91b098bd6ab23e4850d63146d446304e2a8433c2b11de0
+  - path: 10_Generated/DOCX/Business_Rules.docx
+    sha256: ca785b54c261c4710eedf1d87afceec6619dee32b1f35cf5578a5779081d93ee
+  - path: 10_Generated/DOCX/CHANGELOG.docx
+    sha256: 632468d22e10b8e8d29fb12b5a11a5a18eeddf9fd75512a36dd6c9c01364e163
+  - path: 10_Generated/DOCX/Class_Design.docx
+    sha256: e6e1398332c5176790fd4ca48fbbe57b6ddf4a8e08d311dc50037f095ab42bfe
+  - path: 10_Generated/DOCX/Dependencies.docx
+    sha256: 0070478b8e7e6fdb250c083ded392c1914d1d1bbbf5312742fae84af7b68c6e4
+  - path: 10_Generated/DOCX/Detailed_Design.docx
+    sha256: 469674f76b1937153d4a7bea90167079c7ae91840af392c62486a5add23eba50
+  - path: 10_Generated/DOCX/Diagram_Catalog.docx
+    sha256: 91f5d0fcc6a70e2edd5ac1bde51a976a0b334a7f3ed181630c2a5c29b54843f0
+  - path: 10_Generated/DOCX/Documentation_Rules.docx
+    sha256: 91005042606b1bea7d10d4f082ec6b50177c37ce8edd69c4000cd91da5542046
+  - path: 10_Generated/DOCX/Functional_Requirements.docx
+    sha256: 5a6913d3b079f131d68764b429cac161a674956ed5609293fcde0f10feacdead
+  - path: 10_Generated/DOCX/Installation_Guide.docx
+    sha256: 5c76507312309d1d014c249234d2387066d881cf9cc1637aa47903597ff8b905
+  - path: 10_Generated/DOCX/Java_Catalog.docx
+    sha256: 43e1b3ee51fd22f211037de5b93cc518694fa0b2ff157c1ca749b75154289dbb
+  - path: 10_Generated/DOCX/Non_Functional_Requirements.docx
+    sha256: dab1ae15259a2d65b79cbfcd0501c4964a28b4772f43996cf2169156e01daba5
+  - path: 10_Generated/DOCX/Project_Management.docx
+    sha256: e79e1efd8b1a877b35b6887db9fc5c150a197401d595a02e7e39ea40e12c2756
+  - path: 10_Generated/DOCX/Project_Overview.docx
+    sha256: 112d75b74d17e4b2ee24cd1e68e399a6e85402eac3a76919b3a471a2ccd83541
+  - path: 10_Generated/DOCX/Software_Architecture.docx
+    sha256: 8649d17796be43f52082841da0e6454beda8ddd5df5cce9722c5c7b24fc33dab
+  - path: 10_Generated/DOCX/Technical_Specification.docx
+    sha256: 5a45c10ebb675ba7abbdc5a5a8bb2c2ccede7e6ddd9a7cf998ec0cb5f214d1c9
+  - path: 10_Generated/DOCX/Test_Cases.docx
+    sha256: 99b31b3dce76c1dcc54ed26d561319ff23e107ba080cc69d09869f2531e39d7f
+  - path: 10_Generated/DOCX/Test_Plan.docx
+    sha256: 501a2689050d8925b8bdfa346fd2c74ed9620b963982c0d85467c7a4f9110414
+  - path: 10_Generated/DOCX/Test_Reports.docx
+    sha256: 7516ab122ab1b9b98c3a5f6f755e3df3281d448e4fd79a676bd4d147cf14f553
+  - path: 10_Generated/DOCX/Traceability_Matrix.docx
+    sha256: 4fcffeb664145b5489c3eba6e5276474b72c1f9f9cdd4d85f9127982ea834da3
+  - path: 10_Generated/DOCX/User_Manual.docx
+    sha256: 7c7134e0f3bd798b488a5274c3b89292e7264bf65e0d0c3f2dac859e188ebdf8
+  - path: 10_Generated/HTML/Architecture_Decisions.html
+    sha256: a9806cd132e2a7836bfd7edb5801e01efb8df70423ca0168a65fff0692c420ac
+  - path: 10_Generated/HTML/Business_Rules.html
+    sha256: 7a480fd6255cff6703ce2948af232fa057d86fc7ebf68860de524e6d741cefd0
+  - path: 10_Generated/HTML/CHANGELOG.html
+    sha256: b10e8a442a96f4bf0c91606bc228ccac681d3d4eeb1291125891cb7b10f9a018
+  - path: 10_Generated/HTML/Class_Design.html
+    sha256: 7f9d65807a74f302200e9a9ee7290f6edf94d1d1f2e4cee4beda3cbe11dfe486
+  - path: 10_Generated/HTML/Dependencies.html
+    sha256: e5322ffad4473646d8f2fd151eb69ff44f944dd059d83bd921cd633ff833c705
+  - path: 10_Generated/HTML/Detailed_Design.html
+    sha256: 299ffebead50fb659f3f82dd18f416a8ff0477a9304e9ee55bbc956a9f282632
+  - path: 10_Generated/HTML/Diagram_Catalog.html
+    sha256: 4b935d7a92c2cf11d388a3260b555c1d3be46ae6fdced54a744a0661ced33aad
+  - path: 10_Generated/HTML/Documentation_Rules.html
+    sha256: aef779b627f57c25a8b824ffcaf29873fc040660fd4e4e3cb4b885a0a684de00
+  - path: 10_Generated/HTML/Functional_Requirements.html
+    sha256: 4848c7d558539aeb86d8fca24db80d0d878eebbd0ff9fe9932e369ea0bb389d9
+  - path: 10_Generated/HTML/Installation_Guide.html
+    sha256: 14f6b5548c3f763ecaddd33e9c02b6feb4efd69d3faaf3abd335b403d1271f96
+  - path: 10_Generated/HTML/Java_Catalog.html
+    sha256: db413d62e28051bfce162e42787552796d12b9e3d1cb4aa6f72393bb8be81238
+  - path: 10_Generated/HTML/Non_Functional_Requirements.html
+    sha256: f78c172d05f7a33bc3d9a2de787028420f436a7d9eb20b751309ba4e4e6cfc19
+  - path: 10_Generated/HTML/Project_Management.html
+    sha256: 3dd93b47007232e240f9cd81defafc24388c0480a7ffbcbb46bd90078fba3301
+  - path: 10_Generated/HTML/Project_Overview.html
+    sha256: d1ca14fe6e4bd21b2610a6cd68abba43fcf63385e6d073ede7f7c9f6e33e4494
+  - path: 10_Generated/HTML/Software_Architecture.html
+    sha256: 73a463b8ef33e81df6a7d4adcd7972ef8939cf8de9750d646f14a7dd834f77e1
+  - path: 10_Generated/HTML/Technical_Specification.html
+    sha256: 7da332d7bae24ab96e0935330089250ad2a9657ad4ad4d99ca26dd0a5407c50b
+  - path: 10_Generated/HTML/Test_Cases.html
+    sha256: c4f9e77b79e0e77695760849307a6ce66b1888ed920d77833ba88c6901d4c0ee
+  - path: 10_Generated/HTML/Test_Plan.html
+    sha256: e472cfb4a2676aa2ac2e4679929f8b6fd5f970573cf9e187400295c37d536d1a
+  - path: 10_Generated/HTML/Test_Reports.html
+    sha256: df7dd3cea57ba914fcd996048c47a66cab2e0093843eac246f65ed27fa2a61a0
+  - path: 10_Generated/HTML/Traceability_Matrix.html
+    sha256: d598de79efc81a3020937f5632069e9d0ae31a506ddc66697e76a23768ca2aa7
+  - path: 10_Generated/HTML/User_Manual.html
+    sha256: 2d2bd9acb48a3756c17a19f240ba5166dfaf038cd957225877f1263b575cea9c
+  - path: 10_Generated/PDF/Architecture_Decisions.pdf
+    sha256: fc63e62ed203cd8eb1d24ad1c27f2af03d30710c069328a4eb4f249bf8224f0b
+  - path: 10_Generated/PDF/Business_Rules.pdf
+    sha256: 7c09c0722b4130d8ee32134598152f1b26c73d78935e68f18641b10bbc3a7e22
+  - path: 10_Generated/PDF/CHANGELOG.pdf
+    sha256: e86dbb0b96b08c69aa3a13306bbbf4e607894a3b7f8853d9379e9b419e69cb69
+  - path: 10_Generated/PDF/Class_Design.pdf
+    sha256: a455b2253a1044993a6be3c407fd3c1907a90b7baee998ea1370e58a360a63a0
+  - path: 10_Generated/PDF/Dependencies.pdf
+    sha256: 6e074d6007863d38d7afd8d7688f657e85f1e1234a9263466e2ccf6bb065bbd2
+  - path: 10_Generated/PDF/Detailed_Design.pdf
+    sha256: 65870d3f13a420b978182e232d5fb628b9ac71d2dbfc2ffdbfd9fe8bdb1f37c8
+  - path: 10_Generated/PDF/Diagram_Catalog.pdf
+    sha256: 133290d3cc45b097a4f6488ac936c3aab39719bd04b00b46c88dd12f1eee0086
+  - path: 10_Generated/PDF/Documentation_Rules.pdf
+    sha256: e8f2f95ed019cac169fbab379a1ba9a03ade5b19076ab04d9634f59b259bfd6a
+  - path: 10_Generated/PDF/Functional_Requirements.pdf
+    sha256: 05f8a5b6d6bcd22840aa33e00a3687d8e00e1ee711c0ace48c64f6dac0ba5e72
+  - path: 10_Generated/PDF/Installation_Guide.pdf
+    sha256: 404084686ad5ea0ab643975e642812e8ed410ace3b9332a5be1f977d5036e137
+  - path: 10_Generated/PDF/Java_Catalog.pdf
+    sha256: cdbce8d469653585aa947c8b4a61cded1eb890c7722a296228584fac390c7c2f
+  - path: 10_Generated/PDF/Non_Functional_Requirements.pdf
+    sha256: d4cae0ec26f8f3ce5f4ef0024878b5fb70670fb76345658565fbd3a1f86b3718
+  - path: 10_Generated/PDF/Project_Management.pdf
+    sha256: 421a66407cdfc7ac04354390257d409958b8941b55a38a4f2b773897dc031add
+  - path: 10_Generated/PDF/Project_Overview.pdf
+    sha256: 604b42433ff7936a87f0fc4e178d963bb357d5195c554d19adcd756f092f47d2
+  - path: 10_Generated/PDF/Software_Architecture.pdf
+    sha256: 7118c20bf6ee62afc340dca57a7daeecef3ed270f7d594435ca0fcb14dafc680
+  - path: 10_Generated/PDF/Technical_Specification.pdf
+    sha256: e39444e10d5d9a223675bbb32361bf492fae6be700c3f1a53a814b21de119b3a
+  - path: 10_Generated/PDF/Test_Cases.pdf
+    sha256: 2d935ec42fe16a1251c0ab657234c728b712b3e59d714374ea5f8aa09c84c16c
+  - path: 10_Generated/PDF/Test_Plan.pdf
+    sha256: fb11d7cfb07de0c46ea8d5bda04172cbbfc7c6805fe5603cc556cf83e56b61f2
+  - path: 10_Generated/PDF/Test_Reports.pdf
+    sha256: 8027b29f4516d9a1e775cf0bd37af279388ff176b72ce6f94bf9450aafb46c00
+  - path: 10_Generated/PDF/Traceability_Matrix.pdf
+    sha256: 698cd342cbf05ccbc9b695cc4585305ca62c32a4a2b856166dcf75aa483e5e10
+  - path: 10_Generated/PDF/User_Manual.pdf
+    sha256: e92d2f322ed6f3dc8ee0cc85c7fdca6e47adace7e2022e6a111ce5a7ea9e7ebd
+  - path: 11_Scripts/generer.py
+    sha256: 1f1c5f12d642e15bd6ce540ec7d0b3ce8cdc237c171b0cff8b30a3e76444a6a5
+  - path: 11_Scripts/modele.docx
+    sha256: bdce83e85684093ae703fb54e535bb133bd706f817a3efae84f7e15634e696ac
+  - path: README.md
+    sha256: c55ae4a33d7de8bf8ba875f4aa253aa976f97b52218cc57c074b545457e7d0d7
+  - path: manifests/validation_report.md
+    sha256: b5a732ce1c7c57861aa87f6a0ea42e45bea7827ea2a77611a69bbfa91b22b55d

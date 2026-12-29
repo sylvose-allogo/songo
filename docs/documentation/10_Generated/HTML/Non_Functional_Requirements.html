@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exigences non fonctionnelles</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Exigences non fonctionnelles</h1>
+<p class="subtitle">Songo — SONGO-DOC-REQ-0002</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#objectifs" id="toc-objectifs">2. Objectifs</a></li>
+<li><a href="#périmètre" id="toc-périmètre">3. Périmètre</a></li>
+<li><a href="#références" id="toc-références">4. Références</a></li>
+<li><a href="#définitions" id="toc-définitions">5. Définitions</a></li>
+<li><a href="#exigences" id="toc-exigences">6. Exigences</a></li>
+<li><a href="#limites" id="toc-limites">7. Limites</a></li>
+<li><a href="#contraintes-et-hypothèses" id="toc-contraintes-et-hypothèses">8. Contraintes et hypothèses</a></li>
+<li><a href="#conclusions" id="toc-conclusions">9. Conclusions</a></li>
+<li><a href="#annexes" id="toc-annexes">Annexes</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-REQ-0002</td>
+</tr>
+<tr class="odd">
+<td>Catégorie</td>
+<td>REQ</td>
+</tr>
+<tr class="even">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="odd">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="even">
+<td>Auteur</td>
+<td>Sylvose Allogo (rédaction assistée par IA, à réviser)</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+<tr class="even">
+<td>Révision source</td>
+<td>UNKNOWN</td>
+</tr>
+<tr class="odd">
+<td>Confidentialité</td>
+<td>INTERNAL (proposée)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approbations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rôle</th>
+<th>Nom</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réviseur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Approbateur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abréviations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interface de programmation</td>
+</tr>
+<tr class="even">
+<td>ADR</td>
+<td>Décision d’architecture</td>
+</tr>
+<tr class="odd">
+<td>JDK</td>
+<td>Java Development Kit</td>
+</tr>
+<tr class="even">
+<td>REQ</td>
+<td>Exigence</td>
+</tr>
+<tr class="odd">
+<td>UC</td>
+<td>Cas d’utilisation</td>
+</tr>
+<tr class="even">
+<td>DES</td>
+<td>Élément de conception</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Liste des figures</strong></p>
+<p>Aucun.</p>
+<p><strong>Liste des tableaux</strong></p>
+<ul>
+<li>Tableau TAB-0006 : Exigences non fonctionnelles</li>
+</ul>
+<h1 id="introduction">1. Introduction</h1>
+<p>Ce document fait partie de la documentation du projet Songo. Il est
+classé dans la catégorie REQ.</p>
+<h1 id="objectifs">2. Objectifs</h1>
+<p>Spécifier les qualités attendues.</p>
+<h1 id="périmètre">3. Périmètre</h1>
+<p>Portabilité, maintenabilité, sécurité, capacité.</p>
+<h1 id="références">4. Références</h1>
+<p>Règles de génération de la documentation d’un projet en génie
+logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
+sources du projet 1.0.0.</p>
+<h1 id="définitions">5. Définitions</h1>
+<p>Case : un des 14 trous du plateau. Semis : distribution des graines.
+Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
+<h1 id="exigences">6. Exigences</h1>
+<p><strong>Tableau TAB-0006 : Exigences non fonctionnelles</strong></p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 25%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Titre</th>
+<th>Description</th>
+<th>Critère</th>
+<th>Vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REQ-NFUNC-001</td>
+<td>Portabilité</td>
+<td>JDK 25 ou plus ; exécution console, Swing et navigateur.</td>
+<td>Build avec release 25.</td>
+<td>Journal songo-parent : BUILD SUCCESS</td>
+</tr>
+<tr class="even">
+<td>REQ-NFUNC-002</td>
+<td>Maintenabilité</td>
+<td>Le domaine (modele, regles, joueur, jeu, vue) ne dépend pas de
+Spring.</td>
+<td>Aucun import Spring dans ces paquets.</td>
+<td>Contrôle statique à la génération</td>
+</tr>
+<tr class="odd">
+<td>REQ-NFUNC-003</td>
+<td>Immuabilité</td>
+<td>La position n’est jamais modifiée en place.</td>
+<td>Les tableaux sont copiés.</td>
+<td>TEST-UNIT-002</td>
+</tr>
+<tr class="even">
+<td>REQ-NFUNC-004</td>
+<td>Traçabilité d’exécution</td>
+<td>Un journal horodaté par lancement et par module construit.</td>
+<td>Fichiers logs/<module>-date.log.</td>
+<td>TEST-UNIT-029, TEST-UNIT-030</td>
+</tr>
+<tr class="odd">
+<td>REQ-NFUNC-005</td>
+<td>Sécurité</td>
+<td>Le serveur web n’écoute que sur 127.0.0.1.</td>
+<td>server.address=127.0.0.1.</td>
+<td>Inspection de application.properties</td>
+</tr>
+<tr class="even">
+<td>REQ-NFUNC-006</td>
+<td>Capacité</td>
+<td>500 parties au plus en mémoire.</td>
+<td>La moins récemment utilisée est retirée.</td>
+<td>NOT_VERIFIED (aucun test automatisé)</td>
+</tr>
+<tr class="odd">
+<td>REQ-NFUNC-007</td>
+<td>Non-régression</td>
+<td>Les parties et choix de référence restent identiques.</td>
+<td>Empreintes inchangées.</td>
+<td>TEST-REGR-001, TEST-REGR-002</td>
+</tr>
+<tr class="even">
+<td>REQ-NFUNC-008</td>
+<td>Partage du moteur</td>
+<td>Toutes les interfaces utilisent la même logique de jeu.</td>
+<td>Le serveur délègue les coups à songo-jeu.</td>
+<td>TEST-INTEG-008 (partiel)</td>
+</tr>
+<tr class="odd">
+<td>REQ-NFUNC-009</td>
+<td>Présentation accessible</td>
+<td>Les interfaces web libellent les cases et désactivent les coups non
+disponibles.</td>
+<td>Libellés et état des boutons vérifiés dans Angular et React.</td>
+<td>TEST-MAN-001 (manuel proposé)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="limites">7. Limites</h1>
+<p>Aucun objectif de temps de réponse ou de disponibilité n’est établi.
+Une mesure de charge nécessiterait un protocole convenu. Les critères
+proposés doivent être confirmés avant de servir de seuils de
+réception.</p>
+<h1 id="contraintes-et-hypothèses">8. Contraintes et hypothèses</h1>
+<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
+vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<h1 id="conclusions">9. Conclusions</h1>
+<p>Aucune exigence de performance chiffrée n’est définie dans les
+sources.</p>
+<h1 id="annexes">Annexes</h1>
+<p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
+section « Définitions ».</p>
+</body>
+</html>

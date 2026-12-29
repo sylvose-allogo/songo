@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Cas de tests</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Cas de tests</h1>
+<p class="subtitle">Songo — SONGO-DOC-TST-0002</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#objectifs" id="toc-objectifs">2. Objectifs</a></li>
+<li><a href="#périmètre" id="toc-périmètre">3. Périmètre</a></li>
+<li><a href="#références" id="toc-références">4. Références</a></li>
+<li><a href="#définitions" id="toc-définitions">5. Définitions</a></li>
+<li><a href="#cas" id="toc-cas">6. Cas</a></li>
+<li><a href="#scénarios-de-validation" id="toc-scénarios-de-validation">7. Scénarios de validation</a></li>
+<li><a href="#contraintes-et-hypothèses" id="toc-contraintes-et-hypothèses">8. Contraintes et hypothèses</a></li>
+<li><a href="#conclusions" id="toc-conclusions">9. Conclusions</a></li>
+<li><a href="#annexes" id="toc-annexes">Annexes</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-TST-0002</td>
+</tr>
+<tr class="odd">
+<td>Catégorie</td>
+<td>TST</td>
+</tr>
+<tr class="even">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="odd">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="even">
+<td>Auteur</td>
+<td>Sylvose Allogo (rédaction assistée par IA, à réviser)</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+<tr class="even">
+<td>Révision source</td>
+<td>UNKNOWN</td>
+</tr>
+<tr class="odd">
+<td>Confidentialité</td>
+<td>INTERNAL (proposée)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approbations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rôle</th>
+<th>Nom</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réviseur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Approbateur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abréviations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interface de programmation</td>
+</tr>
+<tr class="even">
+<td>ADR</td>
+<td>Décision d’architecture</td>
+</tr>
+<tr class="odd">
+<td>JDK</td>
+<td>Java Development Kit</td>
+</tr>
+<tr class="even">
+<td>REQ</td>
+<td>Exigence</td>
+</tr>
+<tr class="odd">
+<td>UC</td>
+<td>Cas d’utilisation</td>
+</tr>
+<tr class="even">
+<td>DES</td>
+<td>Élément de conception</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Liste des figures</strong></p>
+<p>Aucun.</p>
+<p><strong>Liste des tableaux</strong></p>
+<ul>
+<li>Tableau TAB-0016 : Cas de tests</li>
+</ul>
+<h1 id="introduction">1. Introduction</h1>
+<p>Ce document fait partie de la documentation du projet Songo. Il est
+classé dans la catégorie TST.</p>
+<h1 id="objectifs">2. Objectifs</h1>
+<p>Inventorier les cas automatisés.</p>
+<h1 id="périmètre">3. Périmètre</h1>
+<p>Cas lus dans les sources de test ; l’attendu est celui des assertions
+du code.</p>
+<h1 id="références">4. Références</h1>
+<p>Règles de génération de la documentation d’un projet en génie
+logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
+sources du projet 1.0.0.</p>
+<h1 id="définitions">5. Définitions</h1>
+<p>Case : un des 14 trous du plateau. Semis : distribution des graines.
+Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
+<h1 id="cas">6. Cas</h1>
+<p><strong>Tableau TAB-0016 : Cas de tests</strong></p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 24%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Classe</th>
+<th>Cas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TEST-UNIT-001</td>
+<td>ModeleTests</td>
+<td>position initiale</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-002</td>
+<td>ModeleTests</td>
+<td>immuabilité</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-003</td>
+<td>ReglesTests</td>
+<td>prise avec</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-004</td>
+<td>ReglesTests</td>
+<td>chaîne jusqu&#39;à la première case</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-005</td>
+<td>ReglesTests</td>
+<td>chaîne interrompue</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-006</td>
+<td>ReglesTests</td>
+<td>camp du joueur 1 adverse</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-007</td>
+<td>ReglesTests</td>
+<td>pas de prise chez soi</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-008</td>
+<td>ReglesTests</td>
+<td>première case seule</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-009</td>
+<td>ReglesTests</td>
+<td>fin de grand tour</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-010</td>
+<td>ReglesTests</td>
+<td>grand chelem</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-011</td>
+<td>ReglesTests</td>
+<td>la dernière case adverse évite le chelem</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-012</td>
+<td>ReglesTests</td>
+<td>7e case faible</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-013</td>
+<td>ReglesTests</td>
+<td>solidarité inactive</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-014</td>
+<td>ReglesTests</td>
+<td>solidarité : 7 graines suffisent</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-015</td>
+<td>ReglesTests</td>
+<td>solidarité : maximum</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-016</td>
+<td>ReglesTests</td>
+<td>solidarité : grenier</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-017</td>
+<td>ReglesTests</td>
+<td>semis de 13 graines</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-018</td>
+<td>ReglesTests</td>
+<td>grenier de 16 graines</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-019</td>
+<td>ReglesTests</td>
+<td>compteur sans capture</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-020</td>
+<td>ReglesTests</td>
+<td>aucun coup sur case vide</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-021</td>
+<td>ReglesTests</td>
+<td>fin : objectif exact</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-022</td>
+<td>ReglesTests</td>
+<td>fin : 10 graines</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-023</td>
+<td>ReglesTests</td>
+<td>fin : limite et blocage</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-024</td>
+<td>ReglesTests</td>
+<td>scores finaux</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-025</td>
+<td>ReglesTests</td>
+<td>vainqueur</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-026</td>
+<td>OptionsTests</td>
+<td>valeurs par défaut</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-027</td>
+<td>OptionsTests</td>
+<td>toutes les options</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-028</td>
+<td>OptionsTests</td>
+<td>option refusée</td>
+</tr>
+<tr class="odd">
+<td>TEST-INTEG-001</td>
+<td>IntegrationTests</td>
+<td>victoire du joueur 1</td>
+</tr>
+<tr class="even">
+<td>TEST-INTEG-002</td>
+<td>IntegrationTests</td>
+<td>victoire du joueur 2</td>
+</tr>
+<tr class="odd">
+<td>TEST-INTEG-003</td>
+<td>IntegrationTests</td>
+<td>l&#39;ordinateur saisit la victoire</td>
+</tr>
+<tr class="even">
+<td>TEST-INTEG-004</td>
+<td>IntegrationTests</td>
+<td>l&#39;ordinateur évite une défaite immédiate</td>
+</tr>
+<tr class="odd">
+<td>TEST-INTEG-005</td>
+<td>IntegrationTests</td>
+<td>l&#39;invite nomme le bon joueur</td>
+</tr>
+<tr class="even">
+<td>TEST-INTEG-006</td>
+<td>IntegrationTests</td>
+<td>abandon et fin de saisie</td>
+</tr>
+<tr class="odd">
+<td>TEST-REGR-001</td>
+<td>RegressionTests</td>
+<td>2000 parties de référence</td>
+</tr>
+<tr class="even">
+<td>TEST-REGR-002</td>
+<td>RegressionTests</td>
+<td>choix de l&#39;ordinateur</td>
+</tr>
+<tr class="odd">
+<td>TEST-SYST-001</td>
+<td>SystemeIT</td>
+<td>partie complète jusqu&#39;au résultat</td>
+</tr>
+<tr class="even">
+<td>TEST-SYST-002</td>
+<td>SystemeIT</td>
+<td>contre l&#39;ordinateur</td>
+</tr>
+<tr class="odd">
+<td>TEST-SYST-003</td>
+<td>SystemeIT</td>
+<td>autotest</td>
+</tr>
+<tr class="even">
+<td>TEST-SYST-004</td>
+<td>SystemeIT</td>
+<td>variante, ordinateur et restriction au choix</td>
+</tr>
+<tr class="odd">
+<td>TEST-SYST-005</td>
+<td>SystemeIT</td>
+<td>code d&#39;erreur</td>
+</tr>
+<tr class="even">
+<td>TEST-SYST-006</td>
+<td>SystemeIT</td>
+<td>l&#39;aide cite toutes les options</td>
+</tr>
+<tr class="odd">
+<td>TEST-SYST-007</td>
+<td>SystemeIT</td>
+<td>erreur explicite suivie de l&#39;aide</td>
+</tr>
+<tr class="even">
+<td>TEST-SYST-008</td>
+<td>SystemeIT</td>
+<td>saisie invalide : message et nouvelle demande</td>
+</tr>
+<tr class="odd">
+<td>TEST-SYST-009</td>
+<td>SystemeIT</td>
+<td>invite : coups permis et sortie</td>
+</tr>
+<tr class="even">
+<td>TEST-SYST-010</td>
+<td>SystemeIT</td>
+<td>saisie tolérante</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-029</td>
+<td>JournalTests</td>
+<td>racineDuProjet</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-030</td>
+<td>JournalTests</td>
+<td>nomDuFichier</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-031</td>
+<td>ExtensionsTests</td>
+<td>varianteSimpleSansInterditNiGrenier</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-032</td>
+<td>ExtensionsTests</td>
+<td>varianteSimpleConserveLesGraines</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-033</td>
+<td>ExtensionsTests</td>
+<td>septiemeStricte</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-034</td>
+<td>ExtensionsTests</td>
+<td>gloutonPrendLaCapture</td>
+</tr>
+<tr class="odd">
+<td>TEST-UNIT-035</td>
+<td>ExtensionsTests</td>
+<td>joueurGraphiqueAttendLeClic</td>
+</tr>
+<tr class="even">
+<td>TEST-UNIT-036</td>
+<td>ExtensionsTests</td>
+<td>fermetureVautAbandon</td>
+</tr>
+<tr class="odd">
+<td>TEST-INTEG-007</td>
+<td>ApplicationTests</td>
+<td>contexteEtAide</td>
+</tr>
+<tr class="even">
+<td>TEST-INTEG-008</td>
+<td>ServicePartiesTests</td>
+<td>humainPuisOrdinateur</td>
+</tr>
+<tr class="odd">
+<td>TEST-INTEG-009</td>
+<td>ServicePartiesTests</td>
+<td>refusDesCoupsInvalides</td>
+</tr>
+<tr class="even">
+<td>TEST-MAN-001</td>
+<td>Manuel (proposé)</td>
+<td>un coup dans Angular et React, libellés et boutons vérifiés</td>
+</tr>
+</tbody>
+</table>
+<h1 id="scénarios-de-validation">7. Scénarios de validation</h1>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scénario</th>
+<th>Préparation et action</th>
+<th>Résultat attendu</th>
+<th>Cas détaillés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SCN-001</td>
+<td>Construire une position initiale</td>
+<td>14 cases de 5 graines, scores nuls</td>
+<td>TEST-UNIT-001</td>
+</tr>
+<tr class="even">
+<td>SCN-002</td>
+<td>Examiner une case vide</td>
+<td>Aucun coup depuis cette case</td>
+<td>TEST-UNIT-020</td>
+</tr>
+<tr class="odd">
+<td>SCN-003</td>
+<td>Finir un semis sur une case adverse de 2 à 4 graines</td>
+<td>Prise, chaîne et grand chelem respectés</td>
+<td>TEST-UNIT-003 à 011</td>
+</tr>
+<tr class="even">
+<td>SCN-004</td>
+<td>Atteindre le seuil ou la limite</td>
+<td>Fin détectée, scores calculés</td>
+<td>TEST-UNIT-021 à 024</td>
+</tr>
+<tr class="odd">
+<td>SCN-005</td>
+<td>Faire jouer l’ordinateur</td>
+<td>Choix légal</td>
+<td>TEST-INTEG-003, 004, TEST-REGR-002</td>
+</tr>
+<tr class="even">
+<td>SCN-006</td>
+<td>Créer une session web et jouer</td>
+<td>État et tour cohérents</td>
+<td>TEST-INTEG-008</td>
+</tr>
+<tr class="odd">
+<td>SCN-007</td>
+<td>Jouer un coup interdit</td>
+<td>Refus</td>
+<td>TEST-INTEG-009</td>
+</tr>
+<tr class="even">
+<td>SCN-008</td>
+<td>Passer une option invalide</td>
+<td>Message et code non nul</td>
+<td>TEST-UNIT-028, TEST-SYST-005</td>
+</tr>
+<tr class="odd">
+<td>SCN-009</td>
+<td>Jouer un coup dans chaque interface web</td>
+<td>Plateau et tour actualisés</td>
+<td>TEST-MAN-001</td>
+</tr>
+<tr class="even">
+<td>SCN-010</td>
+<td>Choisir variante et 7e case stricte</td>
+<td>Règles appliquées</td>
+<td>TEST-UNIT-031 à 033</td>
+</tr>
+</tbody>
+</table>
+<p>Jeux de données : position initiale, chaînes de capture interrompues,
+7e case faible, camp adverse vide. Consigner pour chaque échec
+l’identifiant, la version, les étapes, le résultat observé et la
+décision.</p>
+<h1 id="contraintes-et-hypothèses">8. Contraintes et hypothèses</h1>
+<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
+vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<h1 id="conclusions">9. Conclusions</h1>
+<p>Un cas paramétré (préfixe de nom) produit plusieurs exécutions, d’où
+un nombre d’exécutions supérieur au nombre de lignes.</p>
+<h1 id="annexes">Annexes</h1>
+<p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
+section « Définitions ».</p>
+</body>
+</html>

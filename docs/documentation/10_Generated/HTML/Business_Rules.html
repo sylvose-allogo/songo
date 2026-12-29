@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Règles de gestion</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Règles de gestion</h1>
+<p class="subtitle">Songo — SONGO-DOC-REQ-0003</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#introduction" id="toc-introduction">1.
+Introduction</a></li>
+<li><a href="#objectifs" id="toc-objectifs">2. Objectifs</a></li>
+<li><a href="#périmètre" id="toc-périmètre">3. Périmètre</a></li>
+<li><a href="#références" id="toc-références">4. Références</a></li>
+<li><a href="#définitions" id="toc-définitions">5. Définitions</a></li>
+<li><a href="#matériel-et-semis" id="toc-matériel-et-semis">6. Matériel
+et semis</a></li>
+<li><a href="#captures" id="toc-captures">7. Captures</a></li>
+<li><a href="#e-case-et-solidarité" id="toc-e-case-et-solidarité">8. 7e
+case et solidarité</a></li>
+<li><a href="#fin-et-victoire" id="toc-fin-et-victoire">9. Fin et
+victoire</a></li>
+<li><a href="#variantes" id="toc-variantes">10. Variantes</a></li>
+<li><a href="#acteurs-et-déroulement" id="toc-acteurs-et-déroulement">11. Acteurs et déroulement</a></li>
+<li><a href="#contraintes-et-hypothèses" id="toc-contraintes-et-hypothèses">12. Contraintes et
+hypothèses</a></li>
+<li><a href="#conclusions" id="toc-conclusions">13. Conclusions</a></li>
+<li><a href="#annexes" id="toc-annexes">Annexes</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-REQ-0003</td>
+</tr>
+<tr class="odd">
+<td>Catégorie</td>
+<td>REQ</td>
+</tr>
+<tr class="even">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="odd">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="even">
+<td>Auteur</td>
+<td>Sylvose Allogo (rédaction assistée par IA, à réviser)</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+<tr class="even">
+<td>Révision source</td>
+<td>UNKNOWN</td>
+</tr>
+<tr class="odd">
+<td>Confidentialité</td>
+<td>INTERNAL (proposée)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Approbations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rôle</th>
+<th>Nom</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Réviseur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Approbateur</td>
+<td>À désigner</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Abréviations</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API</td>
+<td>Interface de programmation</td>
+</tr>
+<tr class="even">
+<td>ADR</td>
+<td>Décision d’architecture</td>
+</tr>
+<tr class="odd">
+<td>JDK</td>
+<td>Java Development Kit</td>
+</tr>
+<tr class="even">
+<td>REQ</td>
+<td>Exigence</td>
+</tr>
+<tr class="odd">
+<td>UC</td>
+<td>Cas d’utilisation</td>
+</tr>
+<tr class="even">
+<td>DES</td>
+<td>Élément de conception</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Liste des figures</strong></p>
+<p>Aucun.</p>
+<p><strong>Liste des tableaux</strong></p>
+<ul>
+<li>Tableau TAB-0007 : Variantes et options</li>
+</ul>
+<h1 id="introduction">1. Introduction</h1>
+<p>Ce document fait partie de la documentation du projet Songo. Il est
+classé dans la catégorie REQ.</p>
+<h1 id="objectifs">2. Objectifs</h1>
+<p>Définir les règles du jeu appliquées.</p>
+<h1 id="périmètre">3. Périmètre</h1>
+<p>Variante Ewondo et Bulu (référence citée par le projet : Club Awalé)
+et options.</p>
+<h1 id="références">4. Références</h1>
+<p>Règles de génération de la documentation d’un projet en génie
+logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
+sources du projet 1.0.0.</p>
+<h1 id="définitions">5. Définitions</h1>
+<p>Case : un des 14 trous du plateau. Semis : distribution des graines.
+Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
+<h1 id="matériel-et-semis">6. Matériel et semis</h1>
+<p>14 cases en deux rangées de 7, 70 graines, 5 par case. Le joueur sème
+les graines d’une de ses cases une à une. Avec 14 graines ou plus, après
+un tour sans la case de départ, le reste va uniquement chez
+l’adversaire.</p>
+<h1 id="captures">7. Captures</h1>
+<ul>
+<li>La dernière graine tombe chez l’adversaire et la case contient 2 à 4
+graines.</li>
+<li>Les cases adverses précédentes contenant 2 à 4 graines sont prises
+en chaîne.</li>
+<li>Pas de prise si le semis finit sur la première case adverse ; en fin
+de grand tour sur cette case, une graine est prise.</li>
+<li>Grand chelem : aucune prise.</li>
+</ul>
+<h1 id="e-case-et-solidarité">8. 7e case et solidarité</h1>
+<p>Jouer 1 ou 2 graines depuis la 7e case est interdit sauf contrainte ;
+elles reviennent alors à l’adversaire. Si le camp adverse est vide, il
+faut lui donner au moins 7 graines, sinon le maximum.</p>
+<h1 id="fin-et-victoire">9. Fin et victoire</h1>
+<p>La partie finit quand un joueur atteint l’objectif (40 par défaut),
+qu’il reste moins de 10 graines, qu’aucun coup n’est possible ou que la
+limite de coups sans capture est atteinte (200, protection ajoutée par
+le programme). Sans objectif atteint, chacun ajoute les graines de son
+camp. Le gagnant atteint l’objectif et dépasse l’autre ; sinon la partie
+est nulle.</p>
+<h1 id="variantes">10. Variantes</h1>
+<p><strong>Tableau TAB-0007 : Variantes et options</strong></p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>--variante=simple</td>
+<td>Sans grenier ni interdit de la 7e case</td>
+</tr>
+<tr class="even">
+<td>--septieme-stricte</td>
+<td>7e case : au moins 8 graines, capture ou contrainte</td>
+</tr>
+<tr class="odd">
+<td>--victoire=36..70</td>
+<td>Objectif de graines</td>
+</tr>
+</tbody>
+</table>
+<h1 id="acteurs-et-déroulement">11. Acteurs et déroulement</h1>
+<p>Le joueur humain choisit une case de son camp ; le joueur
+informatique choisit selon sa stratégie. Le moteur applique les règles
+et l’interface présente le résultat.</p>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cas</th>
+<th>Déroulement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nouvelle partie</td>
+<td>Choisir les options, initialiser le plateau, afficher le premier
+tour</td>
+</tr>
+<tr class="even">
+<td>Jouer</td>
+<td>Sélectionner une case autorisée, appliquer le coup, afficher la
+position</td>
+</tr>
+<tr class="odd">
+<td>Finir</td>
+<td>Calculer les scores et afficher le résultat</td>
+</tr>
+</tbody>
+</table>
+<p>Scénario alternatif : le service web refuse un coup non autorisé ; le
+joueur choisit un coup permis ou lance une nouvelle partie. La variante
+simple modifie le semis et retire l’interdit standard de la 7e case.</p>
+<h1 id="contraintes-et-hypothèses">12. Contraintes et hypothèses</h1>
+<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
+vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<h1 id="conclusions">13. Conclusions</h1>
+<p>Les règles varient selon les communautés ; ce document décrit le
+choix du programme.</p>
+<h1 id="annexes">Annexes</h1>
+<p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
+section « Définitions ».</p>
+</body>
+</html>
