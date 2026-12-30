@@ -73,3 +73,7 @@ Usabilité avec des joueurs (3 à 5 personnes) : non réalisée.
 | ANO-03 | `--aide`, `--test` et `--septieme-stricte` acceptent une valeur ignorée (`--test=abc`). | `Options.lire` | Faible |
 | ANO-04 | `ReadMe.md` annonce 45 tests unitaires et 72 au total ; les journaux donnent 46 et 73. | Journaux de 07:33 | Faible |
 | ANO-05 | Les ReadMe des modules pointent vers `../readMe.md` au lieu de `ReadMe.md` (lien rompu si la casse compte). | `songo-jeu` et `songo-web/ReadMe.md` | Faible |
+
+## Jeu pour les réseaux sociaux
+
+`node songo-social/tests/moteurTest.js` : conservation des 70 graines. Parité avec Java (`Parite.java`) : 8000 parties, aucun écart. Essai Chromium : 7e case stricte et reprise réussies. Non testés : sons, publicités, plateformes.

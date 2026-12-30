@@ -13,7 +13,7 @@
 
 ## Vue d'ensemble
 
-Un moteur Java autonome (`songo-jeu`), réutilisé par un serveur Spring Boot (`songo-web`) qui sert deux interfaces web. Les règles n'existent qu'à un endroit : le moteur.
+Un moteur Java autonome (`songo-jeu`), réutilisé par un serveur Spring Boot (`songo-web`) qui sert deux interfaces web. Les règles n'existent qu'à un endroit : le moteur. Exception : `songo-social`, hors Maven, en contient une copie en JavaScript.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,8 @@ flowchart LR
     Angular[songo-angular] -->|HTTP JSON| Web[songo-web]
     React[songo-react] -->|HTTP JSON| Web
     Web --> Jeu
-```
+
+    Social[Facebook / YouTube] --> JS["songo-social (règles copiées en JavaScript)"]```
 
 *FIG-0001 : contexte et conteneurs.*
 
@@ -74,6 +75,7 @@ En développement, les serveurs Angular et Vite relaient `/api` vers `http://127
 | ADR-03 | Règles contrôlées côté serveur | Le client ne peut pas imposer un coup interdit |
 | ADR-04 | État web en mémoire, LRU de 500 | Simple ; perdu à l'arrêt, une seule instance |
 | ADR-05 | Écoute locale sans authentification | À sécuriser avant toute exposition réseau |
+| ADR-06 | `songo-social` sans serveur, règles copiées en JavaScript | Règles à maintenir à deux endroits |
 
 ## Qualités et limites
 

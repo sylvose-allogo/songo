@@ -115,6 +115,8 @@ Web, puis ouvrir http://127.0.0.1:8080/ :
 java -jar songo-web/target/songo-web.jar
 ```
 
+Jeu pour les réseaux sociaux : lancer `sh songo-social/construire.sh`, puis ouvrir `songo-social/dist/web/index.html`.
+
 # 9. Dépannage
 
 

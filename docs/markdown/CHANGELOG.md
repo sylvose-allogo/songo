@@ -13,17 +13,14 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). L'archive ne contient pas d'historique Git : seule la version 1.0.0 est décrite.
 
-## [Non publié]
-
-### Ajouté
-
-- Swagger (OpenAPI 3.0.3) dans `docs/swagger/`.
-- `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `TEST_PLAN.md`, `TRACEABILITY.md` et `CHANGELOG.md`.
-
 ## [1.0.0] - 2026-12-29
 
 ### Ajouté
 
+- Module `songo-social` : jeu JavaScript, paquets Facebook et YouTube.
+- Swagger (OpenAPI 3.0.3) dans `docs/swagger/`.
+- `REQUIREMENTS.md`, `ARCHITECTURE.md`, `DESIGN.md`, `TEST_PLAN.md`, `TRACEABILITY.md` et `CHANGELOG.md`.
+- Jeu `songo-social` : son, sauvegarde, publicité, 7e case stricte.
 - Moteur du Songo : semis, grenier, captures, grand chelem, 7e case, solidarité, fin de partie.
 - Variantes `songo` et `simple`, restriction 7e case stricte.
 - Ordinateurs alpha-bêta et glouton.

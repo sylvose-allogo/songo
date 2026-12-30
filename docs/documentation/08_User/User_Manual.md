@@ -127,6 +127,8 @@ java -jar songo-jeu/target/songo-exec.jar --variante=simple --ordinateur=glouton
 
 Swing : seules les cases permises sont cliquables. Web : cochez les options puis « Nouvelle partie » ; l’objectif (40), la limite (200) et la profondeur (6) sont fixes.
 
+Jeu pour les réseaux sociaux : choisir les règles (songo ou initiation), puis Facile, Moyen, Difficile ou À deux. Toucher une case entourée de jaune pour semer. Le bouton Menu quitte la partie. Le menu permet aussi de rendre la 7e case stricte, de couper le son et de reprendre la partie sauvegardée. Une publicité peut s’afficher après une partie sur Facebook ou YouTube.
+
 # 10. Messages et FAQ
 
 

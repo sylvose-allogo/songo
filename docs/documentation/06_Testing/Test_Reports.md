@@ -114,6 +114,8 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | ServicePartiesTests | 2 | 0 | 0 | 0 | 0.157 |
 
 
+Jeu songo-social (2026-12-29) : 2000 parties sans perte de graines ; 8000 parties identiques aux règles Java (JDK 21) ; essai Chromium réussi (7e case stricte, reprise). Sons, publicités et plateformes non testés.
+
 # 8. Anomalies
 
 

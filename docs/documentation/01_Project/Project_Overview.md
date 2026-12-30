@@ -121,6 +121,8 @@ La figure FIG-0001 illustre ce point.
 | songo-react | Interface React 19.3 (Vite 8.4) |
 
 
+Hors Maven, `songo-social` fournit le jeu pour les réseaux sociaux (JavaScript).
+
 # 9. Acteurs et cas d’utilisation
 
 

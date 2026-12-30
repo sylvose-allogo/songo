@@ -85,6 +85,8 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 
 **Logiciel** : moteur Songo (variantes songo et simple), console, Swing, serveur REST, interfaces Angular et React, journaux Maven et d’exécution.
 
+**Réseaux sociaux** : jeu JavaScript (songo-social) avec son, sauvegarde, publicité et 7e case stricte ; paquets Facebook et YouTube.
+
 **Documentation** : première génération (statut DRAFT).
 
 # 7. Contraintes et hypothèses

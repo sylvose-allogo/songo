@@ -1,6 +1,6 @@
 # Songo (Songo'o)
 
-Jeu de semailles Fang à deux joueurs (Gabon, Guinée équatoriale, Cameroun, etc.), en Java, pour la console, Swing et le web (Angular, React). Référence des règles : [Club Awalé](https://www.clubawale.com/post/comment-jouer-le-songo).
+Jeu de semailles Fang à deux joueurs (Gabon, Guinée équatoriale, Cameroun, etc.), en Java, pour la console, Swing et le web (Angular, React), avec une version JavaScript pour les réseaux sociaux. Référence des règles : [Club Awalé](https://www.clubawale.com/post/comment-jouer-le-songo).
 
 Le Songo (ou Songo'o) est un jeu de stratégie traditionnel de la famille des mancalas (jeux de semailles), très populaire en Afrique centrale, notamment au Cameroun et au Gabon. C'est aussi un sujet classique d'étude et de développement en informatique (voir la section 12).
 
@@ -14,7 +14,7 @@ Le Songo (ou Songo'o) est un jeu de stratégie traditionnel de la famille des ma
 | Date | 2026-12-29 |
 | Version | 1.0.0 |
 
-Détail par module : [songo-jeu](songo-jeu/ReadMe.md), [songo-angular](songo-angular/ReadMe.md), [songo-react](songo-react/ReadMe.md), [songo-web](songo-web/ReadMe.md).
+Détail par module : [songo-jeu](songo-jeu/ReadMe.md), [songo-angular](songo-angular/ReadMe.md), [songo-react](songo-react/ReadMe.md), [songo-web](songo-web/ReadMe.md), [songo-social](songo-social/ReadMe.md).
 
 ## 1. Fonctionnalités
 
@@ -23,6 +23,7 @@ Détail par module : [songo-jeu](songo-jeu/ReadMe.md), [songo-angular](songo-ang
 - Captures simples et en chaîne, grenier, solidarité, grand chelem, interdit de la 7e case
 - Objectif de victoire, joueur qui commence et limite de coups paramétrables
 - Interfaces console, Swing, Angular et React
+- Jeu pour les réseaux sociaux (`songo-social`) : son, sauvegarde, publicité, 7e case stricte ; paquets Facebook et YouTube
 - Deux variantes, deux ordinateurs et une restriction optionnelle
 - Abandon à tout moment (`q`, ou fermeture de la fenêtre)
 - Vérification intégrée des règles (`--test`)
@@ -152,6 +153,10 @@ Développement : lancer le serveur, puis `npm install` et `npm run dev` dans `so
 | Parcours navigateur (un coup, réponse de l’ordinateur) | Réussi sur les deux, avec un serveur de test à la place de Spring |
 | Contrôleur REST | Non vérifié |
 
+## Jeu pour les réseaux sociaux
+
+`songo-social` est un jeu en JavaScript sur canvas, sans serveur, construit à part de Maven : `sh songo-social/construire.sh`. Il reprend les règles en copie. Détails, limites et publication : [songo-social/ReadMe.md](songo-social/ReadMe.md).
+
 ## 3. Règles du jeu
 
 ### Matériel
@@ -245,6 +250,7 @@ pom.xml                        parent (4 modules)
 outils/journal-maven/          source de l'extension
 logs/                          journaux (créé automatiquement)
 songo-angular/  songo-react/  songo-web/
+songo-social/                  jeu pour les réseaux sociaux (hors Maven)
 songo-jeu/
 src/main/java/songo/
 ├── Songo.java                 point d'entrée Spring Boot

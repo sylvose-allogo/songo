@@ -293,6 +293,14 @@ Quitter à tout moment.
 - Cas d’utilisation : UC-003
 - Statut : À valider
 
+### REQ-FUNC-022 : Jeu pour les réseaux sociaux
+
+Le module songo-social permet de jouer sans serveur, à deux ou contre l’ordinateur, et produit les paquets Facebook et YouTube. Vérification : partielle (conservation des graines seulement).
+
+### REQ-FUNC-023 : Son, sauvegarde, publicité et 7e case stricte
+
+songo-social propose des sons pouvant être coupés, reprend la partie sauvegardée, demande une publicité entre deux parties sur Facebook et YouTube et offre la règle stricte de la 7e case. Vérification : partielle (sons et publicités non testés).
+
 # 7. Cas d’utilisation et scénarios
 
 

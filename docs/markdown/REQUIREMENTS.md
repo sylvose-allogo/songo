@@ -54,6 +54,13 @@ Exigences **reconstituées à partir du code, des tests et des ReadMe** de la ve
 | REQ-FUNC-0027 | Un journal horodaté par lancement, dans logs/. |
 | REQ-FUNC-0028 | Un journal de build par module. |
 
+| REQ-FUNC-0029 | Jeu dans le navigateur, à deux ou contre l'ordinateur, sans serveur (`songo-social`). |
+| REQ-FUNC-0030 | Paquets pour Facebook Instant Games et YouTube Playables. |
+| REQ-FUNC-0031 | `songo-social` : effets sonores pouvant être coupés. |
+| REQ-FUNC-0032 | `songo-social` : sauvegarde et reprise de la partie et des réglages. |
+| REQ-FUNC-0033 | `songo-social` : publicité interstitielle entre deux parties (Facebook, YouTube). |
+| REQ-FUNC-0034 | `songo-social` : règle stricte de la 7e case au choix. |
+
 ## Exigences non fonctionnelles
 
 | ID | Exigence |

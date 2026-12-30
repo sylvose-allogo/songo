@@ -182,6 +182,8 @@ Les sessions web sont indexées par identifiant, limitées à 500 et restent en 
 *Figure FIG-0009 : Séquence d’un coup web. Source : FIG-0009_sequence_web.mmd, établie d’après SongoWeb.java et ServiceParties.java.*
 
 
+Le module songo-social, hors Maven, s’exécute entièrement dans le navigateur. Il contient une copie JavaScript des règles, à maintenir avec le moteur Java. Il s’appuie sur Web Audio et sur les SDK des plateformes pour la sauvegarde et la publicité.
+
 # 16. Contraintes et hypothèses
 
 

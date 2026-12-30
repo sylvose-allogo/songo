@@ -107,3 +107,7 @@ sequenceDiagram
 ## Points de conception à revoir
 
 Voir les anomalies ANO-01 à ANO-05 dans [TEST_PLAN.md](TEST_PLAN.md).
+
+## Jeu pour les réseaux sociaux
+
+`moteur.js` représente la position par un objet (`cases`, `scores`, `joueur`, `sansCapture`) que `jouerCoup` ne modifie pas. `jeu.js` redessine le canvas après chaque action, l'ordinateur jouant après 800 ms. Pause et reprise sont gérées pour YouTube. Les sons sont produits par Web Audio. La sauvegarde (JSON) passe par le SDK YouTube, les données du joueur Facebook ou `localStorage`. La publicité utilise les SDK des plateformes.

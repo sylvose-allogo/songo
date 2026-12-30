@@ -56,6 +56,13 @@ Source des exigences : [REQUIREMENTS.md](REQUIREMENTS.md). Preuves : journaux du
 | REQ-NFUNC-0007 | ARCHITECTURE | `profil Maven mutation` | Non mesuré | Non testé |
 | REQ-NFUNC-0008 | ARCHITECTURE | `main.ts, main.jsx` | Aucun | Non testé |
 
+| REQ-FUNC-0029 | DESIGN | `songo-social/src` | `moteurTest.js` (graines seulement) | Partiel |
+| REQ-FUNC-0030 | DESIGN | `songo-social/construire.sh` | Aucun | Non testé |
+| REQ-FUNC-0031 | DESIGN | `jeu.js : jouerSon` | Aucun | Non testé |
+| REQ-FUNC-0032 | DESIGN | `jeu.js : charger, sauver` | Essai Chromium | Partiel |
+| REQ-FUNC-0033 | DESIGN | `jeu.js : publicite` | Aucun | Non testé |
+| REQ-FUNC-0034 | DESIGN | `moteur.js : coupsLegaux` | `Parite.java` | Vérifié |
+
 ## Test vers exigences
 
 | Test | Exigences |
