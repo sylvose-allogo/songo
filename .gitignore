@@ -21,12 +21,11 @@ war/WEB-INF/classes/
 
 # ignore generated folders
 **/target/**
-build/**
-bin/**
-tmp/**
-log/**
-logs/
-!.mvn/journal/songo-journal.jar
+**/build/**
+**/bin/**
+**/tmp/**
+**/log/**
+**/logs/**
 
 **/node/**
 **/node_modules/**
@@ -58,4 +57,18 @@ release.properties
 *.launch
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml 
-hs_err_pid*songo-social/dist/
+hs_err_pid*
+
+# Distributions de songo-social : seul le projet Cocos est conservé
+songo-social/dist/*
+!songo-social/dist/cocos/
+
+# Cocos Creator : caches et fichiers recopiés depuis songo-social/src
+songo-social/dist/cocos/library/
+songo-social/dist/cocos/temp/
+songo-social/dist/cocos/local/
+songo-social/dist/cocos/build/
+songo-social/dist/cocos/profiles/
+songo-social/dist/cocos/assets/scripts/*.ts
+songo-social/dist/cocos/assets/scripts/moteur.js
+songo-social/dist/cocos/assets/resources/sons/*.wav
