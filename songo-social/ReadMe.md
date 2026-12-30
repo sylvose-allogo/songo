@@ -48,7 +48,7 @@ javac -d /tmp/parite ../songo-jeu/src/main/java/songo/modele/*.java ../songo-jeu
 (cd tests && node genererParties.js) | java -cp /tmp/parite Parite
 ```
 
-Essayer : ouvrir `dist/web/index.html`.
+Essayer : ouvrir `dist/songo-web/index.html`.
 
 ## Publicité
 
