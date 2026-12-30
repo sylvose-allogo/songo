@@ -20,23 +20,27 @@ war/WEB-INF/classes/
 *.ear  
 
 # ignore generated folders
-target/**
+**/target/**
 build/**
 bin/**
 tmp/**
 log/**
 logs/
 !.mvn/journal/songo-journal.jar
-node/
-node_modules/
-.angular/
-out/
 
-.settings/**
-.metadata/**
+**/node/**
+**/node_modules/**
+**/out/**
+
+**/.angular/
+**/.settings/**
+**/.metadata/**
 
 # ignore test files
 *.testsettings
+
+# ignore IntelliJ files
+**/*.iml
 
 # ignore Maven files
 pom.xml.tag
