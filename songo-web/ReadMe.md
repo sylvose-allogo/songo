@@ -86,8 +86,43 @@ java -jar songo-web/target/songo-web.jar
 
 ## Journaux
 
-Lors d'un build Maven lancé depuis la racine, la sortie de ce module (compilation, tests, jar) est écrite dans `../logs/songo-web-YYYY-MM-DD-HH-MI-SS.log`.
+Pendant les tests du build, les messages de ce module sont écrits dans `../logs/songo-web_YYYY-MM-DD_HH-MI-SS.log`.
 
 Chaque lancement du serveur crée aussi un journal `songo-web-…` : messages du serveur, parties créées, coups joués et refusés.
 
-Documentation générale, règles du jeu et journaux : [readMe.md](../readMe.md).
+Documentation générale, règles du jeu et journaux : [ReadMe.md](../ReadMe.md).
+
+## Fonctionnalités détaillées par programme
+
+### SongoWeb.java
+
+Serveur web. Source : `src/main/java/com/songo/ga/web/SongoWeb.java`
+
+- Sert les interfaces /angular/ et /react/
+- POST /api/parties, /api/parties/{id}/coups/{case} (0 à 13) et /api/parties/{id}/ordinateur
+- Réponses 404 (partie introuvable) et 409 (demande refusée)
+- Configure les journaux songo-web et songo-jeu
+
+### ServiceParties.java
+
+Parties en mémoire. Source : `src/main/java/com/songo/ga/web/ServiceParties.java`
+
+- Crée une partie avec les options choisies
+- Joue un coup humain ou le coup de l'ordinateur
+- Conserve au plus 500 parties (les moins utilisées sont retirées)
+- Refuse les coups non autorisés et les parties inconnues
+
+### JournalNavigateur.java
+
+Journal des navigateurs. Source : `src/main/java/com/songo/ga/web/JournalNavigateur.java`
+
+- POST /api/journal/{module} pour angular et react
+- Nettoie et tronque chaque message à 500 caractères
+- Limite chaque fichier à environ 10 Mo
+
+### ServicePartiesTests.java
+
+Tests du service web. Source : `src/test/java/com/songo/ga/web/ServicePartiesTests.java`
+
+- Alternance humain et ordinateur
+- Refus des coups invalides et des parties inconnues

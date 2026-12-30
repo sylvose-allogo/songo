@@ -10,10 +10,29 @@
  *
  * @author Sylvose Allogo
  * @version 1.0.0
+ *
+ * Interface React.
+ * Fonctionnalités détaillées :
+ * - Plateau de 14 cases et scores
+ * - Options : contre l'ordinateur, variante simple, glouton, 7e case stricte
+ * - Nouvelle partie, coups du joueur et réponse différée de l'ordinateur
+ * - Message si le serveur ne répond pas
+ * - Envoie ses actions au journal songo-react
  */
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
+
+// Journal : envoyé à songo-web, qui écrit logs/songo-react_DATE.log.
+const journal = (message) => {
+    const texte = 'main.jsx : ' + message;
+    console.info(texte);
+    fetch('/api/journal/react', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: texte }),
+    }).catch(() => console.warn('Journal non transmis'));
+};
 
 const appeler = async (chemin, corps) => {
     const reponse = await fetch('/api/parties' + chemin, {
@@ -22,7 +41,9 @@ const appeler = async (chemin, corps) => {
         body: corps && JSON.stringify(corps),
     });
     if (!reponse.ok) throw new Error();
-    return reponse.json();
+    const etat = await reponse.json();
+    journal(`Réponse reçue : scores ${etat.scores.join('-')}, finie ${etat.finie}`);
+    return etat;
 };
 
 const OPTIONS = [
@@ -50,9 +71,11 @@ function App() {
     const demander = async (chemin, corps) => {
         setAttente(true);
         setErreur('');
+        journal(chemin ? `Demande ${chemin}` : 'Nouvelle partie demandée');
         try {
             setEtat(await appeler(chemin, corps));
         } catch {
+            journal('Échec de la demande');
             setErreur('Le serveur n’a pas répondu. Lancez une nouvelle partie.');
         }
         setAttente(false);
@@ -86,7 +109,10 @@ function App() {
                         <input
                             type="checkbox"
                             checked={options[cle]}
-                            onChange={(e) => setOptions({ ...options, [cle]: e.target.checked })}
+                            onChange={(e) => {
+                                journal(`Option ${cle} : ${e.target.checked}`);
+                                setOptions({ ...options, [cle]: e.target.checked });
+                            }}
                         />{' '}
                         {nom}
                     </label>
@@ -121,4 +147,5 @@ function App() {
     );
 }
 
+journal('Démarrage de l’application');
 createRoot(document.getElementById('root')).render(<App />);

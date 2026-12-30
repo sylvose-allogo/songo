@@ -402,6 +402,10 @@ complémentaires et consignation</h1>
 <td>mvn clean install</td>
 <td>Construction et installation de tous les modules</td>
 </tr>
+<tr class="even">
+<td>sh songo-social/construire.sh</td>
+<td>Création et vérification des quatre distributions</td>
+</tr>
 </tbody>
 </table>
 <p>Les positions ciblées sont construites avec Outils.poser et
@@ -411,6 +415,12 @@ sont dans SystemeIT ; l’essai avec des joueurs reste à faire. Les tests
 manuels du navigateur sont à réaliser sur les deux interfaces.</p>
 <p>Après chaque exécution, consigner la version, la date, le nombre de
 tests, le code de retour et les anomalies.</p>
+<h2 id="mini-jeu-tiktok">Mini jeu TikTok</h2>
+<p>Automatisé : « node songo-social/tests/tiktokTest.mjs » (Node 22.18
+ou plus), avec Cocos et SDK simulés. Manuel, à réaliser : aperçu dans
+Cocos Creator, puis téléphone avec TikTok (menu, sons, sauvegarde,
+publicités vues, interrompues ou indisponibles, arrière-plan,
+disposition, taille du paquet).</p>
 <h1 id="contraintes-et-hypothèses">11. Contraintes et hypothèses</h1>
 <p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
 vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>

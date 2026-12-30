@@ -87,28 +87,25 @@ Inventaire extrait du code source (commentaires Javadoc repris tels quels ; mét
 
 ### Journal
 
-Source : `songo-jeu/src/main/java/songo/Journal.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/Journal.java`
 
 Nom du fichier journal : logs/&lt;module&gt;-YYYY-MM-DD-HH-MI-SS.log, à la racine du projet.
 
 - `public static String propriete(String module)` : Propriété Spring Boot qui active le journal du module.
-- `static Path racine(Path depart)` : Premier dossier parent contenant .mvn ; à défaut, le dossier de départ.
+- `static Path racine(Path depart)` : Premier dossier parent contenant pom.xml et songo-jeu/pom.xml ; à défaut, le dossier de départ.
 - `static String fichier(String module, LocalDateTime instant)`
 
 ### Options
 
-Source : `songo-jeu/src/main/java/songo/Options.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/Options.java`
 
 Valeurs immuables de la ligne de commande : lit, contrôle les bornes et refuse toute option inconnue. Les joueurs sont numérotés 0 et 1 en interne.  Rôle : traduire les arguments du programme en réglages typés, que SongoRunner utilise pour assembler les règles, les joueurs et la vue.  But : concentrer la lecture et le contrôle des arguments en un seul endroit, pour que le reste du jeu ne reçoive que des valeurs valides.  Fonctionnalités :
 
-- `static Options parDefaut()` : Réglages obtenus sans aucun argument.
-- `boolean avecOrdinateur()` : Vrai si l'un des deux camps est tenu par l'ordinateur.
-- `boolean estOrdinateur(int joueur)` : Vrai si le camp indiqué est tenu par l'ordinateur.
 - `static Options lire(String[] arguments)` : Lit la ligne de commande en partant des valeurs par défaut.
 
 ### Songo
 
-Source : `songo-jeu/src/main/java/songo/Songo.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/Songo.java`
 
 Point d’entrée Spring Boot de la console et de l’interface Swing.   Options : java -jar songo-jeu/target/songo-exec.jar [options] --aide                            affiche l’aide --ia=0|1|2                        joueur tenu par l’ordinateur (0 = aucun, défaut 2) --profondeur=N                    force de l’ordinateur, 1 à 10 (défaut 6) --commence=1|2                    joueur qui commence (défaut 1) --limite=N                        fin après N coups sans capture, 1 à 10000 (défaut 200) --victoire=N                      graines pour gagner, 36 à 70 (défaut 40) --test                            vérifie les règles puis quitte --interface=console|graphique     affichage (défaut console) --variante=songo|simple           règles (défaut songo) --ordinateur=alphabeta|glouton    type d’ordinateur (défaut alphabeta) --septieme-stricte                7e case : 8 graines, capture ou contrainte En jeu : case 1 à 7, ou q pour quitter. Web : java -jar songo-web/target/songo-web.jar (http://127.0.0.1:8080)
 
@@ -116,7 +113,7 @@ Point d’entrée Spring Boot de la console et de l’interface Swing.   Options
 
 ### SongoConfiguration
 
-Source : `songo-jeu/src/main/java/songo/SongoConfiguration.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/SongoConfiguration.java`
 
 Fournit à Spring la vue console et le lecteur du clavier.
 
@@ -125,7 +122,7 @@ Fournit à Spring la vue console et le lecteur du clavier.
 
 ### SongoRunner
 
-Source : `songo-jeu/src/main/java/songo/SongoRunner.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/SongoRunner.java`
 
 Lit la ligne de commande, assemble règles, joueurs et vue, puis affiche l’aide, lance l’autotest ou une partie. Code de retour 1 si une option est invalide.   Options : java -jar songo-jeu/target/songo-exec.jar [options] --aide                            affiche l’aide --ia=0|1|2                        joueur tenu par l’ordinateur (0 = aucun, défaut 2) --profondeur=N                    force de l’ordinateur, 1 à 10 (défaut 6) --commence=1|2                    joueur qui commence (défaut 1) --limite=N                        fin après N coups sans capture, 1 à 10000 (défaut 200) --victoire=N                      graines pour gagner, 36 à 70 (défaut 40) --test                            vérifie les règles puis quitte --interface=console|graphique     affichage (défaut console) --variante=songo|simple           règles (défaut songo) --ordinateur=alphabeta|glouton    type d’ordinateur (défaut alphabeta) --septieme-stricte                7e case : 8 graines, capture ou contrainte En jeu : case 1 à 7, ou q pour quitter. Web : java -jar songo-web/target/songo-web.jar (http://127.0.0.1:8080)
 
@@ -134,7 +131,7 @@ Lit la ligne de commande, assemble règles, joueurs et vue, puis affiche l’aid
 
 ### Tests
 
-Source : `songo-jeu/src/main/java/songo/Tests.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/Tests.java`
 
 Autotest de l’option --test : captures, 7e case, solidarité, fin de partie et conservation des 70 graines sur 5000 parties aléatoires.
 
@@ -142,7 +139,7 @@ Autotest de l’option --test : captures, 7e case, solidarité, fin de partie et
 
 ### Partie
 
-Source : `songo-jeu/src/main/java/songo/jeu/Partie.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/jeu/Partie.java`
 
 Boucle de jeu : affiche la position, demande un coup au joueur, applique les règles, annonce le résultat ou l’abandon.
 
@@ -151,7 +148,7 @@ Boucle de jeu : affiche la position, demande un coup au joueur, applique les rè
 
 ### Joueur
 
-Source : `songo-jeu/src/main/java/songo/joueur/Joueur.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/joueur/Joueur.java`
 
 Contrat d’un joueur : choisir une case légale, ou ABANDON.
 
@@ -159,7 +156,7 @@ Contrat d’un joueur : choisir une case légale, ou ABANDON.
 
 ### JoueurGlouton
 
-Source : `songo-jeu/src/main/java/songo/joueur/JoueurGlouton.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGlouton.java`
 
 Ordinateur débutant : choisit le meilleur gain immédiat.
 
@@ -168,7 +165,7 @@ Ordinateur débutant : choisit le meilleur gain immédiat.
 
 ### JoueurGraphique
 
-Source : `songo-jeu/src/main/java/songo/joueur/JoueurGraphique.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGraphique.java`
 
 Joueur Swing : attend le clic sur une case permise.
 
@@ -177,7 +174,7 @@ Joueur Swing : attend le clic sur une case permise.
 
 ### JoueurHumain
 
-Source : `songo-jeu/src/main/java/songo/joueur/JoueurHumain.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurHumain.java`
 
 Joueur au clavier : propose les cases permises, redemande après une saisie invalide, q pour quitter.
 
@@ -186,7 +183,7 @@ Joueur au clavier : propose les cases permises, redemande après une saisie inva
 
 ### JoueurOrdinateur
 
-Source : `songo-jeu/src/main/java/songo/joueur/JoueurOrdinateur.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurOrdinateur.java`
 
 Ordinateur : negamax avec élagage alpha-bêta, profondeur réglable.
 
@@ -195,7 +192,7 @@ Ordinateur : negamax avec élagage alpha-bêta, profondeur réglable.
 
 ### Position
 
-Source : `songo-jeu/src/main/java/songo/modele/Position.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/modele/Position.java`
 
 État immuable : 14 cases, scores, joueur au trait et coups sans capture.
 
@@ -211,7 +208,7 @@ Source : `songo-jeu/src/main/java/songo/modele/Position.java`
 
 ### FabriqueRegles
 
-Source : `songo-jeu/src/main/java/songo/regles/FabriqueRegles.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/FabriqueRegles.java`
 
 Assemble la variante et la restriction choisies, pour la console, Swing et le web.
 
@@ -219,7 +216,7 @@ Assemble la variante et la restriction choisies, pour la console, Swing et le we
 
 ### FiltreCoups
 
-Source : `songo-jeu/src/main/java/songo/regles/FiltreCoups.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/FiltreCoups.java`
 
 Contrat d’une restriction sur les coups ; les filtres s’enchaînent.
 
@@ -227,7 +224,7 @@ Contrat d’une restriction sur les coups ; les filtres s’enchaînent.
 
 ### FiltreSeptiemeCase
 
-Source : `songo-jeu/src/main/java/songo/regles/FiltreSeptiemeCase.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeCase.java`
 
 Interdit la 7e case avec 1 ou 2 graines, sauf contrainte.
 
@@ -236,7 +233,7 @@ Interdit la 7e case avec 1 ou 2 graines, sauf contrainte.
 
 ### FiltreSeptiemeStricte
 
-Source : `songo-jeu/src/main/java/songo/regles/FiltreSeptiemeStricte.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeStricte.java`
 
 Restriction optionnelle : 7e case seulement avec 8 graines, une capture ou par contrainte.
 
@@ -245,7 +242,7 @@ Restriction optionnelle : 7e case seulement avec 8 graines, une capture ou par c
 
 ### FiltreSolidarite
 
-Source : `songo-jeu/src/main/java/songo/regles/FiltreSolidarite.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSolidarite.java`
 
 Si le camp adverse est vide, impose de lui donner 7 graines ou le maximum possible.
 
@@ -253,7 +250,7 @@ Si le camp adverse est vide, impose de lui donner 7 graines ou le maximum possib
 
 ### RegleCapture
 
-Source : `songo-jeu/src/main/java/songo/regles/RegleCapture.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/RegleCapture.java`
 
 Prises de 2 à 4 graines, chaîne, première case protégée, fin de grand tour et grand chelem.
 
@@ -261,7 +258,7 @@ Prises de 2 à 4 graines, chaîne, première case protégée, fin de grand tour 
 
 ### Regles
 
-Source : `songo-jeu/src/main/java/songo/regles/Regles.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/Regles.java`
 
 Contrat du moteur : coups légaux, application d’un coup, fin, scores et vainqueur.
 
@@ -273,7 +270,7 @@ Contrat du moteur : coups légaux, application d’un coup, fin, scores et vainq
 
 ### ReglesAbstraites
 
-Source : `songo-jeu/src/main/java/songo/regles/ReglesAbstraites.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/ReglesAbstraites.java`
 
 Tronc commun des variantes (patron de méthode) : filtres, captures, fin de partie et décompte.
 
@@ -287,7 +284,7 @@ Tronc commun des variantes (patron de méthode) : filtres, captures, fin de part
 
 ### ReglesSimplifiees
 
-Source : `songo-jeu/src/main/java/songo/regles/ReglesSimplifiees.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/ReglesSimplifiees.java`
 
 Variante d’initiation : semis en boucle, sans grenier ni interdit de la 7e case.
 
@@ -297,7 +294,7 @@ Variante d’initiation : semis en boucle, sans grenier ni interdit de la 7e cas
 
 ### ReglesSongo
 
-Source : `songo-jeu/src/main/java/songo/regles/ReglesSongo.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/regles/ReglesSongo.java`
 
 Variante Ewondo et Bulu : grenier, 7e case et solidarité.
 
@@ -310,7 +307,7 @@ Variante Ewondo et Bulu : grenier, 7e case et solidarité.
 
 ### PanneauSongo
 
-Source : `songo-jeu/src/main/java/songo/vue/PanneauSongo.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/vue/PanneauSongo.java`
 
 Plateau Swing : 14 boutons, scores, messages et file des clics.
 
@@ -324,7 +321,7 @@ Plateau Swing : 14 boutons, scores, messages et file des clics.
 
 ### SaisieParClic
 
-Source : `songo-jeu/src/main/java/songo/vue/SaisieParClic.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/vue/SaisieParClic.java`
 
 Contrat d’attente d’un clic sur une case permise.
 
@@ -332,7 +329,7 @@ Contrat d’attente d’un clic sur une case permise.
 
 ### Vue
 
-Source : `songo-jeu/src/main/java/songo/vue/Vue.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/vue/Vue.java`
 
 Contrat de sortie : afficher la position, demander une saisie, écrire un message.
 
@@ -342,7 +339,7 @@ Contrat de sortie : afficher la position, demander une saisie, écrire un messag
 
 ### VueConsole
 
-Source : `songo-jeu/src/main/java/songo/vue/VueConsole.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/vue/VueConsole.java`
 
 Dessine le plateau et les messages en mode texte.
 
@@ -353,7 +350,7 @@ Dessine le plateau et les messages en mode texte.
 
 ### VueGraphique
 
-Source : `songo-jeu/src/main/java/songo/vue/VueGraphique.java`
+Source : `songo-jeu/src/main/java/com/songo/ga/vue/VueGraphique.java`
 
 Fenêtre Swing ; la partie tourne hors du fil graphique et attend la fermeture.
 
@@ -367,7 +364,7 @@ Fenêtre Swing ; la partie tourne hors du fil graphique et attend la fermeture.
 
 ### ServiceParties
 
-Source : `songo-web/src/main/java/songoweb/ServiceParties.java`
+Source : `songo-web/src/main/java/com/songo/ga/web/ServiceParties.java`
 
 Parties web en mémoire (500 au plus) : créer, jouer un coup humain, faire jouer l’ordinateur. Lève une erreur pour un coup refusé ou une partie inconnue.
 
@@ -383,7 +380,7 @@ Parties web en mémoire (500 au plus) : créer, jouer un coup humain, faire joue
 
 ### SongoWeb
 
-Source : `songo-web/src/main/java/songoweb/SongoWeb.java`
+Source : `songo-web/src/main/java/com/songo/ga/web/SongoWeb.java`
 
 Serveur web : sert /angular/ et /react/ et expose l’API POST /api/parties, /api/parties/{id}/coups/{case} (case 0 à 13) et /api/parties/{id}/ordinateur.
 
@@ -414,9 +411,9 @@ songo-angular (src/main.ts) et songo-react (src/main.jsx) affichent le plateau, 
 # 9. Configuration
 
 
-- songo-jeu : pas de serveur web, console limitée à WARN, journal à INFO pour le paquet songo.
+- songo-jeu : pas de serveur web, console limitée à WARN, journal à INFO pour le paquet com.songo.ga.
 - songo-web : server.address=127.0.0.1, server.port=8080.
-- .mvn/maven.config : active l’extension .mvn/journal/songo-journal.jar.
+- pom.xml : date commune du build (songo.horodatage.timestamp) et suppression des anciens journaux avec « clean ».
 
 # 10. Compilation
 
@@ -427,19 +424,20 @@ Depuis la racine :
 mvn clean install
 ```
 
-Reconstruction de l’extension de journal (shell sh) :
-
-```
-sh outils/journal-maven/construire.sh D:/Data/apache-maven-3.9.9/lib
-```
+Pendant la phase package, le module songo-social lance « sh construire.sh » (exec-maven-plugin). Le script crée dans songo-social/dist les archives songo-web.zip, songo-facebook.zip, songo-youtube.zip et songo-tiktok.zip ; si l’une échoue, les autres sont tout de même construites et le build échoue. Le dossier dist/cocos est conservé par le script et par « mvn clean ».
 
 # 11. Organisation des sources et journaux
 
-songo-jeu/src/main/java/songo contient le modèle, les règles, les joueurs, la boucle et les vues ; songo-web/src/main/java/songoweb contient le contrôleur et le service. Les composants web sont songo-angular/src/main.ts et songo-react/src/main.jsx ; chaque module a ses dépendances npm et ses styles.
+songo-jeu/src/main/java/com/songo/ga contient le modèle, les règles, les joueurs, la boucle et les vues ; songo-web/src/main/java/com/songo/ga/web contient le contrôleur et le service. Les composants web sont songo-angular/src/main.ts et songo-react/src/main.jsx ; chaque module a ses dépendances npm et ses styles.
 
-Les modules web utilisent frontend-maven-plugin pour installer Node et exécuter npm. Le serveur produit songo-web/target/songo-web.jar. La source de l’extension de journal Maven est dans outils/journal-maven ; la classe Journal configure les journaux d’exécution, placés dans logs/.
+Les modules web utilisent frontend-maven-plugin pour installer Node et exécuter npm. Le serveur produit songo-web/target/songo-web.jar. La classe Journal configure les journaux d’exécution, placés dans logs/.
 
 Les signatures complètes, méthodes privées et numéros de ligne figurent dans SONGO-DOC-TEC-0003 (Java_Catalog).
+
+
+## Mini jeu TikTok
+
+Sources dans songo-social/src, essais dans songo-social/tests. La commande « node src/preparer.js » assemble le projet Cocos Creator 3.8 dans songo-social/dist/cocos (scripts, moteur en module ES, sons WAV). L’archive songo-tiktok.zip contient ce projet sans ses caches : le mini jeu reste à construire avec Cocos Creator. La sauvegarde utilise TTMinis.game.getStorageSync et setStorageSync sous la clé songo ; hors TikTok, sys.localStorage. Les publicités utilisent createRewardedVideoAd et createInterstitialAd ; les identifiants d’emplacement sont vides par défaut.
 
 
 # 12. Contraintes et hypothèses

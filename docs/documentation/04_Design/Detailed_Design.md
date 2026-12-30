@@ -100,6 +100,7 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | DES-011 | Interface Swing | PanneauSongo | REQ-FUNC-018 |
 | DES-012 | Service web | ServiceParties | REQ-FUNC-019 |
 | DES-013 | Clients web | main.ts / main.jsx | REQ-FUNC-020 |
+| DES-014 | Mini jeu TikTok | SongoJeu / Plateforme | REQ-FUNC-024 |
 
 
 # 7. Représentation

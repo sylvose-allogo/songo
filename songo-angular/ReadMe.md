@@ -48,7 +48,7 @@ Module d'affichage seulement : il ne contient **aucune règle du jeu**. Il envoi
 
 ## Construction
 
-Depuis la racine : `mvn clean install` (ordre : `songo-jeu`, les deux interfaces, puis `songo-web`). Maven télécharge Node 22.24.0 dans le module, puis lance `npm install` et `npm run build`. Résultat : `target/classes/static/angular/`.
+Depuis la racine : `mvn clean install` (ordre : `songo-jeu`, les deux interfaces, puis `songo-web`). Maven télécharge Node 22.24.0 dans le module, puis lance `npm install` et `npm run build`. Résultat : `target/classes/static/angular/`. `mvn clean` supprime aussi `.angular`, `node`, `node_modules` et `dist`.
 
 ## Développement
 
@@ -58,12 +58,30 @@ Depuis la racine : `mvn clean install` (ordre : `songo-jeu`, les deux interfaces
 
 ## Tests
 
-Pas de test automatisé propre à ce module. La construction et le parcours d'un coup dans le navigateur (avec un serveur de test) sont notés dans le readMe général.
+Pas de test automatisé propre à ce module. La construction et le parcours d'un coup dans le navigateur (avec un serveur de test) sont notés dans le ReadMe général.
 
 ## Journaux
 
-Lors d'un build Maven lancé depuis la racine, la sortie de ce module (installation de Node et construction) est écrite dans `../logs/songo-angular-YYYY-MM-DD-HH-MI-SS.log`.
+La construction de ce module n'écrit pas de fichier journal ; sa sortie s'affiche à la console.
 
-`npm run build` ou `npm run dev` lancés seuls n'écrivent pas de journal.
+`npm run build` ou `npm run dev` lancés seuls n'en écrivent pas non plus.
 
-Documentation générale, règles du jeu et journaux : [readMe.md](../readMe.md).
+Documentation générale, règles du jeu et journaux : [ReadMe.md](../ReadMe.md).
+
+## Fonctionnalités détaillées par programme
+
+### main.ts
+
+Interface Angular. Source : `src/main.ts`
+
+- Plateau de 14 cases et scores
+- Options : contre l'ordinateur, variante simple, glouton, 7e case stricte
+- Nouvelle partie, coups du joueur et réponse différée de l'ordinateur
+- Message si le serveur ne répond pas
+- Envoie ses actions au journal songo-angular
+
+### styles.css
+
+Styles de l'interface Angular. Source : `src/styles.css`
+
+- Mise en page, plateau et cases

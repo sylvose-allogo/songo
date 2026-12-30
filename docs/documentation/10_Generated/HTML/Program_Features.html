@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr-CA" xml:lang="fr-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Fonctionnalités détaillées par programme</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Fonctionnalités détaillées par programme</h1>
+<p class="subtitle">Songo — SONGO-DOC-TEC-0004</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table des matières</h2>
+<ul>
+<li><a href="#moteur-console-et-interface-swing-songo-jeu" id="toc-moteur-console-et-interface-swing-songo-jeu">Moteur, console et
+interface Swing (songo-jeu)</a></li>
+<li><a href="#serveur-web-songo-web" id="toc-serveur-web-songo-web">Serveur web (songo-web)</a></li>
+<li><a href="#interface-angular-songo-angular" id="toc-interface-angular-songo-angular">Interface Angular
+(songo-angular)</a></li>
+<li><a href="#interface-react-songo-react" id="toc-interface-react-songo-react">Interface React
+(songo-react)</a></li>
+<li><a href="#réseaux-sociaux-songo-social" id="toc-réseaux-sociaux-songo-social">Réseaux sociaux
+(songo-social)</a></li>
+<li><a href="#construction-des-distributions" id="toc-construction-des-distributions">Construction des
+distributions</a></li>
+<li><a href="#outil-de-documentation" id="toc-outil-de-documentation">Outil de documentation</a></li>
+<li><a href="#tests-de-songo-jeu" id="toc-tests-de-songo-jeu">Tests de
+songo-jeu</a></li>
+<li><a href="#tests-de-songo-web" id="toc-tests-de-songo-web">Tests de
+songo-web</a></li>
+<li><a href="#essais-de-songo-social" id="toc-essais-de-songo-social">Essais de songo-social</a></li>
+</ul>
+</nav>
+<table>
+<thead>
+<tr class="header">
+<th>Métadonnée</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Projet</td>
+<td>Songo (Servicegiciel Inc)</td>
+</tr>
+<tr class="even">
+<td>Identifiant</td>
+<td>SONGO-DOC-TEC-0004</td>
+</tr>
+<tr class="odd">
+<td>Version du document</td>
+<td>1.0.0</td>
+</tr>
+<tr class="even">
+<td>Version du projet</td>
+<td>1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Sources</td>
+<td>Code source du projet Songo</td>
+</tr>
+<tr class="even">
+<td>Date de génération</td>
+<td>2026-12-29</td>
+</tr>
+<tr class="odd">
+<td>Statut</td>
+<td>DRAFT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Historique des versions</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0.0</td>
+<td>2026-12-29</td>
+<td>Première génération</td>
+</tr>
+</tbody>
+</table>
+<h1 id="moteur-console-et-interface-swing-songo-jeu">Moteur, console et
+interface Swing (songo-jeu)</h1>
+<h2 id="journal.java">Journal.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/Journal.java</code></p>
+<p>Gestion des fichiers journaux.</p>
+<ul>
+<li>Construit le nom logs/&lt;module&gt;_AAAA-MM-JJ_HH-MM-SS.log</li>
+<li>Retrouve la racine du projet à partir du dossier courant (pom.xml
+racine et songo-jeu/pom.xml)</li>
+<li>Reprend le journal le plus récent d&#39;un module, sinon en nomme un
+nouveau</li>
+<li>Fournit la propriété Spring logging.file.name</li>
+</ul>
+<h2 id="options.java">Options.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/Options.java</code></p>
+<p>Ligne de commande.</p>
+<ul>
+<li>Valeurs par défaut : ordinateur en joueur 2, profondeur 6, limite
+200, victoire 40</li>
+<li>Options --aide, --test, --ia, --profondeur, --commence, --limite,
+--victoire, --interface, --variante, --ordinateur,
+--septieme-stricte</li>
+<li>Contrôle des bornes et des choix ; option inconnue refusée ; la
+dernière occurrence l&#39;emporte</li>
+</ul>
+<h2 id="songo.java">Songo.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/Songo.java</code></p>
+<p>Point d&#39;entrée de l&#39;application console et Swing.</p>
+<ul>
+<li>Démarre Spring Boot sans mode « headless » pour permettre Swing</li>
+<li>Configure le journal songo-jeu</li>
+<li>Transmet le code de retour au système (0 succès, 1 option
+invalide)</li>
+</ul>
+<h2 id="songoconfiguration.java">SongoConfiguration.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/SongoConfiguration.java</code></p>
+<p>Configuration Spring.</p>
+<ul>
+<li>Fournit la vue console sur la sortie standard</li>
+<li>Fournit le lecteur du clavier avec l&#39;encodage du système</li>
+</ul>
+<h2 id="songorunner.java">SongoRunner.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/SongoRunner.java</code></p>
+<p>Assemblage d&#39;une partie.</p>
+<ul>
+<li>Affiche l&#39;aide (--aide) ou l&#39;erreur d&#39;option avec l&#39;aide</li>
+<li>Lance l&#39;autotest (--test)</li>
+<li>Choisit les règles, la vue (console ou Swing) et les joueurs
+(humain, graphique, glouton, alpha-bêta)</li>
+<li>Déroule la partie et attend la fermeture de la fenêtre</li>
+</ul>
+<h2 id="tests.java">Tests.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/Tests.java</code></p>
+<p>Autotest de l&#39;option --test.</p>
+<ul>
+<li>Vérifie la capture en chaîne, la première case protégée, le grand
+chelem et le grenier</li>
+<li>Vérifie la 7e case, la solidarité, la fin de partie et la nulle</li>
+<li>Joue 5000 parties aléatoires et contrôle la conservation des 70
+graines</li>
+</ul>
+<h2 id="partie.java">Partie.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/jeu/Partie.java</code></p>
+<p>Boucle de jeu.</p>
+<ul>
+<li>Affiche la position avant chaque coup</li>
+<li>Demande le coup au joueur au trait et l&#39;applique</li>
+<li>Gère l&#39;abandon</li>
+<li>Annonce le score final et le vainqueur ou la nulle</li>
+</ul>
+<h2 id="joueur.java">Joueur.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/joueur/Joueur.java</code></p>
+<p>Contrat d&#39;un joueur.</p>
+<ul>
+<li>Choisit une case légale pour une position</li>
+<li>Signale l&#39;abandon par la valeur ABANDON</li>
+</ul>
+<h2 id="joueurglouton.java">JoueurGlouton.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGlouton.java</code></p>
+<p>Ordinateur débutant.</p>
+<ul>
+<li>Simule chaque coup légal</li>
+<li>Retient le meilleur écart de gain immédiat</li>
+<li>Annonce la case jouée</li>
+</ul>
+<h2 id="joueurgraphique.java">JoueurGraphique.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGraphique.java</code></p>
+<p>Joueur à la souris.</p>
+<ul>
+<li>Active les cases permises et attend un clic</li>
+<li>La fermeture de la fenêtre vaut abandon</li>
+</ul>
+<h2 id="joueurhumain.java">JoueurHumain.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/joueur/JoueurHumain.java</code></p>
+<p>Joueur au clavier.</p>
+<ul>
+<li>Propose les cases permises (1 à 7)</li>
+<li>Redemande après une saisie invalide</li>
+<li>Quitte avec q ou à la fin de l&#39;entrée</li>
+</ul>
+<h2 id="joueurordinateur.java">JoueurOrdinateur.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/joueur/JoueurOrdinateur.java</code></p>
+<p>Ordinateur fort.</p>
+<ul>
+<li>Recherche negamax avec élagage alpha-bêta</li>
+<li>Profondeur réglable de 1 à 10</li>
+<li>Évalue la victoire, la défaite, la nulle et l&#39;écart des
+captures</li>
+<li>Annonce la case jouée</li>
+</ul>
+<h2 id="position.java">Position.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/modele/Position.java</code></p>
+<p>État immuable du jeu.</p>
+<ul>
+<li>14 cases, 2 scores, joueur au trait et coups sans capture</li>
+<li>Position initiale à 5 graines par case</li>
+<li>Copies défensives des tableaux</li>
+<li>Total des graines d&#39;un camp</li>
+</ul>
+<h2 id="fabriqueregles.java">FabriqueRegles.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/FabriqueRegles.java</code></p>
+<p>Fabrique des règles.</p>
+<ul>
+<li>Choisit la variante songo ou initiation</li>
+<li>Ajoute au besoin la restriction stricte de la 7e case</li>
+</ul>
+<h2 id="filtrecoups.java">FiltreCoups.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/FiltreCoups.java</code></p>
+<p>Contrat d&#39;une restriction.</p>
+<ul>
+<li>Réduit la liste des coups permis</li>
+<li>Les filtres s&#39;appliquent en chaîne</li>
+</ul>
+<h2 id="filtreseptiemecase.java">FiltreSeptiemeCase.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeCase.java</code></p>
+<p>Restriction de la 7e case.</p>
+<ul>
+<li>Interdit de jouer la 7e case avec 1 ou 2 graines si un autre coup
+existe</li>
+<li>Indique qu&#39;une 7e case est faible</li>
+</ul>
+<h2 id="filtreseptiemestricte.java">FiltreSeptiemeStricte.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeStricte.java</code></p>
+<p>Restriction stricte optionnelle.</p>
+<ul>
+<li>Autorise la 7e case avec au moins 8 graines, en cas de capture ou
+par contrainte</li>
+</ul>
+<h2 id="filtresolidarite.java">FiltreSolidarite.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/FiltreSolidarite.java</code></p>
+<p>Règle de solidarité.</p>
+<ul>
+<li>Si le camp adverse est vide, impose de lui donner 7 graines ou le
+maximum possible</li>
+</ul>
+<h2 id="reglecapture.java">RegleCapture.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/RegleCapture.java</code></p>
+<p>Captures.</p>
+<ul>
+<li>Prises de 2 à 4 graines, en chaîne vers l&#39;arrière</li>
+<li>Première case adverse protégée, sauf une graine en fin de grand
+tour</li>
+<li>Grand chelem : aucune prise si tout le camp adverse serait vidé</li>
+</ul>
+<h2 id="regles.java">Regles.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/Regles.java</code></p>
+<p>Contrat du moteur.</p>
+<ul>
+<li>Coups légaux et application d&#39;un coup</li>
+<li>Fin de partie, scores finaux et vainqueur</li>
+</ul>
+<h2 id="reglesabstraites.java">ReglesAbstraites.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/ReglesAbstraites.java</code></p>
+<p>Tronc commun des variantes.</p>
+<ul>
+<li>Filtre les coups légaux</li>
+<li>Applique le semis, la capture et le compteur sans capture</li>
+<li>Fin : objectif atteint, limite sans capture, moins de 10 graines ou
+aucun coup</li>
+<li>Décompte final et vainqueur</li>
+</ul>
+<h2 id="reglessimplifiees.java">ReglesSimplifiees.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/ReglesSimplifiees.java</code></p>
+<p>Variante d&#39;initiation.</p>
+<ul>
+<li>Semis en boucle qui saute la case de départ</li>
+<li>Solidarité appliquée ; ni grenier ni restriction de la 7e case</li>
+</ul>
+<h2 id="reglessongo.java">ReglesSongo.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/regles/ReglesSongo.java</code></p>
+<p>Variante Ewondo et Bulu.</p>
+<ul>
+<li>Semis avec grenier au-delà de 13 graines</li>
+<li>Solidarité et restriction de la 7e case</li>
+<li>7e case faible jouée par contrainte : les graines vont à
+l&#39;adversaire</li>
+</ul>
+<h2 id="panneausongo.java">PanneauSongo.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/vue/PanneauSongo.java</code></p>
+<p>Plateau Swing.</p>
+<ul>
+<li>14 boutons avec nombre de graines et info-bulle</li>
+<li>Scores, tour et messages</li>
+<li>File des clics et gestion de la fermeture</li>
+</ul>
+<h2 id="saisieparclic.java">SaisieParClic.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/vue/SaisieParClic.java</code></p>
+<p>Contrat de saisie à la souris.</p>
+<ul>
+<li>Attend le clic sur une case permise</li>
+</ul>
+<h2 id="vue.java">Vue.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/vue/Vue.java</code></p>
+<p>Contrat de sortie.</p>
+<ul>
+<li>Affiche la position, demande une saisie et écrit un message</li>
+</ul>
+<h2 id="vueconsole.java">VueConsole.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/vue/VueConsole.java</code></p>
+<p>Vue texte.</p>
+<ul>
+<li>Dessine le plateau avec la numérotation des cases</li>
+<li>Affiche les captures, les demandes et les messages</li>
+</ul>
+<h2 id="vuegraphique.java">VueGraphique.java</h2>
+<p>Source :
+<code>songo-jeu/src/main/java/com/songo/ga/vue/VueGraphique.java</code></p>
+<p>Fenêtre Swing.</p>
+<ul>
+<li>Crée la fenêtre du jeu</li>
+<li>Pause de 600 ms pour suivre les coups de l&#39;ordinateur</li>
+<li>Attend la fermeture à la fin de la partie</li>
+</ul>
+<h1 id="serveur-web-songo-web">Serveur web (songo-web)</h1>
+<h2 id="songoweb.java">SongoWeb.java</h2>
+<p>Source :
+<code>songo-web/src/main/java/com/songo/ga/web/SongoWeb.java</code></p>
+<p>Serveur web.</p>
+<ul>
+<li>Sert les interfaces /angular/ et /react/</li>
+<li>POST /api/parties, /api/parties/{id}/coups/{case} (0 à 13) et
+/api/parties/{id}/ordinateur</li>
+<li>Réponses 404 (partie introuvable) et 409 (demande refusée)</li>
+<li>Configure les journaux songo-web et songo-jeu</li>
+</ul>
+<h2 id="serviceparties.java">ServiceParties.java</h2>
+<p>Source :
+<code>songo-web/src/main/java/com/songo/ga/web/ServiceParties.java</code></p>
+<p>Parties en mémoire.</p>
+<ul>
+<li>Crée une partie avec les options choisies</li>
+<li>Joue un coup humain ou le coup de l&#39;ordinateur</li>
+<li>Conserve au plus 500 parties (les moins utilisées sont
+retirées)</li>
+<li>Refuse les coups non autorisés et les parties inconnues</li>
+</ul>
+<h2 id="journalnavigateur.java">JournalNavigateur.java</h2>
+<p>Source :
+<code>songo-web/src/main/java/com/songo/ga/web/JournalNavigateur.java</code></p>
+<p>Journal des navigateurs.</p>
+<ul>
+<li>POST /api/journal/{module} pour angular et react</li>
+<li>Nettoie et tronque chaque message à 500 caractères</li>
+<li>Limite chaque fichier à environ 10 Mo</li>
+</ul>
+<h1 id="interface-angular-songo-angular">Interface Angular
+(songo-angular)</h1>
+<h2 id="main.ts">main.ts</h2>
+<p>Source : <code>songo-angular/src/main.ts</code></p>
+<p>Interface Angular.</p>
+<ul>
+<li>Plateau de 14 cases et scores</li>
+<li>Options : contre l&#39;ordinateur, variante simple, glouton, 7e case
+stricte</li>
+<li>Nouvelle partie, coups du joueur et réponse différée de
+l&#39;ordinateur</li>
+<li>Message si le serveur ne répond pas</li>
+<li>Envoie ses actions au journal songo-angular</li>
+</ul>
+<h2 id="styles.css">styles.css</h2>
+<p>Source : <code>songo-angular/src/styles.css</code></p>
+<p>Styles de l&#39;interface Angular.</p>
+<ul>
+<li>Mise en page, plateau et cases</li>
+</ul>
+<h1 id="interface-react-songo-react">Interface React (songo-react)</h1>
+<h2 id="main.jsx">main.jsx</h2>
+<p>Source : <code>songo-react/src/main.jsx</code></p>
+<p>Interface React.</p>
+<ul>
+<li>Plateau de 14 cases et scores</li>
+<li>Options : contre l&#39;ordinateur, variante simple, glouton, 7e case
+stricte</li>
+<li>Nouvelle partie, coups du joueur et réponse différée de
+l&#39;ordinateur</li>
+<li>Message si le serveur ne répond pas</li>
+<li>Envoie ses actions au journal songo-react</li>
+</ul>
+<h2 id="styles.css-1">styles.css</h2>
+<p>Source : <code>songo-react/src/styles.css</code></p>
+<p>Styles de l&#39;interface React.</p>
+<ul>
+<li>Mise en page, plateau et cases</li>
+</ul>
+<h2 id="vite.config.js">vite.config.js</h2>
+<p>Source : <code>songo-react/vite.config.js</code></p>
+<p>Configuration Vite.</p>
+<ul>
+<li>Construit l&#39;interface React sous /react/ et relaie l&#39;API en
+développement</li>
+</ul>
+<h1 id="réseaux-sociaux-songo-social">Réseaux sociaux
+(songo-social)</h1>
+<h2 id="moteur.js">moteur.js</h2>
+<p>Source : <code>songo-social/src/moteur.js</code></p>
+<p>Moteur JavaScript, porté du moteur Java.</p>
+<ul>
+<li>Position initiale, coups légaux, semis, captures et fin de
+partie</li>
+<li>Variante initiation et 7e case stricte</li>
+<li>Scores finaux et vainqueur</li>
+<li>Ordinateur negamax avec élagage alpha-bêta</li>
+</ul>
+<h2 id="jeu.js">jeu.js</h2>
+<p>Source : <code>songo-social/src/jeu.js</code></p>
+<p>Jeu sur canvas (web, Facebook, YouTube).</p>
+<ul>
+<li>Menu : facile, moyen, difficile ou à deux ; choix des règles et du
+son</li>
+<li>Plateau adapté au portrait et au paysage</li>
+<li>Sons, sauvegarde et reprise de la partie</li>
+<li>Publicité interstitielle selon la plateforme, au plus une par
+minute</li>
+<li>Pause et reprise selon la plateforme</li>
+</ul>
+<h2 id="preparer.js">preparer.js</h2>
+<p>Source : <code>songo-social/src/preparer.js</code></p>
+<p>Assemblage du projet Cocos Creator.</p>
+<ul>
+<li>Copie les scripts, génère moteur.js et les sons</li>
+<li>Crée la configuration absente sans écraser celle de Cocos</li>
+<li>Options --sortie=DOSSIER et --aide</li>
+</ul>
+<h2 id="plateforme.ts">Plateforme.ts</h2>
+<p>Source : <code>songo-social/src/Plateforme.ts</code></p>
+<p>Accès à TikTok.</p>
+<ul>
+<li>Lit et écrit la sauvegarde</li>
+<li>Publicité récompensée et interstitielle (au plus une par
+minute)</li>
+<li>Fonctionne hors TikTok avec sys.localStorage, sans publicité</li>
+</ul>
+<h2 id="songojeu.ts">SongoJeu.ts</h2>
+<p>Source : <code>songo-social/src/SongoJeu.ts</code></p>
+<p>Composant Cocos du mini jeu TikTok.</p>
+<ul>
+<li>Menu : facile, moyen, difficile ou à deux</li>
+<li>Règle stricte de la 7e case toujours active</li>
+<li>Son, sauvegarde automatique et reprise</li>
+<li>Conseil contre une publicité récompensée ; publicité
+interstitielle</li>
+<li>Pause en arrière-plan</li>
+</ul>
+<h2 id="moteur.d.ts">moteur.d.ts</h2>
+<p>Source : <code>songo-social/src/moteur.d.ts</code></p>
+<p>Types du moteur partagé.</p>
+<ul>
+<li>Déclare Position, Choix_Regles et les fonctions de moteur.js</li>
+</ul>
+<h1 id="construction-des-distributions">Construction des
+distributions</h1>
+<h2 id="construire.sh">construire.sh</h2>
+<p>Source : <code>songo-social/construire.sh</code></p>
+<p>Construction des distributions.</p>
+<ul>
+<li>Vérifie les sources et les outils</li>
+<li>Construit web, Facebook, YouTube et TikTok</li>
+<li>Vérifie l&#39;intégrité et le contenu de chaque archive</li>
+<li>Journalise et poursuit après l&#39;échec d&#39;une cible ; option -h,
+--aide</li>
+</ul>
+<h1 id="outil-de-documentation">Outil de documentation</h1>
+<h2 id="generer.py">generer.py</h2>
+<p>Source : <code>docs/documentation/11_Scripts/generer.py</code></p>
+<p>Génération de la documentation.</p>
+<ul>
+<li>Produit DOCX, HTML et PDF à partir du Markdown</li>
+<li>Contrôle les liens</li>
+<li>Écrit le rapport de validation et le manifeste ; option
+--controle-seul</li>
+</ul>
+<h1 id="tests-de-songo-jeu">Tests de songo-jeu</h1>
+<h2 id="applicationtests.java">ApplicationTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/ApplicationTests.java</code></p>
+<p>Test du contexte Spring.</p>
+<ul>
+<li>Le contexte démarre et affiche l&#39;aide</li>
+</ul>
+<h2 id="journaltests.java">JournalTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/JournalTests.java</code></p>
+<p>Tests des journaux.</p>
+<ul>
+<li>Racine du projet</li>
+<li>Format du nom du fichier</li>
+</ul>
+<h2 id="optionstests.java">OptionsTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/OptionsTests.java</code></p>
+<p>Tests de la ligne de commande.</p>
+<ul>
+<li>Valeurs par défaut, toutes les options et options refusées</li>
+</ul>
+<h2 id="modeletests.java">ModeleTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/modele/ModeleTests.java</code></p>
+<p>Tests du modèle.</p>
+<ul>
+<li>Position initiale et immuabilité</li>
+</ul>
+<h2 id="reglestests.java">ReglesTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/regles/ReglesTests.java</code></p>
+<p>Tests des règles.</p>
+<ul>
+<li>Captures, filtres et moteur de jeu</li>
+</ul>
+<h2 id="integrationtests.java">IntegrationTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/tests/IntegrationTests.java</code></p>
+<p>Tests d&#39;intégration.</p>
+<ul>
+<li>Moteur, joueurs, partie et vue console assemblés</li>
+</ul>
+<h2 id="outils.java">Outils.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/tests/Outils.java</code></p>
+<p>Outils de test.</p>
+<ul>
+<li>Construit des positions de test</li>
+</ul>
+<h2 id="regressiontests.java">RegressionTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/tests/RegressionTests.java</code></p>
+<p>Tests de régression.</p>
+<ul>
+<li>Empreintes de référence des parties et des choix de
+l&#39;ordinateur</li>
+</ul>
+<h2 id="systemeit.java">SystemeIT.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/tests/SystemeIT.java</code></p>
+<p>Tests système et d&#39;usabilité.</p>
+<ul>
+<li>Exécute le jar songo-exec.jar avec ses options</li>
+<li>Vérifie les messages présentés à l&#39;utilisateur</li>
+</ul>
+<h2 id="verification.java">Verification.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/tests/Verification.java</code></p>
+<p>Assertions dynamiques.</p>
+<ul>
+<li>Rassemble des vérifications sous forme de tests dynamiques
+JUnit</li>
+</ul>
+<h2 id="extensionstests.java">ExtensionsTests.java</h2>
+<p>Source :
+<code>songo-jeu/src/test/java/com/songo/ga/vue/ExtensionsTests.java</code></p>
+<p>Tests des extensions.</p>
+<ul>
+<li>Variante simple, 7e case stricte, ordinateur glouton et clics
+Swing</li>
+</ul>
+<h1 id="tests-de-songo-web">Tests de songo-web</h1>
+<h2 id="servicepartiestests.java">ServicePartiesTests.java</h2>
+<p>Source :
+<code>songo-web/src/test/java/com/songo/ga/web/ServicePartiesTests.java</code></p>
+<p>Tests du service web.</p>
+<ul>
+<li>Alternance humain et ordinateur</li>
+<li>Refus des coups invalides et des parties inconnues</li>
+</ul>
+<h1 id="essais-de-songo-social">Essais de songo-social</h1>
+<h2 id="moteurtest.js">moteurTest.js</h2>
+<p>Source : <code>songo-social/tests/moteurTest.js</code></p>
+<p>Essai du moteur.</p>
+<ul>
+<li>Joue 2000 parties et contrôle la conservation des 70 graines</li>
+</ul>
+<h2 id="genererparties.js">genererParties.js</h2>
+<p>Source : <code>songo-social/tests/genererParties.js</code></p>
+<p>Génération de parties.</p>
+<ul>
+<li>Produit 8000 parties avec leurs coups légaux pour la comparaison
+avec Java</li>
+</ul>
+<h2 id="parite.java">Parite.java</h2>
+<p>Source : <code>songo-social/tests/Parite.java</code></p>
+<p>Parité Java et JavaScript.</p>
+<ul>
+<li>Rejoue les parties et compare coups légaux, cases et scores</li>
+</ul>
+<h2 id="tiktoktest.mjs">tiktokTest.mjs</h2>
+<p>Source : <code>songo-social/tests/tiktokTest.mjs</code></p>
+<p>Essais du jeu TikTok simulé.</p>
+<ul>
+<li>Assemblage, publicités, son, sauvegarde, pause, reprise et parties
+complètes</li>
+</ul>
+<h2 id="cc-simule.mjs">cc-simule.mjs</h2>
+<p>Source : <code>songo-social/tests/cc-simule.mjs</code></p>
+<p>Simulation du module Cocos « cc ».</p>
+<ul>
+<li>Nœuds, composants, sons, évènements et stockage simulés</li>
+</ul>
+<h2 id="crochets.mjs">crochets.mjs</h2>
+<p>Source : <code>songo-social/tests/crochets.mjs</code></p>
+<p>Résolution des modules pour les essais.</p>
+<ul>
+<li>Redirige « cc » vers la simulation et résout les imports sans
+extension</li>
+</ul>
+</body>
+</html>

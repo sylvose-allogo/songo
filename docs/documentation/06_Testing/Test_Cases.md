@@ -123,6 +123,7 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | TEST-INTEG-006 | IntegrationTests | abandon et fin de saisie |
 | TEST-REGR-001 | RegressionTests | 2000 parties de référence |
 | TEST-REGR-002 | RegressionTests | choix de l'ordinateur |
+| TEST-TIKTOK-001 | tiktokTest.mjs | assemblage, publicités, sauvegarde, pause, 200 parties strictes (simulés) |
 | TEST-SYST-001 | SystemeIT | partie complète jusqu'au résultat |
 | TEST-SYST-002 | SystemeIT | contre l'ordinateur |
 | TEST-SYST-003 | SystemeIT | autotest |

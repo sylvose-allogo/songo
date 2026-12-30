@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
 Configuration Maven.
 Fichier : songo-react/pom.xml
@@ -10,14 +10,21 @@ Date : 2026-12-29
 Auteur : Sylvose Allogo
 Version : 1.0.0
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+    <!-- Parent -->
     <parent>
-        <groupId>songo</groupId>
+        <groupId>com.songo.ga</groupId>
         <artifactId>songo-parent</artifactId>
         <version>1.0.0</version>
     </parent>
+
+    <!-- Module -->
     <artifactId>songo-react</artifactId>
+    <packaging>jar</packaging>
+    <name>Songo React</name>
+    <description>Interface web React du jeu Songo : installe Node, puis construit les fichiers statiques servis par songo-web sous /react/.</description>
+
     <build>
         <plugins>
             <plugin>

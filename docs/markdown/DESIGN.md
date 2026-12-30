@@ -99,7 +99,7 @@ sequenceDiagram
 
 ## Données et erreurs
 
-- `Demande` et `Etat` sont des `record` ; voir le [Swagger](swagger/openapi.yaml).
+- `Demande` et `Etat` sont des `record` ; voir le [Swagger](../swagger/openapi.yaml).
 - `NoSuchElementException` → 404 ; `IllegalStateException` → 409, sans corps.
 - Les interfaces web affichent le même message pour toute erreur : « Le serveur n'a pas répondu ».
 - Option invalide : `IllegalArgumentException`, aide affichée, code 1.
@@ -111,3 +111,7 @@ Voir les anomalies ANO-01 à ANO-05 dans [TEST_PLAN.md](TEST_PLAN.md).
 ## Jeu pour les réseaux sociaux
 
 `moteur.js` représente la position par un objet (`cases`, `scores`, `joueur`, `sansCapture`) que `jouerCoup` ne modifie pas. `jeu.js` redessine le canvas après chaque action, l'ordinateur jouant après 800 ms. Pause et reprise sont gérées pour YouTube. Les sons sont produits par Web Audio. La sauvegarde (JSON) passe par le SDK YouTube, les données du joueur Facebook ou `localStorage`. La publicité utilise les SDK des plateformes.
+
+## Mini jeu TikTok
+
+`SongoJeu` dessine le menu et le plateau avec `Graphics` et `Label`. `Plateforme` isole `TTMinis.game` (stockage et publicités). La règle stricte est une constante. L'ordinateur et les commandes sont suspendus pendant une publicité ou en arrière-plan.

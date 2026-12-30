@@ -114,6 +114,11 @@ La figure FIG-0005 illustre ce point.
 | Injection de dépendances | SongoConfiguration, constructeurs |
 
 
+## Modules du mini jeu TikTok
+
+SongoJeu (composant Cocos) gère les écrans, les commandes, les tours et le son. Plateforme (fonctions) lit et écrit la sauvegarde et affiche les publicités. moteur.js fournit les règles ; moteur.d.ts en décrit les types.
+
+
 # 9. Contraintes et hypothèses
 
 

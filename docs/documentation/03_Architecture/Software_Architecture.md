@@ -182,7 +182,9 @@ Les sessions web sont indexées par identifiant, limitées à 500 et restent en 
 *Figure FIG-0009 : Séquence d’un coup web. Source : FIG-0009_sequence_web.mmd, établie d’après SongoWeb.java et ServiceParties.java.*
 
 
-Le module songo-social, hors Maven, s’exécute entièrement dans le navigateur. Il contient une copie JavaScript des règles, à maintenir avec le moteur Java. Il s’appuie sur Web Audio et sur les SDK des plateformes pour la sauvegarde et la publicité.
+Le mini jeu TikTok est un projet Cocos Creator assemblé dans songo-social/dist/cocos par src/preparer.js : SongoJeu gère l’affichage, Plateforme la sauvegarde et la publicité, et moteur.js est généré. Toutes les sources sont dans songo-social/src et les essais dans songo-social/tests.
+
+Le module songo-social s’exécute entièrement dans le navigateur. Il contient une copie JavaScript des règles, à maintenir avec le moteur Java. Il s’appuie sur Web Audio et sur les SDK des plateformes pour la sauvegarde et la publicité.
 
 # 16. Contraintes et hypothèses
 

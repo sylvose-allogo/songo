@@ -10,6 +10,10 @@
  *
  * @author Sylvose Allogo
  * @version 1.0.0
+ *
+ * Configuration Vite.
+ * Fonctionnalités détaillées :
+ * - Construit l'interface React sous /react/ et relaie l'API en développement
  */
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';

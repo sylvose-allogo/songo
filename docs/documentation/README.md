@@ -27,5 +27,6 @@ Sources : Code source du projet Songo.
 | SONGO-DOC-PRJ-0004 | Règles de maintenance documentaire | [md](01_Project/Documentation_Rules.md) | [docx](10_Generated/DOCX/Documentation_Rules.docx) | [pdf](10_Generated/PDF/Documentation_Rules.pdf) | [html](10_Generated/HTML/Documentation_Rules.html) |
 | SONGO-DOC-TEC-0003 | Catalogue des classes Java | [md](05_Technical/Java_Catalog.md) | [docx](10_Generated/DOCX/Java_Catalog.docx) | [pdf](10_Generated/PDF/Java_Catalog.pdf) | [html](10_Generated/HTML/Java_Catalog.html) |
 | SONGO-DOC-ARC-0003 | Catalogue des diagrammes | [md](09_Diagrams/Diagram_Catalog.md) | [docx](10_Generated/DOCX/Diagram_Catalog.docx) | [pdf](10_Generated/PDF/Diagram_Catalog.pdf) | [html](10_Generated/HTML/Diagram_Catalog.html) |
+| SONGO-DOC-TEC-0004 | Fonctionnalités détaillées par programme | [md](05_Technical/Program_Features.md) | [docx](10_Generated/DOCX/Program_Features.docx) | [pdf](10_Generated/PDF/Program_Features.pdf) | [html](10_Generated/HTML/Program_Features.html) |
 
 Diagrammes : [09_Diagrams](09_Diagrams). Génération : [11_Scripts](11_Scripts/generer.py). Contrôles : [rapport](manifests/validation_report.md), [manifeste](manifests/manifest.yaml).

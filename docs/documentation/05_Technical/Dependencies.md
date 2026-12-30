@@ -92,7 +92,11 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | Spring Boot | 4.2.1 | starter, starter-webmvc, starter-test |
 | PIT / greffon JUnit 5 | 1.25.6 / 1.2.3 | Mutation (profil mutation) |
 | frontend-maven-plugin | 1.15.1 | Construction web |
+| exec-maven-plugin | 3.6.1 | Lancement de construire.sh |
+| sh, zip ou 7z | non fixée | Distributions de songo-social |
 | Node | 22.24.0 | Construction web |
+| Cocos Creator | 3.8 | Mini jeu TikTok |
+| @ttmg/cli | non fixée | Essai et envoi TikTok |
 | @angular/* | 22.3.x | Interface Angular |
 | TypeScript | ~6.0.0 | Angular |
 | react, react-dom | 19.3.1 | Interface React |

@@ -52,7 +52,7 @@ Exigences **reconstituées à partir du code, des tests et des ReadMe** de la ve
 | REQ-FUNC-0025 | Au plus 500 parties en mémoire ; la moins récemment utilisée est retirée. |
 | REQ-FUNC-0026 | Interfaces web Angular et React servies sous /angular/ et /react/. |
 | REQ-FUNC-0027 | Un journal horodaté par lancement, dans logs/. |
-| REQ-FUNC-0028 | Un journal de build par module. |
+| REQ-FUNC-0028 | Un journal des messages de test par module testé (songo-jeu, songo-web). |
 
 | REQ-FUNC-0029 | Jeu dans le navigateur, à deux ou contre l'ordinateur, sans serveur (`songo-social`). |
 | REQ-FUNC-0030 | Paquets pour Facebook Instant Games et YouTube Playables. |
@@ -60,6 +60,7 @@ Exigences **reconstituées à partir du code, des tests et des ReadMe** de la ve
 | REQ-FUNC-0032 | `songo-social` : sauvegarde et reprise de la partie et des réglages. |
 | REQ-FUNC-0033 | `songo-social` : publicité interstitielle entre deux parties (Facebook, YouTube). |
 | REQ-FUNC-0034 | `songo-social` : règle stricte de la 7e case au choix. |
+| REQ-FUNC-0035 | Mini jeu TikTok natif : son, sauvegarde, publicité, 7e case toujours stricte. |
 
 ## Exigences non fonctionnelles
 

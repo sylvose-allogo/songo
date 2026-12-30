@@ -331,7 +331,8 @@ classé dans la catégorie PRJ.</p>
 <h1 id="objectifs">2. Objectifs</h1>
 <p>Décrire les rôles, les versions et les points ouverts.</p>
 <h1 id="périmètre">3. Périmètre</h1>
-<p>Gouvernance documentaire et anomalies relevées.</p>
+<p>Gouvernance documentaire, anomalies relevées et points ouverts du
+mini jeu TikTok.</p>
 <h1 id="références">4. Références</h1>
 <p>Règles de génération de la documentation d’un projet en génie
 logiciel (document fourni) ; PIMBOOK.md (complément) ; ReadMe.md et
@@ -368,53 +369,62 @@ Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
 dans l’archive analysée : la révision source est UNKNOWN. États d’un
 document : DRAFT, IN_REVIEW, APPROVED, PUBLISHED.</p>
 <h1 id="anomalies-et-points-ouverts">8. Anomalies et points ouverts</h1>
-<p>Relevés pendant l’analyse ; le code n’a pas été modifié.</p>
+<p>Relevés pendant l’analyse et revérifiés le 2026-12-30 : quatre
+anomalies sont corrigées ; ANO-005 reste ouverte tant que le build Maven
+complet n’a pas été relancé.</p>
 <p><strong>Tableau TAB-0004 : Registre des anomalies</strong></p>
 <table>
 <colgroup>
 <col style="width: 12%" />
-<col style="width: 46%" />
-<col style="width: 40%" />
+<col style="width: 48%" />
+<col style="width: 28%" />
+<col style="width: 10%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th>ID</th>
 <th>Constat</th>
 <th>Correction proposée</th>
+<th>État</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>ANO-001</td>
-<td>L’aide de SongoRunner indique « java -jar target/songo.jar », qui
+<td>L’aide de SongoRunner indiquait « java -jar target/songo.jar », qui
 est la bibliothèque ; l’exécutable est songo-exec.jar.</td>
 <td>Corriger TEXTE_AIDE.</td>
+<td>Corrigée</td>
 </tr>
 <tr class="even">
 <td>ANO-002</td>
-<td>Options.parDefaut(), avecOrdinateur() et estOrdinateur() ne sont
+<td>Options.parDefaut(), avecOrdinateur() et estOrdinateur() n’étaient
 appelées ni par le code ni par les tests.</td>
-<td>Supprimer ces méthodes et leur Javadoc.</td>
+<td>Méthodes et Javadoc supprimées.</td>
+<td>Corrigée</td>
 </tr>
 <tr class="odd">
 <td>ANO-003</td>
-<td>Les ReadMe des modules lient ../readMe.md alors que le fichier
-s’appelle ReadMe.md (lien rompu sur un système sensible à la
-casse).</td>
+<td>Les ReadMe des modules songo-jeu, songo-angular, songo-react et
+songo-web liaient ../readMe.md alors que le fichier s’appelle
+ReadMe.md.</td>
 <td>Corriger la casse du lien.</td>
+<td>Corrigée</td>
 </tr>
 <tr class="even">
 <td>ANO-004</td>
-<td>Le ReadMe.md annonce 72 tests réussis ; les journaux du build de
-07:33 en montrent 73.</td>
-<td>Mettre à jour le tableau des résultats.</td>
+<td>Le ReadMe.md annonçait 72 tests ; il y en a 73 (46 unitaires au lieu
+de 45).</td>
+<td>Tableau des résultats mis à jour.</td>
+<td>Corrigée</td>
 </tr>
 <tr class="odd">
 <td>ANO-005</td>
-<td>Le ReadMe.md indique que le build complet avec l’extension de
-journal reste à faire ; les journaux du 2026-12-29 à 07:33 montrent un
-BUILD SUCCESS.</td>
-<td>Actualiser la note.</td>
+<td>Build complet non relancé depuis le retrait de l’extension de
+journal et le renommage des paquets.</td>
+<td>Lancer mvn clean install et conserver le journal. Compilation et 73
+tests vérifiés sans Maven.</td>
+<td>Ouverte</td>
 </tr>
 </tbody>
 </table>
@@ -455,12 +465,28 @@ vers le code et les tests. L’approbation est enregistrée avec son auteur
 et sa date, et les versions approuvées sont conservées dans le dépôt de
 versions. Ces rôles restent à confirmer ; aucune approbation n’est
 enregistrée.</p>
+<h2 id="points-ouverts-du-mini-jeu-tiktok-et-de-la-construction">Points
+ouverts du mini jeu TikTok et de la construction</h2>
+<ul>
+<li>Créer la scène dans Cocos Creator et vérifier la compilation des
+scripts.</li>
+<li>Écrire l’adaptation du paquet Cocos à TikTok, puis construire le
+paquet.</li>
+<li>Faire vérifier l’entreprise sur le portail TikTok et créer les
+emplacements publicitaires (identifiants vides).</li>
+<li>Rédiger les conditions d’utilisation et la politique de
+confidentialité.</li>
+<li>Consulter les critères d’acceptation, essayer sur téléphone, puis
+soumettre à la revue.</li>
+<li>Exécuter « mvn clean install » (ANO-005, non vérifié).</li>
+</ul>
 <h1 id="contraintes-et-hypothèses">10. Contraintes et hypothèses</h1>
-<p>Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être
-vérifié est noté NOT_VERIFIED, À désigner ou UNKNOWN.</p>
+<p>Analyse du code source du projet Songo ; compilation et tests
+exécutés sans Maven, Spring étant remplacé par des substituts. Ce qui
+n’a pas pu être vérifié est noté NOT_VERIFIED, À désigner ou
+UNKNOWN.</p>
 <h1 id="conclusions">11. Conclusions</h1>
-<p>Les anomalies sont à traiter avant l’approbation de la version
-1.0.0.</p>
+<p>ANO-005 est à clore avant l’approbation de la version 1.0.0.</p>
 <h1 id="annexes">Annexes</h1>
 <p>Traçabilité : ../07_Traceability/Traceability_Matrix.md. Glossaire :
 section « Définitions ».</p>

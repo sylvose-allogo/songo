@@ -339,7 +339,7 @@ sources du projet 1.0.0.</p>
 Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
 <h1 id="prérequis">6. Prérequis</h1>
 <p>JDK 25 ou plus (version finale), Maven 3.9, accès Internet au premier
-build.</p>
+build. Pour songo-social : sh dans le PATH et zip ou 7z.</p>
 <h1 id="installation">7. Installation</h1>
 <p>Depuis le dossier du projet :</p>
 <pre><code>mvn clean install</code></pre>
@@ -350,9 +350,17 @@ build.</p>
 <pre><code>java -jar songo-jeu/target/songo-exec.jar --interface=graphique</code></pre>
 <p>Web, puis ouvrir http://127.0.0.1:8080/ :</p>
 <pre><code>java -jar songo-web/target/songo-web.jar</code></pre>
-<p>Jeu pour les réseaux sociaux : lancer
-<code>sh songo-social/construire.sh</code>, puis ouvrir
-<code>songo-social/dist/web/index.html</code>.</p>
+<p>Jeu pour les réseaux sociaux : <code>mvn install</code> construit les
+distributions (ou lancer <code>sh songo-social/construire.sh</code>) ;
+ouvrir ensuite <code>songo-social/dist/web/index.html</code>.</p>
+<p>Mini jeu TikTok : la construction assemble le projet dans
+<code>songo-social/dist/cocos</code> ; suivre ensuite suivre la section
+« Mini jeu TikTok » de <code>songo-social/ReadMe.md</code> (Cocos
+Creator 3.8).</p>
+<p><code>mvn clean</code> supprime aussi <code>.angular</code>,
+<code>node</code>, <code>node_modules</code> et <code>dist</code> (sauf
+<code>songo-social/dist/cocos</code>) ; le build suivant les
+retélécharge ou les reconstruit.</p>
 <h1 id="dépannage">9. Dépannage</h1>
 <p><strong>Tableau TAB-0021 : Dépannage</strong></p>
 <table>
@@ -376,8 +384,8 @@ build.</p>
 <td>Utiliser un JDK final</td>
 </tr>
 <tr class="odd">
-<td>Aucun journal de build</td>
-<td>Lancer Maven depuis la racine (dossier .mvn)</td>
+<td>Sortie du build à conserver</td>
+<td>mvn clean install -l construction.log</td>
 </tr>
 <tr class="even">
 <td>Port 8080 occupé</td>

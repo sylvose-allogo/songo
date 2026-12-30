@@ -112,10 +112,16 @@ Non réalisée. Protocole : 3 à 5 personnes jouent 5 coups contre l’ordinateu
 | Commande | Portée prévue |
 |----------------------|------------------------------------------------|
 | mvn clean install | Construction et installation de tous les modules |
+| sh songo-social/construire.sh | Création et vérification des quatre distributions |
 
 Les positions ciblées sont construites avec Outils.poser et Outils.paire ; les régressions utilisent des générateurs pseudo-aléatoires à graines fixes. Les tests d’utilisabilité automatisés sont dans SystemeIT ; l’essai avec des joueurs reste à faire. Les tests manuels du navigateur sont à réaliser sur les deux interfaces.
 
 Après chaque exécution, consigner la version, la date, le nombre de tests, le code de retour et les anomalies.
+
+
+## Mini jeu TikTok
+
+Automatisé : « node songo-social/tests/tiktokTest.mjs » (Node 22.18 ou plus), avec Cocos et SDK simulés. Manuel, à réaliser : aperçu dans Cocos Creator, puis téléphone avec TikTok (menu, sons, sauvegarde, publicités vues, interrompues ou indisponibles, arrière-plan, disposition, taille du paquet).
 
 
 # 11. Contraintes et hypothèses

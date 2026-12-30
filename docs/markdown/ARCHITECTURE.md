@@ -13,7 +13,7 @@
 
 ## Vue d'ensemble
 
-Un moteur Java autonome (`songo-jeu`), réutilisé par un serveur Spring Boot (`songo-web`) qui sert deux interfaces web. Les règles n'existent qu'à un endroit : le moteur. Exception : `songo-social`, hors Maven, en contient une copie en JavaScript.
+Un moteur Java autonome (`songo-jeu`), réutilisé par un serveur Spring Boot (`songo-web`) qui sert deux interfaces web. Les règles n'existent qu'à un endroit : le moteur. Exception : `songo-social` en contient une copie en JavaScript.
 
 ```mermaid
 flowchart LR
@@ -23,6 +23,7 @@ flowchart LR
     React[songo-react] -->|HTTP JSON| Web
     Web --> Jeu
 
+    TikTok[TikTok] --> Cocos["songo-social/dist/cocos (Cocos Creator, assemblé depuis src)"]
     Social[Facebook / YouTube] --> JS["songo-social (règles copiées en JavaScript)"]```
 
 *FIG-0001 : contexte et conteneurs.*
@@ -76,12 +77,13 @@ En développement, les serveurs Angular et Vite relaient `/api` vers `http://127
 | ADR-04 | État web en mémoire, LRU de 500 | Simple ; perdu à l'arrêt, une seule instance |
 | ADR-05 | Écoute locale sans authentification | À sécuriser avant toute exposition réseau |
 | ADR-06 | `songo-social` sans serveur, règles copiées en JavaScript | Règles à maintenir à deux endroits |
+| ADR-07 | Mini jeu TikTok natif en Cocos Creator | Moteur généré depuis `songo-social/src`, construction propre à TikTok |
 
 ## Qualités et limites
 
 - **Extensibilité** : nouveaux `Regles`, `Joueur`, `Vue` et `FiltreCoups`.
 - **Sécurité** : ni authentification ni limitation de débit ; l'identifiant UUID est la seule référence à une partie.
 - **Concurrence** : table des parties synchronisée et verrou par partie.
-- **Journalisation** : `Journal` (exécution) et extension `JournalMaven` (build).
+- **Journalisation** : `Journal` (exécution) et `pom.xml` (journaux des tests, nettoyage).
 
-API : [swagger/openapi.yaml](swagger/openapi.yaml). Détails : [DESIGN.md](DESIGN.md).
+API : [swagger/openapi.yaml](../swagger/openapi.yaml). Détails : [DESIGN.md](DESIGN.md).

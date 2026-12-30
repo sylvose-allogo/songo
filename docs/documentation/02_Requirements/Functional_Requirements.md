@@ -295,11 +295,15 @@ Quitter à tout moment.
 
 ### REQ-FUNC-022 : Jeu pour les réseaux sociaux
 
-Le module songo-social permet de jouer sans serveur, à deux ou contre l’ordinateur, et produit les paquets Facebook et YouTube. Vérification : partielle (conservation des graines seulement).
+Le module songo-social permet de jouer sans serveur, à deux ou contre l’ordinateur, et produit les distributions web, Facebook, YouTube et TikTok (projet Cocos). Vérification : partielle (conservation des graines seulement).
 
 ### REQ-FUNC-023 : Son, sauvegarde, publicité et 7e case stricte
 
 songo-social propose des sons pouvant être coupés, reprend la partie sauvegardée, demande une publicité entre deux parties sur Facebook et YouTube et offre la règle stricte de la 7e case. Vérification : partielle (sons et publicités non testés).
+
+### REQ-FUNC-024 : Mini jeu TikTok natif
+
+Le projet Cocos Creator, assemblé depuis songo-social/src, réutilise le moteur JavaScript avec la 7e case stricte toujours active, le son, la sauvegarde et les publicités récompensée et interstitielle. Vérification : partielle (moteur et SDK simulés ; non essayé dans TikTok).
 
 # 7. Cas d’utilisation et scénarios
 

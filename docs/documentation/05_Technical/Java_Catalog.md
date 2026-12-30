@@ -25,208 +25,205 @@ toc-title: Table des matières
 Cet inventaire est extrait des fichiers Java de l’archive. Les signatures affichées sont les déclarations simples reconnues sur une ligne. Pour les déclarations multilignes et les détails des paramètres, consulter le fichier source indiqué.
 # Classes et interfaces
 ## Journal
-Source — `songo-jeu/src/main/java/songo/Journal.java`.
-- L21 `public final class Journal`
-- L29 `public static String propriete(String module)`
-- L35 `static Path racine(Path depart)`
-- L44 `static String fichier(String module, LocalDateTime instant)`
+Source — `songo-jeu/src/main/java/com/songo/ga/Journal.java`.
+- L33 `public final class Journal`
+- L42 `public static String propriete(String module)`
+- L72 `static Path racine(Path depart)`
+- L84 `static String fichier(String module, LocalDateTime instant)`
 ## Options
-Source — `songo-jeu/src/main/java/songo/Options.java`.
-- L63 `record Options(`
-- L77 `static Options parDefaut()`
-- L82 `boolean avecOrdinateur()`
-- L92 `boolean estOrdinateur(int joueur)`
-- L107 `static Options lire(String[] arguments)`
-- L153 `private static int valeur(String argument, String[] parties, int minimum, int maximum)`
-- L164 `private static boolean choix(String argument, String[] parties, String defaut, String autre)`
+Source — `songo-jeu/src/main/java/com/songo/ga/Options.java`.
+- L71 `record Options(`
+- L94 `static Options lire(String[] arguments)`
+- L141 `private static int valeur(String argument, String[] parties, int minimum, int maximum)`
+- L152 `private static boolean choix(String argument, String[] parties, String defaut, String autre)`
 ## Songo
-Source — `songo-jeu/src/main/java/songo/Songo.java`.
-- L38 `public class Songo`
-- L40 `public static void main(String[] arguments)`
+Source — `songo-jeu/src/main/java/com/songo/ga/Songo.java`.
+- L49 `public class Songo`
+- L58 `public static void main(String[] arguments)`
 ## SongoConfiguration
-Source — `songo-jeu/src/main/java/songo/SongoConfiguration.java`.
-- L24 `class SongoConfiguration`
-- L27 `Vue affichage()`
-- L32 `Scanner entree()`
+Source — `songo-jeu/src/main/java/com/songo/ga/SongoConfiguration.java`.
+- L32 `class SongoConfiguration`
+- L37 `Vue affichage()`
+- L43 `Scanner entree()`
 ## SongoRunner
-Source — `songo-jeu/src/main/java/songo/SongoRunner.java`.
-- L53 `class SongoRunner implements ApplicationRunner, ExitCodeGenerator`
-- L76 `SongoRunner(Vue affichage, Scanner entree)`
-- L82 `public void run(ApplicationArguments arguments)`
-- L105 `public int getExitCode()`
-- L109 `private void jouer(Options choix)`
+Source — `songo-jeu/src/main/java/com/songo/ga/SongoRunner.java`.
+- L61 `class SongoRunner implements ApplicationRunner, ExitCodeGenerator`
+- L84 `SongoRunner(Vue affichage, Scanner entree)`
+- L90 `public void run(ApplicationArguments arguments)`
+- L113 `public int getExitCode()`
+- L117 `private void jouer(Options choix)`
 ## Tests
-Source — `songo-jeu/src/main/java/songo/Tests.java`.
-- L22 `final class Tests`
-- L26 `private static void verifier(boolean condition, String nom)`
-- L34 `private static Position poser(int[]... paires)`
-- L42 `private static int[] paire(int numeroCase, int graines)`
-- L46 `static void lancer()`
+Source — `songo-jeu/src/main/java/com/songo/ga/Tests.java`.
+- L31 `final class Tests`
+- L37 `private static void verifier(boolean condition, String nom)`
+- L46 `private static Position poser(int[]... paires)`
+- L54 `private static int[] paire(int numeroCase, int graines)`
+- L58 `static void lancer()`
 ## Partie
-Source — `songo-jeu/src/main/java/songo/jeu/Partie.java`.
-- L21 `public final class Partie`
-- L27 `public Partie(Regles moteur, Joueur[] joueurs, Vue affichage)`
-- L33 `public void derouler(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/jeu/Partie.java`.
+- L31 `public final class Partie`
+- L39 `public Partie(Regles moteur, Joueur[] joueurs, Vue affichage)`
+- L45 `public void derouler(Position position)`
 ## Joueur
-Source — `songo-jeu/src/main/java/songo/joueur/Joueur.java`.
-- L18 `public interface Joueur`
-- L19 `int ABANDON = -1`
-- L22 `int choisir(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/joueur/Joueur.java`.
+- L24 `public interface Joueur`
+- L25 `int ABANDON = -1`
+- L28 `int choisir(Position position)`
 ## JoueurGlouton
-Source — `songo-jeu/src/main/java/songo/joueur/JoueurGlouton.java`.
-- L22 `public final class JoueurGlouton implements Joueur`
-- L27 `public JoueurGlouton(Regles moteur, Vue affichage)`
-- L33 `public int choisir(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGlouton.java`.
+- L31 `public final class JoueurGlouton implements Joueur`
+- L38 `public JoueurGlouton(Regles moteur, Vue affichage)`
+- L44 `public int choisir(Position position)`
 ## JoueurGraphique
-Source — `songo-jeu/src/main/java/songo/joueur/JoueurGraphique.java`.
-- L20 `public final class JoueurGraphique implements Joueur`
-- L25 `public JoueurGraphique(Regles moteur, SaisieParClic saisie)`
-- L31 `public int choisir(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurGraphique.java`.
+- L28 `public final class JoueurGraphique implements Joueur`
+- L35 `public JoueurGraphique(Regles moteur, SaisieParClic saisie)`
+- L41 `public int choisir(Position position)`
 ## JoueurHumain
-Source — `songo-jeu/src/main/java/songo/joueur/JoueurHumain.java`.
-- L24 `public final class JoueurHumain implements Joueur`
-- L30 `public JoueurHumain(Regles moteur, Scanner entree, Vue affichage)`
-- L37 `public int choisir(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurHumain.java`.
+- L33 `public final class JoueurHumain implements Joueur`
+- L41 `public JoueurHumain(Regles moteur, Scanner entree, Vue affichage)`
+- L48 `public int choisir(Position position)`
 ## JoueurOrdinateur
-Source — `songo-jeu/src/main/java/songo/joueur/JoueurOrdinateur.java`.
-- L22 `public final class JoueurOrdinateur implements Joueur`
-- L24 `private static final int INFINI = 10_000`
-- L25 `private static final int VALEUR_VICTOIRE = 1_000`
-- L31 `public JoueurOrdinateur(Regles moteur, int profondeur, Vue affichage)`
-- L38 `public int choisir(Position position)`
-- L58 `private int evaluer(Position position, int reste, int alpha, int beta)`
+Source — `songo-jeu/src/main/java/com/songo/ga/joueur/JoueurOrdinateur.java`.
+- L32 `public final class JoueurOrdinateur implements Joueur`
+- L36 `private static final int INFINI = 10_000`
+- L37 `private static final int VALEUR_VICTOIRE = 1_000`
+- L43 `public JoueurOrdinateur(Regles moteur, int profondeur, Vue affichage)`
+- L50 `public int choisir(Position position)`
+- L75 `private int evaluer(Position position, int reste, int alpha, int beta)`
 ## Position
-Source — `songo-jeu/src/main/java/songo/modele/Position.java`.
-- L19 `public final class Position`
-- L21 `public static final int COTE = 7`
-- L22 `public static final int TOTAL_CASES = 2 * COTE`
-- L23 `public static final int GRAINES_DEPART = 5`
-- L30 `public Position(int[] cases, int[] scores, int joueur, int coupsSansCapture)`
-- L37 `public static Position initiale(int joueur)`
-- L43 `public int graines(int numeroCase)`
-- L47 `public int[] cases()`
-- L51 `public int[] scores()`
-- L55 `public int score(int qui)`
-- L59 `public int joueur()`
-- L63 `public int coupsSansCapture()`
-- L67 `public int grainesDe(int qui)`
+Source — `songo-jeu/src/main/java/com/songo/ga/modele/Position.java`.
+- L27 `public final class Position`
+- L29 `public static final int COTE = 7`
+- L30 `public static final int TOTAL_CASES = 2 * COTE`
+- L31 `public static final int GRAINES_DEPART = 5`
+- L38 `public Position(int[] cases, int[] scores, int joueur, int coupsSansCapture)`
+- L45 `public static Position initiale(int joueur)`
+- L51 `public int graines(int numeroCase)`
+- L55 `public int[] cases()`
+- L59 `public int[] scores()`
+- L63 `public int score(int qui)`
+- L67 `public int joueur()`
+- L71 `public int coupsSansCapture()`
+- L75 `public int grainesDe(int qui)`
 ## FabriqueRegles
-Source — `songo-jeu/src/main/java/songo/regles/FabriqueRegles.java`.
-- L18 `public final class FabriqueRegles`
-- L22 `public static Regles creer(boolean simple, boolean septiemeStricte, int victoire, int limite)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/FabriqueRegles.java`.
+- L26 `public final class FabriqueRegles`
+- L32 `public static Regles creer(boolean simple, boolean septiemeStricte, int victoire, int limite)`
 ## FiltreCoups
-Source — `songo-jeu/src/main/java/songo/regles/FiltreCoups.java`.
-- L20 `public interface FiltreCoups`
-- L21 `List<Integer> filtrer(Position position, List<Integer> coups)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/FiltreCoups.java`.
+- L26 `public interface FiltreCoups`
+- L27 `List<Integer> filtrer(Position position, List<Integer> coups)`
 ## FiltreSeptiemeCase
-Source — `songo-jeu/src/main/java/songo/regles/FiltreSeptiemeCase.java`.
-- L21 `final class FiltreSeptiemeCase implements FiltreCoups`
-- L23 `static boolean estFaible(Position position, int numeroCase)`
-- L28 `public List<Integer> filtrer(Position position, List<Integer> coups)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeCase.java`.
+- L29 `final class FiltreSeptiemeCase implements FiltreCoups`
+- L33 `static boolean estFaible(Position position, int numeroCase)`
+- L38 `public List<Integer> filtrer(Position position, List<Integer> coups)`
 ## FiltreSeptiemeStricte
-Source — `songo-jeu/src/main/java/songo/regles/FiltreSeptiemeStricte.java`.
-- L21 `public final class FiltreSeptiemeStricte implements FiltreCoups`
-- L23 `private static final int MINIMUM = 8`
-- L28 `public FiltreSeptiemeStricte(Regles reference)`
-- L33 `public List<Integer> filtrer(Position position, List<Integer> coups)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSeptiemeStricte.java`.
+- L28 `public final class FiltreSeptiemeStricte implements FiltreCoups`
+- L32 `private static final int MINIMUM = 8`
+- L37 `public FiltreSeptiemeStricte(Regles reference)`
+- L42 `public List<Integer> filtrer(Position position, List<Integer> coups)`
 ## FiltreSolidarite
-Source — `songo-jeu/src/main/java/songo/regles/FiltreSolidarite.java`.
-- L22 `final class FiltreSolidarite implements FiltreCoups`
-- L25 `public List<Integer> filtrer(Position position, List<Integer> coups)`
-- L41 `private static int grainesTransmises(Position position, int numeroCase)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/FiltreSolidarite.java`.
+- L29 `final class FiltreSolidarite implements FiltreCoups`
+- L34 `public List<Integer> filtrer(Position position, List<Integer> coups)`
+- L51 `private static int grainesTransmises(Position position, int numeroCase)`
 ## RegleCapture
-Source — `songo-jeu/src/main/java/songo/regles/RegleCapture.java`.
-- L18 `final class RegleCapture`
-- L20 `int capturer(int[] cases, int derniere, int adversaire, boolean grenier)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/RegleCapture.java`.
+- L28 `final class RegleCapture`
+- L32 `int capturer(int[] cases, int derniere, int adversaire, boolean grenier)`
 ## Regles
-Source — `songo-jeu/src/main/java/songo/regles/Regles.java`.
-- L19 `public interface Regles`
-- L20 `List<Integer> coupsLegaux(Position position)`
-- L22 `Position jouerCoup(Position position, int numeroCase)`
-- L24 `boolean estFinie(Position position)`
-- L26 `int[] scoresFinaux(Position position)`
-- L29 `int vainqueur(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/Regles.java`.
+- L25 `public interface Regles`
+- L26 `List<Integer> coupsLegaux(Position position)`
+- L28 `Position jouerCoup(Position position, int numeroCase)`
+- L30 `boolean estFinie(Position position)`
+- L32 `int[] scoresFinaux(Position position)`
+- L35 `int vainqueur(Position position)`
 ## ReglesAbstraites
-Source — `songo-jeu/src/main/java/songo/regles/ReglesAbstraites.java`.
-- L24 `public abstract class ReglesAbstraites implements Regles`
-- L27 `record Semis(int derniere, boolean grenier) {}`
-- L29 `private static final int MINIMUM_TABLIER = 10`
-- L50 `abstract Semis semer(int[] cases, int origine, int graines)`
-- L53 `boolean cedeLesGraines(Position position, int origine)`
-- L58 `public final List<Integer> coupsLegaux(Position position)`
-- L71 `public final Position jouerCoup(Position position, int origine)`
-- L93 `public boolean estFinie(Position position)`
-- L104 `public int[] scoresFinaux(Position position)`
-- L114 `public int vainqueur(Position position)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/ReglesAbstraites.java`.
+- L34 `public abstract class ReglesAbstraites implements Regles`
+- L39 `record Semis(int derniere, boolean grenier) {}`
+- L41 `private static final int MINIMUM_TABLIER = 10`
+- L62 `abstract Semis semer(int[] cases, int origine, int graines)`
+- L65 `boolean cedeLesGraines(Position position, int origine)`
+- L70 `public final List<Integer> coupsLegaux(Position position)`
+- L84 `public final Position jouerCoup(Position position, int origine)`
+- L107 `public boolean estFinie(Position position)`
+- L118 `public int[] scoresFinaux(Position position)`
+- L128 `public int vainqueur(Position position)`
 ## ReglesSimplifiees
-Source — `songo-jeu/src/main/java/songo/regles/ReglesSimplifiees.java`.
-- L20 `public final class ReglesSimplifiees extends ReglesAbstraites`
-- L22 `public ReglesSimplifiees(int scoreVictoire, int limiteSansCapture, List<FiltreCoups> ajouts)`
-- L27 `Semis semer(int[] cases, int origine, int graines)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/ReglesSimplifiees.java`.
+- L28 `public final class ReglesSimplifiees extends ReglesAbstraites`
+- L32 `public ReglesSimplifiees(int scoreVictoire, int limiteSansCapture, List<FiltreCoups> ajouts)`
+- L37 `Semis semer(int[] cases, int origine, int graines)`
 ## ReglesSongo
-Source — `songo-jeu/src/main/java/songo/regles/ReglesSongo.java`.
-- L22 `public final class ReglesSongo extends ReglesAbstraites`
-- L24 `public ReglesSongo(int scoreVictoire, int limiteSansCapture)`
-- L28 `public ReglesSongo(int scoreVictoire, int limiteSansCapture, List<FiltreCoups> ajouts)`
-- L38 `boolean cedeLesGraines(Position position, int origine)`
-- L44 `Semis semer(int[] cases, int origine, int graines)`
+Source — `songo-jeu/src/main/java/com/songo/ga/regles/ReglesSongo.java`.
+- L31 `public final class ReglesSongo extends ReglesAbstraites`
+- L35 `public ReglesSongo(int scoreVictoire, int limiteSansCapture)`
+- L39 `public ReglesSongo(int scoreVictoire, int limiteSansCapture, List<FiltreCoups> ajouts)`
+- L49 `boolean cedeLesGraines(Position position, int origine)`
+- L55 `Semis semer(int[] cases, int origine, int graines)`
 ## PanneauSongo
-Source — `songo-jeu/src/main/java/songo/vue/PanneauSongo.java`.
-- L33 `public final class PanneauSongo extends JPanel implements SaisieParClic`
-- L35 `private static final long serialVersionUID = 1L`
-- L36 `private static final int FERMETURE = -1`
-- L39 `private final JButton[] boutons = new JButton[TOTAL_CASES]`
-- L44 `public PanneauSongo()`
-- L66 `JButton bouton(int numeroCase)`
-- L70 `void montrer(Position position)`
-- L85 `void ecrire(String texte)`
-- L90 `void fermer()`
-- L96 `public int attendreClic(List<Integer> permises)`
-- L109 `private void desactiver()`
+Source — `songo-jeu/src/main/java/com/songo/ga/vue/PanneauSongo.java`.
+- L42 `public final class PanneauSongo extends JPanel implements SaisieParClic`
+- L46 `private static final long serialVersionUID = 1L`
+- L47 `private static final int FERMETURE = -1`
+- L50 `private final JButton[] boutons = new JButton[TOTAL_CASES]`
+- L55 `public PanneauSongo()`
+- L77 `JButton bouton(int numeroCase)`
+- L81 `void montrer(Position position)`
+- L97 `void ecrire(String texte)`
+- L103 `void fermer()`
+- L110 `public int attendreClic(List<Integer> permises)`
+- L124 `private void desactiver()`
 ## SaisieParClic
-Source — `songo-jeu/src/main/java/songo/vue/SaisieParClic.java`.
-- L18 `public interface SaisieParClic`
-- L20 `int attendreClic(List<Integer> permises)`
+Source — `songo-jeu/src/main/java/com/songo/ga/vue/SaisieParClic.java`.
+- L23 `public interface SaisieParClic`
+- L25 `int attendreClic(List<Integer> permises)`
 ## Vue
-Source — `songo-jeu/src/main/java/songo/vue/Vue.java`.
-- L18 `public interface Vue`
-- L19 `void afficher(Position position)`
-- L21 `void demander(String texte)`
-- L23 `void message(String texte)`
+Source — `songo-jeu/src/main/java/com/songo/ga/vue/Vue.java`.
+- L23 `public interface Vue`
+- L24 `void afficher(Position position)`
+- L26 `void demander(String texte)`
+- L28 `void message(String texte)`
 ## VueConsole
-Source — `songo-jeu/src/main/java/songo/vue/VueConsole.java`.
-- L21 `public final class VueConsole implements Vue`
-- L25 `public VueConsole(PrintStream sortie)`
-- L30 `public void afficher(Position position)`
-- L45 `public void demander(String texte)`
-- L51 `public void message(String texte)`
+Source — `songo-jeu/src/main/java/com/songo/ga/vue/VueConsole.java`.
+- L29 `public final class VueConsole implements Vue`
+- L35 `public VueConsole(PrintStream sortie)`
+- L40 `public void afficher(Position position)`
+- L56 `public void demander(String texte)`
+- L63 `public void message(String texte)`
 ## VueGraphique
-Source — `songo-jeu/src/main/java/songo/vue/VueGraphique.java`.
-- L23 `public final class VueGraphique implements Vue`
-- L25 `private static final int PAUSE_MILLISECONDES = 600`
-- L30 `public VueGraphique()`
-- L50 `public SaisieParClic saisie()`
-- L55 `public void afficher(Position position)`
-- L66 `public void demander(String texte)`
-- L71 `public void message(String texte)`
-- L75 `public void attendreFermeture()`
+Source — `songo-jeu/src/main/java/com/songo/ga/vue/VueGraphique.java`.
+- L32 `public final class VueGraphique implements Vue`
+- L36 `private static final int PAUSE_MILLISECONDES = 600`
+- L41 `public VueGraphique()`
+- L62 `public SaisieParClic saisie()`
+- L67 `public void afficher(Position position)`
+- L79 `public void demander(String texte)`
+- L84 `public void message(String texte)`
+- L89 `public void attendreFermeture()`
 ## ServiceParties
-Source — `songo-web/src/main/java/songoweb/ServiceParties.java`.
-- L34 `public class ServiceParties`
-- L37 `private static final int MAXIMUM_PARTIES = 500`
-- L46 `public record Demande(`
-- L53 `public record Etat(`
-- L64 `private static final class Session`
-- L80 `public Etat creer(Demande demande)`
-- L96 `public Etat jouer(String id, int numeroCase)`
-- L110 `public Etat jouerOrdinateur(String id)`
-- L123 `private Session session(String id)`
-- L131 `private Etat etat(String id, Session session)`
+Source — `songo-web/src/main/java/com/songo/ga/web/ServiceParties.java`.
+- L42 `public class ServiceParties`
+- L45 `private static final int MAXIMUM_PARTIES = 500`
+- L54 `public record Demande(`
+- L61 `public record Etat(`
+- L72 `private static final class Session`
+- L88 `public Etat creer(Demande demande)`
+- L104 `public Etat jouer(String id, int numeroCase)`
+- L118 `public Etat jouerOrdinateur(String id)`
+- L131 `private Session session(String id)`
+- L139 `private Etat etat(String id, Session session)`
 ## SongoWeb
-Source — `songo-web/src/main/java/songoweb/SongoWeb.java`.
-- L32 `public class SongoWeb implements WebMvcConfigurer`
-- L34 `public static void main(String[] arguments)`
-- L41 `public void addViewControllers(ViewControllerRegistry registre)`
-- L52 `static class Controleur`
+Source — `songo-web/src/main/java/com/songo/ga/web/SongoWeb.java`.
+- L44 `public class SongoWeb implements WebMvcConfigurer`
+- L53 `public static void main(String[] arguments)`
+- L63 `public void addViewControllers(ViewControllerRegistry registre)`
+- L75 `static class Controleur`
 # Conclusion
 Cet inventaire ne remplace pas Javadoc et ne décrit pas toutes les déclarations multilignes.

@@ -24,13 +24,18 @@ Détail par module : [songo-jeu](songo-jeu/ReadMe.md), [songo-angular](songo-ang
 - Objectif de victoire, joueur qui commence et limite de coups paramétrables
 - Interfaces console, Swing, Angular et React
 - Jeu pour les réseaux sociaux (`songo-social`) : son, sauvegarde, publicité, 7e case stricte ; paquets Facebook et YouTube
+- Mini jeu TikTok natif (Cocos Creator) : [songo-social](songo-social/ReadMe.md#mini-jeu-tiktok)
 - Deux variantes, deux ordinateurs et une restriction optionnelle
 - Abandon à tout moment (`q`, ou fermeture de la fenêtre)
 - Vérification intégrée des règles (`--test`)
 
+Le détail des fonctionnalités de chaque programme est dans [Fonctionnalités détaillées par programme](docs/documentation/05_Technical/Program_Features.md).
+
+Les classes Java sont dans le paquet `com.songo.ga` (serveur web : `com.songo.ga.web`), identique au `groupId` Maven. Les fichiers TypeScript et JavaScript n'ont pas de paquet : leurs imports relatifs sont inchangés.
+
 ## 2. Installation et lancement
 
-Technologies : JDK 25 ou plus (`java.version` du `pom.xml`), en version finale et non en préversion (`-ea`), Maven 3.9 (build avec 3.9.9, extension de journal essayée avec 3.9.11), Spring Boot 4.2.1. Le premier lancement télécharge les dépendances depuis Maven Central.
+Technologies : JDK 25 ou plus (`java.version` du `pom.xml`), en version finale et non en préversion (`-ea`), Maven 3.9 (build avec 3.9.9), Spring Boot 4.2.1. Le premier lancement télécharge les dépendances depuis Maven Central.
 
 ```
 mvn clean install
@@ -64,23 +69,17 @@ java -Dstdout.encoding=UTF-8 -jar songo-jeu/target/songo-exec.jar
 
 ### Journaux
 
-Tous les journaux sont créés dans le dossier `logs/` à la racine du projet (`D:\Data\workspace\Songo\logs`). Leur nom est `<module>-YYYY-MM-DD-HH-MI-SS.log` (année, mois, jour, heure sur 24 h, minute, seconde), par exemple `songo-jeu-2026-12-29-05-00-00.log`.
+Tous les journaux sont créés dans le dossier `logs/` à la racine du projet (`D:\Data\workspace\Songo\logs`). Leur nom est `<module>_YYYY-MM-DD_HH-MI-SS.log` (année, mois, jour, heure sur 24 h, minute, seconde), par exemple `songo-jeu_2026-12-30_00-50-26.log`.
 
 #### Journaux du build
 
-Chaque `mvn clean install` (ou `mvn verify`, `mvn test`) crée un fichier par module construit, tous avec la même date :
+Pendant les tests, les messages écrits par l'application vont dans `logs/songo-jeu_…` et `logs/songo-web_…`, avec la même date pour tout le build. L'heure est celle de Montréal (`songo.fuseau.timeZone` dans `pom.xml`). La sortie de Maven (compilation, résultats des tests, bilan) reste à la console. Pour la garder dans un fichier, hors de `logs/` :
 
-| Fichier | Contenu |
-|---|---|
-| `songo-parent-…` | Début du build, construction du parent et bilan (`BUILD SUCCESS` ou `BUILD FAILURE`) |
-| `songo-jeu-…` | Compilation, tests unitaires, système et usabilité, jar |
-| `songo-angular-…` | Installation de Node et construction Angular |
-| `songo-react-…` | Installation de Node et construction React |
-| `songo-web-…` | Compilation, tests du service web, jar du serveur |
+```
+mvn clean install -l construction.log
+```
 
-- En cas d'échec, l'erreur est notée dans le fichier du module fautif. Les modules non construits contiennent `Module non construit.`
-- Avec `-pl`, seuls les modules demandés ont un fichier.
-- Ne pas utiliser `-T` (build parallèle) : les sorties des modules se mélangeraient.
+Avec `-l`, rien ne s'affiche à la console.
 
 #### Journaux d'exécution
 
@@ -88,34 +87,27 @@ Chaque lancement de l'application ajoute un fichier :
 
 | Fichier | Contenu | Niveau |
 |---|---|---|
-| `songo-jeu-…` | Démarrage, options, fin du programme, option invalide | INFO pour le paquet `songo`, WARN pour le reste |
+| `songo-jeu-…` | Démarrage, options, coups joués, abandon, résultat, fin du programme, option invalide | INFO pour le paquet `com.songo.ga`, WARN pour le reste |
 | `songo-web-…` | Messages du serveur, parties créées, coups joués (INFO) et refusés (WARN) | INFO |
 
-La console du jeu n'affiche que les messages WARN et ERROR, pour ne pas gêner la partie. Le dossier `logs/` est trouvé en remontant depuis le dossier courant jusqu'à celui qui contient `.mvn` ; si aucun n'est trouvé, il est créé dans le dossier courant. Les tests système ne créent pas de journal d'exécution. `npm run build` ou `npm run dev` lancés seuls n'écrivent pas de journal.
+La console du jeu n'affiche que les messages WARN et ERROR, pour ne pas gêner la partie. Le dossier `logs/` est trouvé en remontant depuis le dossier courant jusqu'à celui qui contient `pom.xml` et `songo-jeu/pom.xml` ; si aucun n'est trouvé, il est créé dans le dossier courant. Les tests système ne créent pas de journal d'exécution. `npm run build` ou `npm run dev` lancés seuls n'écrivent pas de journal.
 
 #### Fonctionnement et entretien
 
 | Élément | Rôle |
 |---|---|
-| `songo-jeu/src/main/java/songo/Journal.java` | Nom et emplacement des journaux d'exécution |
-| `.mvn/maven.config` | Active l'extension et permet de copier la sortie de Maven |
-| `.mvn/journal/songo-journal.jar` | Extension Maven qui écrit les journaux du build (à conserver dans le dépôt) |
-| `outils/journal-maven/JournalMaven.java` | Source de l'extension |
+| `songo-jeu/src/main/java/com/songo/ga/Journal.java` | Nom et emplacement des journaux d'exécution |
+| `pom.xml` | Date commune du build et suppression des anciens journaux avec `clean` |
 
-Après une modification de la source, reconstruire le jar depuis la racine avec un shell `sh` (Git Bash sous Windows), en donnant le dossier `lib` de Maven :
+`mvn clean` supprime aussi les dossiers `.angular`, `node`, `node_modules` et `dist` (racine, modules et `songo-social/dist`) ; le build suivant retélécharge donc Node et les dépendances web (accès Internet requis).
 
-```
-sh outils/journal-maven/construire.sh D:/Data/apache-maven-3.9.9/lib
-```
-
-Les journaux ne sont pas supprimés par `mvn clean` et `logs/` est ignoré par Git. Supprimer les anciens fichiers au besoin.
+`logs/` est ignoré par Git. `mvn clean` supprime les `.log` de `logs/` quand le projet parent fait partie du build (pas avec `-pl` limité à des modules). Sous Windows, un journal ouvert par une application en cours ne peut pas être supprimé : un avertissement est affiché et le build continue.
 
 ### Dépannage
 
 | Symptôme | Cause et solution |
 |---|---|
 | `MessageSourceProperties` introuvable dans `ApplicationTests` | Observé avec le JDK `24-ea+7`, cause probable : utiliser un JDK final (`mvn -v` indique le JDK utilisé) |
-| Aucun journal de build | Lancer Maven depuis la racine et vérifier la présence du dossier `.mvn` |
 
 ## Interfaces web
 
@@ -155,7 +147,7 @@ Développement : lancer le serveur, puis `npm install` et `npm run dev` dans `so
 
 ## Jeu pour les réseaux sociaux
 
-`songo-social` est un jeu en JavaScript sur canvas, sans serveur, construit à part de Maven : `sh songo-social/construire.sh`. Il reprend les règles en copie. Détails, limites et publication : [songo-social/ReadMe.md](songo-social/ReadMe.md).
+`songo-social` est un jeu en JavaScript sur canvas, sans serveur, construit par `mvn install` (qui lance `sh construire.sh`). Il reprend les règles en copie. Le mini jeu TikTok est un projet Cocos Creator distinct qui génère son moteur depuis la même copie. Détails, limites et publication : [songo-social/ReadMe.md](songo-social/ReadMe.md).
 
 ## 3. Règles du jeu
 
@@ -245,14 +237,12 @@ La limite de coups sans capture (`--limite`, 200 par défaut) ne figure pas dans
 ## 4. Architecture
 
 ```
-pom.xml                        parent (4 modules)
-.mvn/                          configuration et extension de journal Maven
-outils/journal-maven/          source de l'extension
+pom.xml                        parent (5 modules)
 logs/                          journaux (créé automatiquement)
 songo-angular/  songo-react/  songo-web/
-songo-social/                  jeu pour les réseaux sociaux (hors Maven)
+songo-social/                  jeu pour les réseaux sociaux
 songo-jeu/
-src/main/java/songo/
+src/main/java/com/songo/ga/
 ├── Songo.java                 point d'entrée Spring Boot
 ├── Journal.java               nom des journaux d'exécution
 ├── SongoConfiguration.java    beans d'entrée et de sortie
@@ -265,7 +255,7 @@ src/main/java/songo/
 ├── jeu/      Partie
 └── vue/      Vue, VueConsole, VueGraphique, PanneauSongo, SaisieParClic
 src/main/resources/application.properties
-src/test/java/songo/           tests JUnit
+src/test/java/com/songo/ga/           tests JUnit
 ```
 
 Spring Boot reste en périphérie : le jeu (`modele`, `regles`, `joueur`, `jeu`, `vue`) ne dépend d'aucune classe Spring.
@@ -320,11 +310,11 @@ JUnit, lancé par Maven.
 
 ### Résultats
 
-`mvn clean install` réussi le 29 décembre 2026 à 05:00 (`BUILD SUCCESS`, `release 25`, Windows).
+`mvn clean install` réussi le 29 décembre 2026 à 05:00 (`BUILD SUCCESS`, `release 25`, Windows) avec 72 tests ; les journaux du même jour à 20:43 en montrent 73. Le 30 décembre 2026, les 73 tests ont réussi avec JDK 25 et JUnit, Spring étant remplacé par des substituts (ce n’est pas un build Maven).
 
 | Famille | Résultat |
 |---|---|
-| Unitaire (dont `JournalTests`) | 45 / 45 réussis |
+| Unitaire (dont `JournalTests`) | 46 / 46 réussis |
 | Extensions | 6 / 6 réussis |
 | Intégration (moteur, joueurs, vue) | 6 / 6 réussis |
 | Intégration Spring (`ApplicationTests`) | 1 / 1 réussi |
@@ -333,9 +323,9 @@ JUnit, lancé par Maven.
 | Service web | 2 / 2 réussis |
 | Usabilité avec des joueurs | Non réalisé |
 | Mutation (PIT) | Non mesuré |
-| **Total exécuté** | **72 / 72 réussis** |
+| **Total exécuté** | **73 / 73 réussis** |
 
-L'extension de journal Maven et le dossier `logs/` unique ont été ajoutés après ce build. L'extension a été essayée avec Maven 3.9.11 sur un projet de 5 modules sans code ; un `mvn clean install` complet reste à faire pour les confirmer.
+Après le build de 05:00, `.mvn/` et `outils/` ont été retirés, les POM adaptés et les paquets renommés ; un `mvn clean install` complet reste à faire pour les confirmer (ANO-005).
 
 ### Usabilité : essai avec des joueurs
 
@@ -362,7 +352,7 @@ Références : [JLS, identifiants](https://docs.oracle.com/javase/specs/jls/se21
 | Classe, interface, record, fichier | PascalCase | `JoueurGlouton` |
 | Méthode, variable, paramètre | camelCase | `coupsLegaux` |
 | Constante (`static final` immuable) | UPPER_SNAKE_CASE | `TOTAL_CASES` |
-| Paquetage | minuscules | `songo.regles` |
+| Paquetage | minuscules | `com.songo.ga.regles` |
 
 Le compilateur accepte un programme qui ne suit pas ces recommandations. Différences à connaître :
 
@@ -433,8 +423,7 @@ Liens non vérifiés :
 | `SongoConfiguration` | Fournit à Spring la vue console et le lecteur du clavier. |
 | `Options` | Valeurs immuables de la ligne de commande : lit, contrôle les bornes et refuse toute option inconnue. Les joueurs sont numérotés 0 et 1 en interne. |
 | `Tests` | Autotest de l’option --test : captures, 7e case, solidarité, fin de partie et conservation des 70 graines sur 5000 parties aléatoires. |
-| `Journal` | Nom des journaux d'exécution (`logs/<module>-YYYY-MM-DD-HH-MI-SS.log`) et recherche de la racine du projet. |
-| `JournalMaven` | Extension Maven : un journal de build par module. |
+| `Journal` | Nom des journaux d'exécution (`logs/<module>_YYYY-MM-DD_HH-MI-SS.log`) et recherche de la racine du projet. |
 | `Partie` | Boucle de jeu : affiche la position, demande un coup au joueur, applique les règles, annonce le résultat ou l’abandon. |
 | `Joueur` | Contrat d’un joueur : choisir une case légale, ou ABANDON. |
 | `JoueurHumain` | Joueur au clavier : propose les cases permises, redemande après une saisie invalide, q pour quitter. |
@@ -471,3 +460,17 @@ Liens non vérifiés :
 | `ServiceParties` | Parties web en mémoire (500 au plus) : créer, jouer un coup humain, faire jouer l’ordinateur. Lève une erreur pour un coup refusé ou une partie inconnue. |
 | `SongoWeb` | Serveur web : sert /angular/ et /react/ et expose l’API POST /api/parties, /api/parties/{id}/coups/{case} (case 0 à 13) et /api/parties/{id}/ordinateur. |
 | `ServicePartiesTests` | Alternance humain et ordinateur, refus des coups invalides. |
+
+## Journaux
+
+Tous les journaux sont dans `logs/`, à la racine, nommés `<module>_AAAA-MM-JJ_HH-MM-SS.log`.
+
+| Module | Contenu du journal |
+| --- | --- |
+| songo-parent | phases du build Maven |
+| songo-jeu | phases du build, tests, actions de la console et de l’interface Swing |
+| songo-web | phases du build, tests, requêtes et parties (avec le moteur utilisé par le serveur) |
+| songo-angular, songo-react | phases du build ; actions du navigateur, reçues par songo-web (`POST /api/journal/{module}`) |
+| songo-social | phases du build et sortie de `construire.sh` |
+
+Sur Facebook, YouTube et TikTok, le jeu ne peut pas écrire sur votre disque : ses actions vont dans la console de l’appareil. Le calcul des règles est au niveau `trace`, désactivé par défaut (`LOGGING_LEVEL_SONGO=trace`). Les messages détaillés de Maven, npm et Angular restent dans la console.

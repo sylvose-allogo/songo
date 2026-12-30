@@ -114,7 +114,9 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | ServicePartiesTests | 2 | 0 | 0 | 0 | 0.157 |
 
 
-Jeu songo-social (2026-12-29) : 2000 parties sans perte de graines ; 8000 parties identiques aux règles Java (JDK 21) ; essai Chromium réussi (7e case stricte, reprise). Sons, publicités et plateformes non testés.
+Jeu songo-social (2026-12-29) : 2000 parties sans perte de graines ; 8000 parties identiques aux règles Java (JDK 21) ; essai Chromium réussi (7e case stricte, reprise). Mini jeu TikTok : essais tiktokTest.mjs réussis avec Cocos et SDK simulés (200 parties). Sons, publicités et plateformes non testés.
+
+Construction de songo-social (2026-12-29) : les quatre archives sont créées et vérifiées ; une panne provoquée sur TikTok fait échouer le script après la construction des trois autres. Bilan Maven SUCCESS et FAILURE vérifié sur une maquette sans Spring Boot (exec-maven-plugin 3.1.0). Le build complet « mvn clean install » n’a pas été relancé.
 
 # 8. Anomalies
 

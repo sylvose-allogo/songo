@@ -10,6 +10,14 @@
  *
  * @author Sylvose Allogo
  * @version 1.0.0
+ *
+ * Interface Angular.
+ * Fonctionnalités détaillées :
+ * - Plateau de 14 cases et scores
+ * - Options : contre l'ordinateur, variante simple, glouton, 7e case stricte
+ * - Nouvelle partie, coups du joueur et réponse différée de l'ordinateur
+ * - Message si le serveur ne répond pas
+ * - Envoie ses actions au journal songo-angular
  */
 import { Component, OnInit, provideZonelessChangeDetection, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
@@ -25,6 +33,17 @@ interface Etat {
     vainqueur: number;
 }
 
+// Journal : envoyé à songo-web, qui écrit logs/songo-angular_DATE.log.
+const journal = (message: string) => {
+    const texte = 'main.ts : ' + message;
+    console.info(texte);
+    fetch('/api/journal/angular', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: texte }),
+    }).catch(() => console.warn('Journal non transmis'));
+};
+
 type Cle = 'contreOrdinateur' | 'simple' | 'glouton' | 'septiemeStricte';
 
 @Component({
@@ -38,7 +57,7 @@ type Cle = 'contreOrdinateur' | 'simple' | 'glouton' | 'septiemeStricte';
                         type="checkbox"
                         #coche
                         [checked]="options[option[0]]"
-                        (change)="options[option[0]] = coche.checked"
+                        (change)="cocher(option[0], coche.checked)"
                     />
                     {{ option[1] }}</label
                 >
@@ -90,15 +109,23 @@ class SongoComponent implements OnInit {
     readonly erreur = signal('');
     readonly attente = signal(false);
 
+    cocher(cle: Cle, valeur: boolean) {
+        this.options[cle] = valeur;
+        journal(`Option ${cle} : ${valeur}`);
+    }
+
     ngOnInit() {
+        journal('Interface ouverte');
         this.nouvelle();
     }
 
     nouvelle() {
+        journal('Nouvelle partie demandée');
         this.demander('', this.options);
     }
 
     jouer(numeroCase: number) {
+        journal(`Case choisie : ${numeroCase}`);
         this.demander(`/${this.etat()!.id}/coups/${numeroCase}`);
     }
 
@@ -122,12 +149,15 @@ class SongoComponent implements OnInit {
             if (!reponse.ok) throw new Error();
             const etat: Etat = await reponse.json();
             this.etat.set(etat);
+            journal(`Réponse reçue : scores ${etat.scores.join('-')}, finie ${etat.finie}`);
             if (etat.tourOrdinateur) setTimeout(() => this.demander(`/${etat.id}/ordinateur`), 700);
         } catch {
+            journal(`Échec de la demande ${chemin || '(nouvelle partie)'}`);
             this.erreur.set('Le serveur n’a pas répondu. Lancez une nouvelle partie.');
         }
         this.attente.set(false);
     }
 }
 
+journal('Démarrage de l’application');
 bootstrapApplication(SongoComponent, { providers: [provideZonelessChangeDetection()] });

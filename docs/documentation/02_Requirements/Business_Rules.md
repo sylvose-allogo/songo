@@ -128,6 +128,11 @@ Le joueur humain choisit une case de son camp ; le joueur informatique choisit s
 Scénario alternatif : le service web refuse un coup non autorisé ; le joueur choisit un coup permis ou lance une nouvelle partie. La variante simple modifie le semis et retire l’interdit standard de la 7e case.
 
 
+## Règles du mini jeu TikTok
+
+La 7e case stricte est toujours active et la variante d’initiation n’est pas proposée. Objectif de 40 graines et limite de 200 coups. Le bouton « Conseil » ne montre un coup qu’après une publicité regardée en entier. La publicité interstitielle est limitée à une par minute.
+
+
 # 12. Contraintes et hypothèses
 
 

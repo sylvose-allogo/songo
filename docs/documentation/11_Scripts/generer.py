@@ -18,6 +18,12 @@
 #
 # Prérequis : Python 3, python-docx, pypdf, pandoc, LibreOffice (avec Python UNO).
 # ==============================================================================
+#
+# Génération de la documentation.
+# Fonctionnalités détaillées :
+# - Produit DOCX, HTML et PDF à partir du Markdown
+# - Contrôle les liens
+# - Écrit le rapport de validation et le manifeste ; option --controle-seul
 import argparse
 import hashlib
 import re
@@ -74,8 +80,10 @@ def habillerTableaux(chemin):
     for tableau in document.tables:
         for rang, ligne in enumerate(tableau.rows):
             for cellule in ligne.cells:
-                bords = "".join(f'<w:{cote} w:val="single" w:sz="4" w:color="888888"/>'
-                                for cote in ("top", "left", "bottom", "right"))
+                bords = "".join(
+                    f'<w:{cote} w:val="single" w:sz="4" w:color="888888"/>'
+                    for cote in ("top", "left", "bottom", "right")
+                )
                 proprietes = cellule._tc.get_or_add_tcPr()
                 proprietes.append(parse_xml(f'<w:tcBorders {nsdecls("w")}>{bords}</w:tcBorders>'))
                 if rang == 0:
@@ -86,8 +94,15 @@ def habillerTableaux(chemin):
     for alignement in corps.xpath(".//w:tblPr/w:jc"):
         alignement.getparent().remove(alignement)
     reglages = document.settings.element
-    ordre = ("zoom", "proofState", "stylePaneFormatFilter", "defaultTabStop",
-             "autoHyphenation", "characterSpacingControl", "compat")
+    ordre = (
+        "zoom",
+        "proofState",
+        "stylePaneFormatFilter",
+        "defaultTabStop",
+        "autoHyphenation",
+        "characterSpacingControl",
+        "compat",
+    )
     conserves = {element.tag: element for element in reglages}
     for element in list(reglages):
         reglages.remove(element)
@@ -102,13 +117,22 @@ def genererFormats(documents):
     for dossier in (dossierDocx, dossierHtml, dossierPdf):
         dossier.mkdir(parents=True, exist_ok=True)
     for source in documents:
-        commun = ["pandoc", str(source), "-f", "markdown-smart", "--toc", "--toc-depth=1",
-                  f"--resource-path={source.parent}"]
+        commun = [
+            "pandoc",
+            str(source),
+            "-f",
+            "markdown-smart",
+            "--toc",
+            "--toc-depth=1",
+            f"--resource-path={source.parent}",
+        ]
         cibleDocx = dossierDocx / f"{source.stem}.docx"
         subprocess.run(commun + [f"--reference-doc={MODELE_DOCX}", "-o", str(cibleDocx)], check=True)
         habillerTableaux(cibleDocx)
-        subprocess.run(commun + ["--standalone", "--embed-resources", "-o",
-                                 str(dossierHtml / f"{source.stem}.html")], check=True)
+        subprocess.run(
+            commun + ["--standalone", "--embed-resources", "-o", str(dossierHtml / f"{source.stem}.html")],
+            check=True,
+        )
     subprocess.run(["/usr/bin/python3", "-c", MACRO_PDF, str(dossierDocx), str(dossierPdf)], check=True)
 
 
@@ -169,13 +193,18 @@ def ecrireRapports(documents, nombre, erreurs):
         f"Contrôles : {nombre} liens, présence des formats ({len(documents)} documents), {len(erreurs)} erreur(s).\n\n"
         + "".join(f"- {erreur}\n" for erreur in erreurs)
         + "\nRéserves : approbateurs à désigner, révision Git UNKNOWN, build et tests non relancés.\n",
-        encoding="utf-8")
+        encoding="utf-8",
+    )
     empreintes = "".join(
         f"  - path: {f.relative_to(RACINE).as_posix()}\n    sha256: {hashlib.sha256(f.read_bytes()).hexdigest()}\n"
-        for f in sorted(RACINE.rglob("*")) if f.is_file() and f.name != "manifest.yaml")
+        for f in sorted(RACINE.rglob("*"))
+        if f.is_file() and f.name != "manifest.yaml"
+    )
     (dossier / "manifest.yaml").write_text(
         f"project: Songo\nproject_version: 1.0.0\ndocumentation_version: {VERSION}\n"
-        f"status: DRAFT\nerrors: {len(erreurs)}\noutputs:\n{empreintes}", encoding="utf-8")
+        f"status: DRAFT\nerrors: {len(erreurs)}\noutputs:\n{empreintes}",
+        encoding="utf-8",
+    )
     return statut
 
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Configuration Maven.
+Fichier : songo-social/pom.xml
+Organisation : Servicegiciel Inc
+Projet : Songo
+Chemin : D:\Data\workspace\Songo
+E-mail : sylvose.allogo@yahoo.com
+Date : 2026-12-29
+Auteur : Sylvose Allogo
+Version : 1.0.0
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- Parent -->
+    <parent>
+        <groupId>com.songo.ga</groupId>
+        <artifactId>songo-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <!-- Module -->
+    <artifactId>songo-social</artifactId>
+    <packaging>pom</packaging>
+    <name>Songo Social</name>
+    <description>Distributions du jeu Songo pour le web, Facebook Instant Games, YouTube Playables et TikTok (Cocos Creator) : exécute construire.sh pour assembler, compresser et vérifier les archives.</description>
+
+    <properties>
+        <!-- Sous Windows, si « sh » n'est pas dans le PATH : -Dsh.executable=C:/chemin/sh.exe -->
+        <sh.executable>sh</sh.executable>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- « mvn install » lance : sh construire.sh -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <id>construire</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${sh.executable}</executable>
+                            <arguments>
+                                <argument>construire.sh</argument>
+                            </arguments>
+                            <environmentVariables>
+                                <SONGO_HORODATAGE>${songo.horodatage.timestamp}</SONGO_HORODATAGE>
+                                <SONGO_JOURNAUX>${songo.logs.directory}</SONGO_JOURNAUX>
+                            </environmentVariables>
+                            <workingDirectory>${project.basedir}</workingDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -335,8 +335,20 @@ Prise : graines capturées. Grenier : case de 14 graines ou plus.</p>
 console, Swing, serveur REST, interfaces Angular et React, journaux
 Maven et d’exécution.</p>
 <p><strong>Réseaux sociaux</strong> : jeu JavaScript (songo-social) avec
-son, sauvegarde, publicité et 7e case stricte ; paquets Facebook et
-YouTube.</p>
+son, sauvegarde, publicité et 7e case stricte ; paquets web, Facebook,
+YouTube et TikTok (projet Cocos).</p>
+<p><strong>TikTok</strong> : projet Cocos Creator natif (son,
+sauvegarde, publicité, 7e case stricte), non encore construit ni essayé
+sur TikTok.</p>
+<p><strong>Construction</strong> : <code>songo-social</code> est un
+module Maven ; <code>mvn install</code> lance
+<code>sh construire.sh</code> et le build échoue si l’une des quatre
+distributions n’est pas créée. <code>mvn clean</code> supprime aussi
+<code>.angular</code>, <code>node</code>, <code>node_modules</code> et
+<code>dist</code>, sauf <code>songo-social/dist/cocos</code>.</p>
+<p><strong>Paquets Java</strong> : <code>com.songo.ga</code> et
+<code>com.songo.ga.web</code>, conformes au <code>groupId</code>
+Maven.</p>
 <p><strong>Documentation</strong> : première génération (statut
 DRAFT).</p>
 <h1 id="contraintes-et-hypothèses">7. Contraintes et hypothèses</h1>

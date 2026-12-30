@@ -83,7 +83,7 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 # 6. Prérequis
 
 
-JDK 25 ou plus (version finale), Maven 3.9, accès Internet au premier build.
+JDK 25 ou plus (version finale), Maven 3.9, accès Internet au premier build. Pour songo-social : sh dans le PATH et zip ou 7z.
 
 # 7. Installation
 
@@ -115,7 +115,11 @@ Web, puis ouvrir http://127.0.0.1:8080/ :
 java -jar songo-web/target/songo-web.jar
 ```
 
-Jeu pour les réseaux sociaux : lancer `sh songo-social/construire.sh`, puis ouvrir `songo-social/dist/web/index.html`.
+Jeu pour les réseaux sociaux : `mvn install` construit les distributions (ou lancer `sh songo-social/construire.sh`) ; ouvrir ensuite `songo-social/dist/web/index.html`.
+
+Mini jeu TikTok : la construction assemble le projet dans `songo-social/dist/cocos` ; suivre ensuite suivre la section « Mini jeu TikTok » de `songo-social/ReadMe.md` (Cocos Creator 3.8).
+
+`mvn clean` supprime aussi `.angular`, `node`, `node_modules` et `dist` (sauf `songo-social/dist/cocos`) ; le build suivant les retélécharge ou les reconstruit.
 
 # 9. Dépannage
 
@@ -126,7 +130,7 @@ Jeu pour les réseaux sociaux : lancer `sh songo-social/construire.sh`, puis ouv
 |-----------------------------------|---------------------------------------------|
 | Accents mal affichés (Windows) | CHCP 65001 puis java -Dstdout.encoding=UTF-8 -jar … |
 | MessageSourceProperties introuvable | Utiliser un JDK final |
-| Aucun journal de build | Lancer Maven depuis la racine (dossier .mvn) |
+| Sortie du build à conserver | mvn clean install -l construction.log |
 | Port 8080 occupé | Libérer le port avant de lancer songo-web |
 
 

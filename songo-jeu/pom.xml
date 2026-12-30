@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
 Configuration Maven.
 Fichier : songo-jeu/pom.xml
@@ -10,21 +10,20 @@ Date : 2026-12-29
 Auteur : Sylvose Allogo
 Version : 1.0.0
 -->
-<project
-    xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
+    <!-- Parent -->
     <parent>
-        <groupId>songo</groupId>
+        <groupId>com.songo.ga</groupId>
         <artifactId>songo-parent</artifactId>
         <version>1.0.0</version>
     </parent>
 
+    <!-- Module -->
     <artifactId>songo-jeu</artifactId>
-    <description>Jeu de Songo (14 cases, 70 graines)</description>
+    <packaging>jar</packaging>
+    <name>Songo Jeu</name>
+    <description>Moteur du jeu Songo (paquet com.songo.ga) : modèle, règles (songo, initiation, 7e case stricte), joueurs humain, graphique, glouton et alpha-bêta, console et interface Swing. Produit songo.jar (bibliothèque) et songo-exec.jar (exécutable) ; tests unitaires, d'intégration, système et de mutation (profil mutation).</description>
 
     <dependencies>
         <dependency>
@@ -53,6 +52,8 @@ Version : 1.0.0
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <configuration>
+                    <useFile>false</useFile>
+                    <reportFormat>plain</reportFormat>
                     <systemPropertyVariables>
                         <songo.jar>target/songo-exec.jar</songo.jar>
                     </systemPropertyVariables>
@@ -68,7 +69,6 @@ Version : 1.0.0
             </plugin>
         </plugins>
     </build>
-
     <profiles>
         <profile>
             <id>mutation</id>
@@ -87,17 +87,17 @@ Version : 1.0.0
                         </dependencies>
                         <configuration>
                             <targetClasses>
-                                <param>songo.modele.*</param>
-                                <param>songo.regles.*</param>
-                                <param>songo.joueur.*</param>
-                                <param>songo.jeu.*</param>
+                                <param>com.songo.ga.modele.*</param>
+                                <param>com.songo.ga.regles.*</param>
+                                <param>com.songo.ga.joueur.*</param>
+                                <param>com.songo.ga.jeu.*</param>
                             </targetClasses>
                             <targetTests>
-                                <param>songo.modele.*Tests</param>
-                                <param>songo.regles.*Tests</param>
-                                <param>songo.tests.*Tests</param>
-                                <param>songo.OptionsTests</param>
-                                <param>songo.vue.*Tests</param>
+                                <param>com.songo.ga.modele.*Tests</param>
+                                <param>com.songo.ga.regles.*Tests</param>
+                                <param>com.songo.ga.tests.*Tests</param>
+                                <param>com.songo.ga.OptionsTests</param>
+                                <param>com.songo.ga.vue.*Tests</param>
                             </targetTests>
                             <mutationThreshold>80</mutationThreshold>
                         </configuration>

@@ -97,6 +97,10 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | ADR-008 | Deux clients web (Angular et React) | Clients alternatifs de la même API | Évaluer les corrections sur les deux clients |
 
 
+## Mini jeu TikTok en Cocos Creator
+
+Contexte : TikTok n’accepte plus les mini jeux HTML. Décision : sources dans songo-social/src, projet Cocos Creator assemblé par src/preparer.js. Alternatives : Unity (réécriture des règles en C#), LayaAir. Conséquence : une construction et un essai propres à TikTok.
+
 # 7. Contraintes et hypothèses
 
 

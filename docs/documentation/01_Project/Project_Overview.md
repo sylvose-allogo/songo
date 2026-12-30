@@ -70,7 +70,7 @@ Présenter le projet Songo.
 # 3. Périmètre
 
 
-Les quatre modules Maven et l’outil de journalisation.
+Les cinq modules Maven et la journalisation.
 
 # 4. Références
 
@@ -119,9 +119,10 @@ La figure FIG-0001 illustre ce point.
 | songo-web | Serveur et API REST |
 | songo-angular | Interface Angular 22.3 |
 | songo-react | Interface React 19.3 (Vite 8.4) |
+| songo-social | Jeu pour les réseaux sociaux |
 
 
-Hors Maven, `songo-social` fournit le jeu pour les réseaux sociaux (JavaScript).
+`songo-social` fournit le jeu pour les réseaux sociaux (JavaScript) et le mini jeu TikTok (Cocos Creator), dont les sources sont dans `songo-social/src`.
 
 # 9. Acteurs et cas d’utilisation
 

@@ -85,7 +85,13 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 
 **Logiciel** : moteur Songo (variantes songo et simple), console, Swing, serveur REST, interfaces Angular et React, journaux Maven et d’exécution.
 
-**Réseaux sociaux** : jeu JavaScript (songo-social) avec son, sauvegarde, publicité et 7e case stricte ; paquets Facebook et YouTube.
+**Réseaux sociaux** : jeu JavaScript (songo-social) avec son, sauvegarde, publicité et 7e case stricte ; paquets web, Facebook, YouTube et TikTok (projet Cocos).
+
+**TikTok** : projet Cocos Creator natif (son, sauvegarde, publicité, 7e case stricte), non encore construit ni essayé sur TikTok.
+
+**Construction** : `songo-social` est un module Maven ; `mvn install` lance `sh construire.sh` et le build échoue si l’une des quatre distributions n’est pas créée. `mvn clean` supprime aussi `.angular`, `node`, `node_modules` et `dist`, sauf `songo-social/dist/cocos`.
+
+**Paquets Java** : `com.songo.ga` et `com.songo.ga.web`, conformes au `groupId` Maven.
 
 **Documentation** : première génération (statut DRAFT).
 

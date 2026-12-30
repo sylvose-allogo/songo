@@ -49,7 +49,7 @@ TEST-AUTO-01 : les 13 contrôles ont réussi lors de la rédaction, sur les sour
 
 ## Critères
 
-- **Entrée** : JDK 25 final, Maven 3.9, dépôt complet avec `.mvn`.
+- **Entrée** : JDK 25 final, Maven 3.9, dépôt complet.
 - **Sortie** : aucun échec ; empreintes de régression inchangées, sauf changement de règle voulu ; anomalies bloquantes corrigées.
 
 ## Lacunes et tests à ajouter
@@ -60,7 +60,7 @@ TEST-AUTO-01 : les 13 contrôles ont réussi lors de la rédaction, sur les sour
 | Haute | Cas ANO-01 (7e case et solidarité) | REQ-FUNC-0006, 0007 |
 | Moyenne | Éviction à la 501e partie, coups concurrents | REQ-FUNC-0025, REQ-NFUNC-0006 |
 | Moyenne | Parcours navigateur Angular et React | REQ-FUNC-0026, REQ-NFUNC-0008 |
-| Basse | Fenêtre Swing complète, journal de build, mesure de mutation | REQ-FUNC-0015, 0028, REQ-NFUNC-0007 |
+| Basse | Fenêtre Swing complète, journaux des tests, mesure de mutation | REQ-FUNC-0015, 0028, REQ-NFUNC-0007 |
 
 Usabilité avec des joueurs (3 à 5 personnes) : non réalisée.
 
@@ -69,11 +69,13 @@ Usabilité avec des joueurs (3 à 5 personnes) : non réalisée.
 | ID | Constat | Preuve | Gravité proposée |
 |---|---|---|---|
 | ANO-01 | Camp adverse vide, cases 6 et 7 à 2 graines : seule la 7e case est permise, mais ses graines vont au score adverse ; l'adversaire ne reçoit rien sur le plateau, alors que la case 6 lui donnerait 1 graine. `FiltreSolidarite` compte des graines qui ne sont pas semées. | Reproduit (songo) : index 5 = 2, index 6 = 2 ; coups permis [6] ; scores [0, 2] | Moyenne, interprétation de la règle à confirmer |
-| ANO-02 | L'aide cite `target/songo.jar`, bibliothèque non exécutable ; le jar à lancer est `songo-exec.jar`. | `SongoRunner`, `songo-jeu/pom.xml` | Faible |
+| ANO-02 | Corrigée : l'aide citait `target/songo.jar`, bibliothèque non exécutable ; le jar à lancer est `songo-exec.jar`. | `SongoRunner`, `songo-jeu/pom.xml` | Faible |
 | ANO-03 | `--aide`, `--test` et `--septieme-stricte` acceptent une valeur ignorée (`--test=abc`). | `Options.lire` | Faible |
-| ANO-04 | `ReadMe.md` annonce 45 tests unitaires et 72 au total ; les journaux donnent 46 et 73. | Journaux de 07:33 | Faible |
-| ANO-05 | Les ReadMe des modules pointent vers `../readMe.md` au lieu de `ReadMe.md` (lien rompu si la casse compte). | `songo-jeu` et `songo-web/ReadMe.md` | Faible |
+| ANO-04 | Corrigée : `ReadMe.md` annonçait 45 tests unitaires et 72 au total au lieu de 46 et 73. | Journaux de 07:33, recompte du 2026-12-30 | Faible |
+| ANO-05 | Corrigée : les ReadMe des modules pointaient vers `../readMe.md` au lieu de `ReadMe.md`. | ReadMe des modules | Faible |
 
 ## Jeu pour les réseaux sociaux
+
+`node songo-social/tests/tiktokTest.mjs` : publicités, sauvegarde, pause et 200 parties strictes avec Cocos et SDK simulés.
 
 `node songo-social/tests/moteurTest.js` : conservation des 70 graines. Parité avec Java (`Parite.java`) : 8000 parties, aucun écart. Essai Chromium : 7e case stricte et reprise réussies. Non testés : sons, publicités, plateformes.

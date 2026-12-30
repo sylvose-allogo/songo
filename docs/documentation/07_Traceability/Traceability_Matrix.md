@@ -145,6 +145,8 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | ServiceParties | REQ-FUNC-019 |
 | main.ts / main.jsx | REQ-FUNC-020 |
 | Partie | REQ-FUNC-021 |
+| SongoJeu / Plateforme | REQ-FUNC-024 |
+| tiktokTest.mjs (TEST-TIKTOK-001) | REQ-FUNC-024 |
 
 
 # 8. Contraintes et hypothèses
@@ -155,7 +157,7 @@ Analyse statique de l’archive Songo-v1.zip. Ce qui n’a pas pu être vérifi�
 # 9. Conclusions
 
 
-Exigences sans test automatisé : REQ-FUNC-020 et REQ-NFUNC-006.
+Exigences sans test automatisé : REQ-FUNC-020, REQ-NFUNC-006 et REQ-NFUNC-010.
 
 # Annexes
 

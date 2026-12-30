@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
 Configuration Maven.
 Fichier : pom.xml
@@ -10,32 +10,298 @@ Date : 2026-12-29
 Auteur : Sylvose Allogo
 Version : 1.0.0
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
+    <!-- Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.2.1</version>
-        <relativePath />
+        <relativePath/>
     </parent>
 
+    <!-- ===================================================== -->
+    <!-- 1. IDENTIFICATION DU PROJET PARENT                    -->
+    <!-- ===================================================== -->
     <artifactId>songo-parent</artifactId>
-
-    <groupId>songo</groupId>
+    <groupId>com.songo.ga</groupId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
+    <name>Songo Parent</name>
+    <description>Projet Maven parent de Songo (jeu de semailles africain, 14 cases et 70 graines) : versions Java et Spring Boot communes, cinq modules (moteur, interfaces Angular et React, serveur web, distributions pour les réseaux sociaux), nettoyage, horodatage du build et un journal par module.</description>
 
-    <properties>
-        <java.version>25</java.version>
-        <maven.compiler.release>25</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
+    <!-- ===================================================== -->
+    <!-- 2. DECLARATION DES CINQ MODULES                       -->
+    <!-- ===================================================== -->
     <modules>
         <module>songo-jeu</module>
         <module>songo-angular</module>
         <module>songo-react</module>
         <module>songo-web</module>
+        <module>songo-social</module>
     </modules>
+
+    <!-- ================================================================== -->
+    <!-- 3. PROPRIETES GENERALES : Propriétés héritées par tous les modules -->
+    <!-- ================================================================== -->
+    <properties>
+        <!-- Encodage -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Version Java -->
+        <java.version>25</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+
+        <!-- Horodatage dynamique commun au format YYYY-MM-DD_HH-mm-ss -->
+        <songo.timestamp.format>yyyy-MM-dd_HH-mm-ss</songo.timestamp.format>
+        <songo.fuseau.timeZone>America/Toronto</songo.fuseau.timeZone>
+
+        <!-- Dossier centralisé des logs à la racine du projet -->
+        <songo.logs.directory>${maven.multiModuleProjectDirectory}/logs</songo.logs.directory>
+        <songo.run.directory>${songo.logs.directory}/surefire-report_${songo.horodatage.timestamp}</songo.run.directory>
+
+        <!-- Fichier log propre à chaque module (hérité et évalué dynamiquement) -->
+        <songo.log.filename>${songo.logs.directory}/${project.artifactId}_${songo.horodatage.timestamp}.log</songo.log.filename>
+
+        <!-- Rapports Surefire et HTML regroupés dans le même dossier de session -->
+        <songo.surefire.reportsDirectory>${songo.run.directory}/surefire/${project.artifactId}</songo.surefire.reportsDirectory>
+        <songo.surefire.outputDirectory>${songo.run.directory}/surefire-report/${project.artifactId}</songo.surefire.outputDirectory>
+
+        <!-- Versions de plugins -->
+        <maven-build-helper-maven-plugin.version>3.6.1</maven-build-helper-maven-plugin.version>
+        <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+        <maven-surefire-report-plugin.version>3.7.0</maven-surefire-report-plugin.version>
+        <maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- « mvn clean » supprime aussi les dossiers des outils web, dans chaque module. -->
+            <plugin>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>${maven-clean-plugin.version}</version>
+                <configuration>
+                    <filesets>
+                        <fileset>
+                            <directory>${project.basedir}/.angular</directory>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/node</directory>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/node_modules</directory>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/dist</directory>
+                        </fileset>
+                        <fileset>
+                            <directory>${project.basedir}/logs</directory>
+                        </fileset>
+                    </filesets>
+                </configuration>
+            </plugin>
+            <!-- Date du build, identique pour tous les modules : songo.horodatage.timestamp. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>${maven-build-helper-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>horodatage</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>timestamp-property</goal>
+                        </goals>
+                        <configuration>
+                            <name>songo.horodatage.timestamp</name>
+                            <pattern>${songo.timestamp.format}</pattern>
+                            <timeSource>build</timeSource>
+                            <timeZone>${songo.fuseau.timeZone}</timeZone>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Exécution héritée par songo-parent ET les 5 sous-modules -->
+            <!-- Les tests écrivent dans le journal de leur module. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven-surefire-plugin.version}</version>
+                <configuration>
+                    <!-- Les XML lus par le rapport HTML sont écrits ici. -->
+                    <reportsDirectory>${songo.surefire.reportsDirectory}</reportsDirectory>
+                    <useFile>false</useFile>
+                    <reportFormat>plain</reportFormat>
+                    <systemPropertyVariables>
+                        <logging.file.name>${songo.log.filename}</logging.file.name>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>${maven-antrun-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>log-phase-validate</id>
+                        <!-- Phase 1. Vérifie que le projet est correctement défini et que les informations nécessaires sont disponibles. -->
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <mkdir dir="${songo.logs.directory}"/>
+                                <delete quiet="true">
+                                    <fileset dir="${songo.logs.directory}" includes="${project.artifactId}_*.log" excludes="${project.artifactId}_${songo.horodatage.timestamp}.log"/>
+                                </delete>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [VALIDATE] ${project.artifactId} : phase validate${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-initialize</id>
+                        <!-- Phase 2. Initialise l'environnement de construction et les propriétés nécessaires aux traitements suivants. -->
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [INITIALIZE] ${project.artifactId} : phase initialize${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-generate-resources</id>
+                        <!-- Phase 5. Génère les ressources supplémentaires nécessaires au projet. -->
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [GENERATE-RESOURCES] ${project.artifactId} : phase generate-resources${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-compile</id>
+                        <!-- Phase 7. Compile les sources principales du projet. -->
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [COMPILE] ${project.artifactId} : phase compile${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-test</id>
+                        <!-- Phase 15. Exécute les tests unitaires. -->
+                        <phase>test</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [TEST] ${project.artifactId} : phase test${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-package</id>
+                        <!-- Phase 17. Produit l'artefact distribuable, par exemple un fichier JAR ou WAR. -->
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [PACKAGE] ${project.artifactId} : phase package${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-verify</id>
+                        <!-- Phase 21. Vérifie les résultats de la construction et des tests. -->
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [VERIFY] ${project.artifactId} : phase verify${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>log-phase-install</id>
+                        <!-- Phase 22. Installe l'artefact dans le dépôt Maven local. -->
+                        <phase>install</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <tstamp>
+                                    <format property="heure" pattern="yyyy-MM-dd_HH-mm-ss"/>
+                                </tstamp>
+                                <echo file="${songo.log.filename}" append="true" encoding="UTF-8">${heure}   [INSTALL] ${project.artifactId} : phase install${line.separator}</echo>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Rapport HTML des tests, produit à la phase verify (sans « mvn site »). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>${maven-surefire-report-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>rapport-tests</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report-only</goal>
+                        </goals>
+                        <configuration>
+                            <aggregate>false</aggregate>
+                            <outputDirectory>${songo.surefire.outputDirectory}</outputDirectory>
+                            <outputName>surefire-report-${project.artifactId}</outputName>
+                            <reportsDirectories>
+                                <reportsDirectory>${songo.surefire.reportsDirectory}</reportsDirectory>
+                            </reportsDirectories>
+                            <showSuccess>true</showSuccess>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

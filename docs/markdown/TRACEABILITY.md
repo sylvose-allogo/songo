@@ -46,7 +46,7 @@ Source des exigences : [REQUIREMENTS.md](REQUIREMENTS.md). Preuves : journaux du
 | REQ-FUNC-0025 | ARCHITECTURE | `ServiceParties.parties` | Aucun | Non testé |
 | REQ-FUNC-0026 | ARCHITECTURE | `songo-angular, songo-react, SongoWeb.addViewControllers` | Aucun | Non testé |
 | REQ-FUNC-0027 | ARCHITECTURE | `Journal` | TEST-UNIT-06 | Partiel |
-| REQ-FUNC-0028 | ARCHITECTURE | `outils/journal-maven/JournalMaven` | Aucun | Non testé |
+| REQ-FUNC-0028 | ARCHITECTURE | `pom.xml` | Aucun | Non testé |
 | REQ-NFUNC-0001 | ARCHITECTURE | `pom.xml` | Build (journaux) | Vérifié |
 | REQ-NFUNC-0002 | ARCHITECTURE | `songo-jeu` | Inspection des imports, compilation sans Spring | Vérifié |
 | REQ-NFUNC-0003 | ARCHITECTURE | `application.properties (songo-web)` | Aucun | Non testé |
@@ -57,6 +57,7 @@ Source des exigences : [REQUIREMENTS.md](REQUIREMENTS.md). Preuves : journaux du
 | REQ-NFUNC-0008 | ARCHITECTURE | `main.ts, main.jsx` | Aucun | Non testé |
 
 | REQ-FUNC-0029 | DESIGN | `songo-social/src` | `moteurTest.js` (graines seulement) | Partiel |
+| REQ-FUNC-0035 | DESIGN | `songo-social/src` (`SongoJeu.ts`, `Plateforme.ts`) | `tiktokTest.mjs` (simulé) | Partiel |
 | REQ-FUNC-0030 | DESIGN | `songo-social/construire.sh` | Aucun | Non testé |
 | REQ-FUNC-0031 | DESIGN | `jeu.js : jouerSon` | Aucun | Non testé |
 | REQ-FUNC-0032 | DESIGN | `jeu.js : charger, sauver` | Essai Chromium | Partiel |

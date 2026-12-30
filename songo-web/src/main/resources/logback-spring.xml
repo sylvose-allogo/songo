@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Journaux du serveur : le code de songo-jeu (paquet com.songo.ga) écrit dans le journal songo-jeu,
+tout le reste dans le journal songo-web.
+Fichier : songo-web/src/main/resources/logback-spring.xml
+Organisation : Servicegiciel Inc
+Projet : Songo
+Date : 2026-12-30
+Auteur : Sylvose Allogo
+-->
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml" />
+
+    <springProperty name="FICHIER_WEB" source="logging.file.name" defaultValue="logs/songo-web.log" />
+    <springProperty name="FICHIER_JEU" source="songo.journal.jeu" defaultValue="logs/songo-jeu.log" />
+
+    <appender name="WEB" class="ch.qos.logback.core.FileAppender">
+        <file>${FICHIER_WEB}</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd_HH-mm-ss}   %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+    <appender name="JEU" class="ch.qos.logback.core.FileAppender">
+        <file>${FICHIER_JEU}</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd_HH-mm-ss}   %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- « com.songo.ga.web » est un sous-paquet de « com.songo.ga » : le logger le plus précis
+         l'emporte, ce qui garde les messages du serveur web dans le journal songo-web. -->
+    <logger name="com.songo.ga.web" level="DEBUG" additivity="false">
+        <appender-ref ref="WEB" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+    <logger name="com.songo.ga" additivity="false">
+        <appender-ref ref="JEU" />
+        <appender-ref ref="CONSOLE" />
+    </logger>
+
+    <root level="WARN">
+        <appender-ref ref="WEB" />
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>

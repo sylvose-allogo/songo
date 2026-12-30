@@ -90,12 +90,13 @@ Case : un des 14 trous du plateau. Semis : distribution des graines. Prise : gra
 | REQ-NFUNC-001 | Portabilité | JDK 25 ou plus ; exécution console, Swing et navigateur. | Build avec release 25. | Journal songo-parent : BUILD SUCCESS |
 | REQ-NFUNC-002 | Maintenabilité | Le domaine (modele, regles, joueur, jeu, vue) ne dépend pas de Spring. | Aucun import Spring dans ces paquets. | Contrôle statique à la génération |
 | REQ-NFUNC-003 | Immuabilité | La position n’est jamais modifiée en place. | Les tableaux sont copiés. | TEST-UNIT-002 |
-| REQ-NFUNC-004 | Traçabilité d’exécution | Un journal horodaté par lancement et par module construit. | Fichiers logs/<module>-date.log. | TEST-UNIT-029, TEST-UNIT-030 |
+| REQ-NFUNC-004 | Traçabilité d’exécution | Un journal horodaté par lancement et par module testé. | Fichiers logs/<module>-date.log. | TEST-UNIT-029, TEST-UNIT-030 |
 | REQ-NFUNC-005 | Sécurité | Le serveur web n’écoute que sur 127.0.0.1. | server.address=127.0.0.1. | Inspection de application.properties |
 | REQ-NFUNC-006 | Capacité | 500 parties au plus en mémoire. | La moins récemment utilisée est retirée. | NOT_VERIFIED (aucun test automatisé) |
 | REQ-NFUNC-007 | Non-régression | Les parties et choix de référence restent identiques. | Empreintes inchangées. | TEST-REGR-001, TEST-REGR-002 |
 | REQ-NFUNC-008 | Partage du moteur | Toutes les interfaces utilisent la même logique de jeu. | Le serveur délègue les coups à songo-jeu. | TEST-INTEG-008 (partiel) |
 | REQ-NFUNC-009 | Présentation accessible | Les interfaces web libellent les cases et désactivent les coups non disponibles. | Libellés et état des boutons vérifiés dans Angular et React. | TEST-MAN-001 (manuel proposé) |
+| REQ-NFUNC-010 | Taille du paquet TikTok | Le paquet respecte les limites de la plateforme. | 30 Mo au plus, dont 4 Mo pour le paquet principal. | NOT_VERIFIED (paquet non construit) |
 
 
 # 7. Limites
